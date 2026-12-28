@@ -3,3 +3,4 @@ node_modules/
 gen/
 *.log
 Client.txt
+.worktrees/
