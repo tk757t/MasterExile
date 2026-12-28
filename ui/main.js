@@ -5,7 +5,7 @@ import { el, button, icon, ICONS } from './dom.js';
 import { guideView, routeView } from './views/guide.js';
 import { itemView } from './views/item.js';
 import { characterView } from './views/character.js';
-import { settingsView } from './views/settings.js';
+import { settingsView, stopCapture } from './views/settings.js';
 import { welcomeView } from './views/welcome.js';
 
 const panel = document.getElementById('panel');
@@ -15,7 +15,13 @@ const TABS = ['guide', 'item', 'character', 'settings'];
 /** Ce que les écrans peuvent demander. */
 const app = {
   render,
-  show(view) { store.view = view; render(); },
+  show(view) {
+    stopCapture();
+    // Un texte non reconnu n'est pas gardé en mémoire une fois l'écran quitté.
+    if (view !== 'item' && store.item?.error) store.item = null;
+    store.view = view;
+    render();
+  },
   setProgress(next) {
     if (next === store.progress) return;
     store.progress = next;
@@ -55,6 +61,7 @@ function onZone(zone) {
 }
 
 function onCheck() {
+  if (store.view === 'welcome') return;
   store.view = 'guide';
   const next = tickNext(store.progress, store.data.stages, store.zone);
   if (next === store.progress) render();
@@ -62,9 +69,13 @@ function onCheck() {
 }
 
 /** Un appui : l'objet copié s'affiche. Un second appui sur le même objet revient au guide. */
-function onItem({ text, error }) {
-  if (store.view === 'welcome') return;
-  if (store.view === 'item' && store.item && (error ? store.item.error === error : store.item.text === text)) {
+function onItem({ text, error, hidden }) {
+  if (store.view === 'welcome') {
+    store.notice = t('welcomeItemWorks');
+    render();
+    return;
+  }
+  if (store.view === 'item' && !error && !hidden && store.item?.item && store.item.text === text) {
     app.show('guide');
     return;
   }
@@ -86,7 +97,26 @@ function bar() {
     tool('hide', () => invoke('hide').catch(() => {})));
 }
 
+/** Demande un affichage. Il attend la fin du clic en cours, pour ne pas retirer le bouton visé. */
 function render() {
+  drawing ??= setTimeout(() => {
+    drawing = null;
+    if (!pressing) draw();
+    else late = true;
+  });
+}
+let drawing = null;
+let pressing = false;
+let late = false;
+const release = () => setTimeout(() => { pressing = false; if (late) { late = false; render(); } });
+window.addEventListener('pointerdown', (e) => { pressing = Boolean(e.target.closest?.('button, input, select, label, summary')); }, true);
+for (const type of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(type, release, true);
+// Une saisie en cours n'est jamais effacée : l'affichage reprend quand le joueur quitte le champ.
+let stale = false;
+window.addEventListener('focusout', () => { if (stale) render(); });
+const isTyping = (node) => node?.matches?.('input[type="text"], input[type="number"]');
+
+function draw() {
   const { view, locked } = store;
   const focused = document.activeElement?.id;
   const scroll = panel.querySelector('.scroll')?.scrollTop ?? 0;
@@ -94,6 +124,8 @@ function render() {
   const open = new Set([...panel.querySelectorAll('details[open]')].map((d) => d.id));
   // Verrouillé, seuls le guide et l'objet se lisent sans souris.
   const shown = locked && !['guide', 'item', 'welcome'].includes(view) ? 'guide' : view;
+  stale = before === shown && isTyping(document.activeElement);
+  if (stale) return;
   panel.dataset.view = shown;
   panel.classList.toggle('locked', locked);
   panel.replaceChildren(bar(), ...VIEWS[shown](app).flat(Infinity).filter(Boolean));
@@ -118,7 +150,8 @@ async function setTracking(on) {
 
 /** Active les raccourcis choisis. Sans argument : ceux des réglages. */
 async function applyKeys(keys = store.settings.keys) {
-  store.keyErrors = await invoke('set_shortcuts', { keys }).catch(() => ({}));
+  const failed = Object.fromEntries(Object.keys(keys).map((k) => [k, 'failed']));
+  store.keyErrors = await invoke('set_shortcuts', { keys }).catch(() => (tauri ? failed : {}));
   render();
 }
 
@@ -141,7 +174,7 @@ async function start() {
   if (!tauri) return;
   const { listen } = tauri.event;
   await listen('zone', (e) => onZone(e.payload));
-  await listen('step', (e) => { store.view = 'guide'; app.setProgress(go(store.progress, store.data.stages, store.progress.stage + e.payload)); });
+  await listen('step', (e) => { if (store.view === 'welcome') return; store.view = 'guide'; app.setProgress(go(store.progress, store.data.stages, store.progress.stage + e.payload)); });
   await listen('check', onCheck);
   await listen('item', (e) => onItem(e.payload));
   await listen('locked', (e) => { store.locked = e.payload; render(); });

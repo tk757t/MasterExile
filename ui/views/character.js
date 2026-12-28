@@ -6,15 +6,17 @@ import { itemTitle } from './item.js';
 const SLOTS = ['helmet', 'body', 'gloves', 'boots', 'belt', 'amulet', 'ring1', 'ring2', 'main', 'off'];
 const GROUPS = ['defence', 'resistance', 'damage', 'speed', 'resource', 'minion', 'attribute', 'other'];
 
+export const profileSelect = (app) => el('label', { class: 'row' }, t('priorities'),
+  el('select', { id: 'profile', onchange: (e) => app.update('profiles', { ...store.profiles, current: e.target.value }) },
+    allProfiles(store.profiles, store.data.profiles).map((p) => el('option', { value: p.id, selected: p.id === store.profiles.current }, profileName(p)))));
+
 function priorities(app) {
   const { data, profiles } = store;
   const current = profile();
   const change = (next) => app.update('profiles', next);
   const groupOf = (id) => data.stats.find((s) => s.id === id)?.group ?? 'damage';
   return el('div', { class: 'group first' },
-    el('label', { class: 'row' }, t('priorities'),
-      el('select', { id: 'profile', onchange: (e) => change({ ...profiles, current: e.target.value }) },
-        allProfiles(profiles, data.profiles).map((p) => el('option', { value: p.id, selected: p.id === current.id }, profileName(p))))),
+    profileSelect(app),
     el('p', {}, current.hint ? tr(current.hint) : t('customHint')),
     !current.hint && el('label', { class: 'row' }, t('profileName'),
       el('input', { id: 'profile-name', type: 'text', maxlength: 40, value: current.name, onchange: (e) => change(rename(store.profiles, e.target.value)) })),
@@ -35,16 +37,21 @@ function priorities(app) {
 
 function numbers(app) {
   const { player } = store;
-  const field = (name) => el('label', { class: 'field' }, t(`player_${name}`),
+  const field = (name, value, min, max, change) => el('label', { class: 'field' }, t(`player_${name}`),
     el('input', {
-      id: `player-${name}`, type: 'number', min: name === 'level' ? 1 : 0, max: name === 'level' ? 100 : 9999, value: player[name] ?? '',
+      id: `player-${name}`, type: 'number', min, max, value: value ?? '',
       onchange: (e) => {
-        const value = e.target.value === '' || !e.target.validity.valid ? null : Number(e.target.value);
-        app.update('player', { ...store.player, [name]: Number.isInteger(value) ? value : null });
+        const x = e.target.value === '' || !e.target.validity.valid ? null : Number(e.target.value);
+        app.update('player', change(Number.isInteger(x) ? x : null));
       },
     }));
+  const own = (name) => field(name, player[name], name === 'level' ? 1 : 0, name === 'level' ? 100 : 9999, (x) => ({ ...store.player, [name]: x }));
+  const resistance = (name) => field(name, player.resistances[name], -200, 300,
+    (x) => ({ ...store.player, resistances: { ...store.player.resistances, [name]: x } }));
   return el('div', { class: 'group' }, el('strong', {}, t('myCharacter')), el('p', {}, t('characterHint')),
-    el('div', { class: 'fields' }, ['level', 'str', 'dex', 'int'].map(field)));
+    el('div', { class: 'fields' }, ['level', 'str', 'dex', 'int'].map(own)),
+    el('p', {}, t('resistancesHint')),
+    el('div', { class: 'fields' }, ['fire', 'cold', 'lightning', 'chaos'].map(resistance)));
 }
 
 function worn(app) {

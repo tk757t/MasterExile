@@ -11,9 +11,12 @@ const WEAPONS = new Set(['mace1', 'mace2', 'sword1', 'sword2', 'axe1', 'axe2', '
   'wand', 'sceptre', 'staff', 'talisman', 'dagger', 'claw', 'flail']);
 const ARMOURS = new Set(['gloves', 'boots', 'body', 'helmet', 'shield', 'buckler', 'focus']);
 const TEXT_ONLY = new Set(['skill_gem', 'support_gem', 'spirit_gem', 'currency', 'waystone', 'gem']);
+const GEAR = new Set([...WEAPONS, ...ARMOURS, 'ring', 'amulet', 'belt', 'quiver']);
 const WEAPON_STATS = new Set(['add_phys', 'add_fire', 'add_cold', 'add_lightning', 'add_chaos', 'phys_inc', 'attack_speed',
   'crit_chance_add', 'crit_chance_inc']);
 const ARMOUR_STATS = new Set(['armour', 'armour_inc', 'evasion', 'evasion_inc', 'energy_shield', 'energy_shield_inc', 'block']);
+
+const WHOLE = new Set(['armour', 'evasion', 'energy_shield', 'ward']);
 
 /** Découpe « libellé: valeur » ; null s'il n'y a pas de deux-points. */
 function labelled(line) {
@@ -102,6 +105,8 @@ function propertyValues(id, text) {
     return parts.every(Boolean) ? parts.flatMap((p) => [Number(p[1]), Number(p[2])]) : null;
   }
   if (id === 'stack') return value.match(/^(\d{1,9})\/(\d{1,9})$/)?.slice(1).map(Number) ?? null;
+  // « 1 234 », « 1,234 » ou « 1.234 » : ces valeurs sont entières, le signe sépare donc les milliers.
+  if (WHOLE.has(id) && /^\d{1,3}(?:[ .,]\d{3})+$/.test(value)) return [Number(value.replace(/\D/g, ''))];
   const number = value.match(/^\+?(\d{1,9}(?:\.\d{1,4})?)(?:%| ?s| sec)?$/);
   return number && [Number(number[1])];
 }
@@ -227,8 +232,8 @@ function readBody(item, sections, lang) {
   const flavour = flavourSection(item, read);
   const textOnly = TEXT_ONLY.has(item.itemClass) || TEXT_ONLY.has(item.rarity);
   for (const section of read) {
-    // Avant le niveau d'objet, un texte libre décrit l'objet. Sans niveau (texte tronqué), on ne peut pas l'affirmer.
-    const describes = section === flavour || section.help || (section.inProperties && levelAt !== -1);
+    // Avant le niveau d'objet, un texte libre décrit l'objet, sauf sur un équipement : là, il peut être un effet.
+    const describes = section === flavour || section.help || (section.inProperties && levelAt !== -1 && !GEAR.has(item.itemClass));
     for (const { raw, note, effect, kind, local, stats } of section.texts) {
       if (note || (!stats && textOnly) || (!effect && describes)) item.notes.push(raw);
       else item.lines.push({ raw, kind, known: Boolean(stats), local, stats: stats ?? [] });

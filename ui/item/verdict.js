@@ -30,6 +30,7 @@ export const UNITS = {
 // Équivalent : l'écart doit être petit en points ET par rapport à tout ce qu'apportent les deux objets.
 const EQUAL_POINTS = 3;
 const EQUAL_SHARE = 0.1;
+const NEGLIGIBLE_SHARE = 0.03; // sur deux gros objets, 3 % d'écart ne se sent pas, même en points
 const RESISTANCE_CAP = 75;
 
 const SPLIT = {
@@ -66,6 +67,7 @@ const isUnderstood = (line) => own(line, 'known') === true && Array.isArray(line
 function isReadable(property) {
   const { id, values } = property ?? {};
   const pairs = DAMAGE.includes(id);
+  if (id === 'other') return false; // libellé ou valeur non compris : l'effet peut compter
   if (!pairs && id !== 'attacks_per_second' && !Object.hasOwn(AS_STAT, id)) return typeof id === 'string';
   return Array.isArray(values) && values.length > 0 && values.every(isAmount) && (!pairs || values.length % 2 === 0);
 }
@@ -105,7 +107,8 @@ function measure(item) {
       for (const target of SPLIT[id] ?? [id]) add(target, value);
     }
   }
-  return { totals, unclear };
+  const reload = readable.find((p) => p.id === 'reload_time')?.values[0];
+  return { totals, unclear, reload };
 }
 
 /** Gain utile d'une résistance : ce qui dépasse 75 % ne vaut rien. Sans valeur donnée, écart brut. */
@@ -114,6 +117,9 @@ function usefulDelta(id, delta, player) {
   if (!Number.isFinite(have)) return delta;
   return Math.min(RESISTANCE_CAP, have + delta) - Math.min(RESISTANCE_CAP, have);
 }
+
+/** Une résistance maximale ne sert que si la résistance touche déjà sa limite. L'élément n'étant pas connu, il faut les trois. */
+const atCap = (player) => ['fire', 'cold', 'lightning'].every((k) => own(own(player, 'resistances'), k) >= RESISTANCE_CAP);
 
 function weightOf(profile, id) {
   const weight = own(own(profile, 'weights'), id);
@@ -134,13 +140,14 @@ function compare(before, after, profile, player) {
     const weight = weightOf(profile, id);
     // `ward` n'a pas d'unité : affiché, jamais compté.
     const unit = (UNITS[id] ?? Infinity) * (id.startsWith('dps_') ? bestDps : 1);
-    const useful = usefulDelta(id, a - b, player);
+    const idle = id === 'max_res' && !atCap(player);
+    const useful = idle ? 0 : usefulDelta(id, a - b, player);
     const impact = (useful / unit) * weight;
     score += impact;
     importance += ((Math.abs(a) + Math.abs(b)) / unit) * weight;
     details.push({
       id, before: round(b), after: round(a), delta: round(a - b), weight, impact: round(impact),
-      ...(round(useful) !== round(a - b) && { capped: true }),
+      ...(idle ? { idle: true } : round(useful) !== round(a - b) && { capped: true }),
     });
   }
   return { details, score, importance };
@@ -148,7 +155,7 @@ function compare(before, after, profile, player) {
 
 function verdictOf({ score, importance }) {
   const size = Math.abs(score);
-  if (size <= EQUAL_POINTS && size <= EQUAL_SHARE * importance) return 'equal';
+  if ((size <= EQUAL_POINTS && size <= EQUAL_SHARE * importance) || size <= NEGLIGIBLE_SHARE * importance) return 'equal';
   return score > 0 ? 'better' : score < 0 ? 'worse' : 'equal';
 }
 
@@ -160,6 +167,18 @@ function warningsFor(item, player) {
   });
 }
 
+const squash = (raw) => raw.trim().replace(/\s+/g, ' ');
+
+/** Une ligne non comprise présente à l'identique sur les deux objets ne change rien à la comparaison. */
+function withoutShared(mine, theirs) {
+  const rest = theirs.map(squash);
+  return mine.filter((raw) => {
+    const at = raw ? rest.indexOf(squash(raw)) : -1;
+    if (at >= 0) rest.splice(at, 1);
+    return at < 0;
+  });
+}
+
 function unique(list) {
   const seen = new Set();
   return list.filter((x) => {
@@ -167,6 +186,9 @@ function unique(list) {
     return !seen.has(key) && seen.add(key);
   });
 }
+
+// Un écart de dégâts par seconde se compte en proportion de l'arme la plus forte.
+const sizeOf = (d) => Math.abs(d.delta) / (UNITS[d.id] * (d.id.startsWith('dps_') ? Math.max(d.before, d.after) : 1));
 
 /** Compare avec un seul emplacement. `score` sert à choisir entre deux anneaux et ne sort pas d'ici. */
 function judgeSlot(slot, { item, gear, profile, player }) {
@@ -183,16 +205,20 @@ function judgeSlot(slot, { item, gear, profile, player }) {
   const isUnidentified = (x) => x?.identified === false;
   if (isUnidentified(item) || isUnidentified(worn)) unknown.push({ code: 'unidentified' });
   // Rareté illisible : l'objet pourrait être un unique à effet spécial.
-  if (item.rarity === null) unknown.push({ code: 'unknown_rarity' });
+  if (item.rarity === null || (worn && worn.rarity == null)) unknown.push({ code: 'unknown_rarity' });
   if (item.rarity === 'unique') unknown.push({ code: 'unique' });
   if (worn?.rarity === 'unique') unknown.push({ code: 'worn_unique' });
 
   const after = measure(item);
   const before = worn && measure(worn);
-  for (const raw of after.unclear) unknown.push({ code: 'unknown_line', raw });
-  for (const raw of before?.unclear ?? []) unknown.push({ code: 'worn_unknown_line', raw });
+  for (const raw of withoutShared(after.unclear, before?.unclear ?? [])) unknown.push({ code: 'unknown_line', raw });
+  for (const raw of withoutShared(before?.unclear ?? [], after.unclear)) unknown.push({ code: 'worn_unknown_line', raw });
 
   if (worn && worn.itemClass !== item.itemClass && (isWeapon(worn) || isWeapon(item))) unknown.push({ code: 'weapon_type' });
+  // Un carquois ne sert qu'avec un arc : face à un bouclier, l'arme change aussi.
+  else if (worn && !handsChange && slot === 'off' && (worn.itemClass === 'quiver') !== (item.itemClass === 'quiver')) unknown.push({ code: 'off_type' });
+  // Le rechargement change les dégâts réels d'une arbalète, et on ne sait pas de combien.
+  if (worn && before.reload !== after.reload) unknown.push({ code: 'reload' });
   if (handsChange) unknown.push({ code: 'hands' });
   if (!Object.keys(UNITS).some((id) => weightOf(profile, id) > 0)) unknown.push({ code: 'no_priorities' });
 
@@ -203,10 +229,15 @@ function judgeSlot(slot, { item, gear, profile, player }) {
     .sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact))
     .slice(0, 3)
     .map(({ id, delta, impact }) => ({ id, delta, impact }));
+  // Différences réelles que les priorités du joueur ne comptent pas : à dire plutôt qu'à taire.
+  const ignored = verdict === 'unknown' ? [] : result.details
+    .filter((d) => d.delta !== 0 && (!d.weight || d.idle) && UNITS[d.id])
+    .sort((a, b) => sizeOf(b) - sizeOf(a)).slice(0, 3)
+    .map(({ id, delta }) => ({ id, delta }));
   return {
     worn: Boolean(worn),
     score: result.score,
-    judged: { verdict, slot, reasons, unknown: unique(unknown), warnings: warningsFor(item, player), details: result.details },
+    judged: { verdict, slot, reasons, ignored, unknown: unique(unknown), warnings: warningsFor(item, player), details: result.details },
   };
 }
 
@@ -215,7 +246,13 @@ export function judge(input) {
   const { item, gear, profile, player } = input ?? {};
   const slots = slotsFor(item);
   if (!slots.length) {
-    return { verdict: 'unknown', slot: null, reasons: [], unknown: [{ code: 'not_equipment' }], warnings: warningsFor(item, player), details: [], others: [] };
+    const code = isObject(item) && !item.itemClass && !['gem', 'currency'].includes(item.rarity) ? 'unknown_class' : 'not_equipment';
+    return { verdict: 'unknown', slot: null, reasons: [], ignored: [], unknown: [{ code }], warnings: warningsFor(item, player), details: [], others: [] };
+  }
+  const same = slots.find((s) => own(gear, s) && JSON.stringify(gear[s]) === JSON.stringify(item));
+  if (same) {
+    const { details } = judgeSlot(same, { item, gear, profile, player }).judged;
+    return { verdict: 'equal', already: true, slot: same, reasons: [], ignored: [], unknown: [], warnings: warningsFor(item, player), details, others: [] };
   }
   const context = { item, gear, profile, player };
   if (item.itemClass !== 'ring') {

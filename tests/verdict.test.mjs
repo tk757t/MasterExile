@@ -111,7 +111,8 @@ test('le même gain de dégâts pèse plus sur une arme faible', () => {
 
 test('attaques par seconde absentes : pas de dégâts par seconde, pas de verdict', () => {
   const half = make('bow', [], { properties: [prop('phys_damage', 10, 20)] });
-  const r = run(half, { main: half });
+  const other = make('bow', [], { properties: [prop('phys_damage', 10, 30)] });
+  const r = run(half, { main: other });
   assert.deepEqual(r.details, []);
   assert.deepEqual(codes(r), ['unknown_line', 'worn_unknown_line']);
   assert.equal(r.unknown[0].raw, 'phys_damage: 10-20');
@@ -130,7 +131,7 @@ test('résistances : au-delà de 75 %, rien de plus', () => {
 });
 
 test('inconnu : non équipable', () => {
-  for (const item of [make('charm'), make('skill_gem'), make(null), null, undefined, 'x']) {
+  for (const item of [make('charm'), make('skill_gem'), null, undefined, 'x']) {
     const r = run(item, {});
     assert.equal(r.verdict, 'unknown');
     assert.equal(r.slot, null);
@@ -154,7 +155,7 @@ test('inconnu : uniques, lignes non comprises, non identifié, sans doublon', ()
   assert.deepEqual(fresh.reasons, []);
   assert.equal(detail(fresh, 'life').delta, 80);
   assert.deepEqual(run(plain, { helmet: odd }).unknown, [{ code: 'unidentified' }, { code: 'worn_unique' }, { code: 'worn_unknown_line', raw: 'a' }, { code: 'worn_unknown_line', raw: 'b' }]);
-  assert.deepEqual(codes(run(odd, { helmet: odd })).filter((c) => c === 'unidentified'), ['unidentified']);
+  assert.deepEqual(codes(run(odd, { helmet: { ...odd, name: 'autre' } })).filter((c) => c === 'unidentified'), ['unidentified']);
 });
 
 test('inconnu : aucune priorité', () => {

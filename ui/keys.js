@@ -14,7 +14,9 @@ const NAMED = /^(?:Digit[0-9]|F(?:[1-9]|1[0-2])|Arrow(?:Left|Right|Up|Down)|Spac
  */
 export function fromEvent(e) {
   if (['Control', 'Shift', 'Alt', 'AltGraph', 'Meta'].includes(e.key)) return null;
-  const main = /^[a-z]$/i.test(e.key) ? `Key${e.key.toUpperCase()}` : NAMED.test(e.code) ? e.code : null;
+  // Ctrl+Alt+E donne « € » : on lit alors la touche, sauf celles qui changent de place entre claviers.
+  const moved = e.ctrlKey && e.altKey && /^Key[^AQWZMY]$/.test(e.code);
+  const main = moved ? e.code : /^[a-z]$/i.test(e.key) ? `Key${e.key.toUpperCase()}` : NAMED.test(e.code) ? e.code : null;
   if (!main || e.metaKey || !(e.ctrlKey || e.altKey)) return 'invalid';
   return [e.ctrlKey && 'Control', e.altKey && 'Alt', e.shiftKey && 'Shift', main].filter(Boolean).join('+');
 }

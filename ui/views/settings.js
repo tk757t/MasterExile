@@ -6,8 +6,10 @@ import { fromEvent } from '../keys.js';
 const ACTIONS = ['item', 'check', 'toggle', 'lock', 'previous', 'next'];
 
 let capturing = null; // action dont on attend la nouvelle combinaison
+export let stopCapture = () => {};
 
 function capture(app, action) {
+  stopCapture();
   capturing = action;
   // Les raccourcis actuels sont coupés, sinon ils agiraient au lieu d'être lus.
   app.applyKeys({});
@@ -15,8 +17,10 @@ function capture(app, action) {
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('blur', stop);
     capturing = null;
+    stopCapture = () => {};
     app.applyKeys();
   };
+  stopCapture = stop;
   const onKey = (e) => {
     e.preventDefault();
     e.stopPropagation();

@@ -4,11 +4,13 @@ Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à i
 
 **État : première version de développement.** Le guide de campagne couvre l'acte 1, vérifié pour la version 1.0.1 du jeu. La lecture d'objets marche sur des textes de test ; **rien n'a encore été essayé en jeu**, et le texte exact d'un objet copié en français reste à vérifier.
 
-![Le guide affiche la zone, ses objectifs et les bonus permanents](docs/guide.png)
+| Le guide | Un objet |
+| --- | --- |
+| ![Le guide affiche la zone, ses objectifs et les bonus permanents](docs/guide.png) | ![Un anneau comparé à celui que porte le joueur, avec les raisons](docs/objet.png) |
 
 ## Ce qu'il fait
 
-- **Explique un objet** : copiez-le dans le jeu (Ctrl+C), appuyez sur un raccourci, et chaque ligne est expliquée en mots simples.
+- **Explique un objet** : copiez-le dans le jeu (Ctrl+C), appuyez sur un raccourci, et chaque ligne connue est expliquée en mots simples. Une ligne inconnue est marquée « non comprise ».
 - **Dit s'il est plutôt mieux que le vôtre**, avec les raisons, selon vos priorités. C'est une estimation : dans le doute, il répond « je ne peux pas juger ».
 - Affiche les objectifs de chaque zone, dans l'ordre, et signale les 5 bonus permanents de l'acte 1.
 - Avance avec vous si vous activez le suivi de zone.
@@ -37,7 +39,7 @@ Tous se changent dans les réglages. L'icône près de l'horloge permet aussi d'
 
 - Aucune télémétrie, aucun compte, aucune publicité.
 - Les réglages, la progression, vos priorités et les objets enregistrés comme portés restent sur votre ordinateur.
-- **Presse-papiers : une lecture par appui** sur le raccourci, jamais en continu. Un texte qui ne ressemble pas à un objet est aussitôt oublié : il n'est ni affiché, ni gardé, ni écrit dans un journal. Le code est dans [`clipboard.rs`](src-tauri/src/clipboard.rs).
+- **Presse-papiers : une lecture par appui** sur le raccourci, jamais en continu. Un texte qui ne ressemble pas à une copie d'objet est aussitôt oublié. Un texte qui y ressemble sans être compris n'est pas affiché et reste en mémoire le temps de l'écran, pour que vous puissiez l'enregistrer. Rien n'est écrit dans un journal. Le code est dans [`clipboard.rs`](src-tauri/src/clipboard.rs).
 - **« Enregistrer cet exemple »** écrit le texte de l'objet affiché dans un fichier sur votre ordinateur, seulement quand vous cliquez.
 - **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone. Les messages et les noms de personnages ne sont ni conservés ni envoyés. Le code est dans [`log.rs`](src-tauri/src/log.rs).
 

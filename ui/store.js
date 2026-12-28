@@ -21,6 +21,10 @@ function loadSettings() {
   const s = { ...DEFAULTS };
   for (const k of Object.keys(DEFAULTS)) if (typeof raw[k] === typeof DEFAULTS[k]) s[k] = raw[k];
   if (!['fr', 'en'].includes(s.lang)) s.lang = DEFAULTS.lang;
+  if (!['slate', 'forest', 'contrast'].includes(s.theme)) s.theme = DEFAULTS.theme;
+  const within = (x, min, max, other) => (x >= min && x <= max ? x : other);
+  s.opacity = within(s.opacity, 30, 100, DEFAULTS.opacity);
+  s.size = within(s.size, 11, 20, DEFAULTS.size);
   s.keys = restoreKeys(raw.keys);
   return s;
 }

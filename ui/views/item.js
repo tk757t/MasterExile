@@ -25,6 +25,9 @@ function doubts(unknown) {
   return [...byCode.values()].map((u) => el('li', {}, doubt(u)));
 }
 
+/** Au-delà de 75 %, une résistance ne sert plus : sans la fiche du joueur, on ne peut que le rappeler. */
+const unknownResistance = ({ reasons }) => reasons.some((r) => r.id.startsWith('res_') && store.player.resistances[r.id.slice(4)] === null);
+
 function verdictBlock(result) {
   const { verdict, reasons, unknown, warnings } = result;
   const lines = reasons.map((r) => el('li', { class: r.impact > 0 ? 'plus' : 'minus' },
@@ -33,9 +36,13 @@ function verdictBlock(result) {
       Math.abs(r.impact) < SMALL && el('small', {}, ` (${t('aLittle')})`))));
   return el('section', { class: `verdict ${verdict}`, role: 'status' },
     el('p', { class: 'answer' }, el('span', { class: 'sign', 'aria-hidden': 'true' }, SIGNS[verdict]),
-      el('strong', {}, t(`verdict_${verdict}`))),
-    verdict !== 'unknown' && el('p', { class: 'sub' }, t('estimate', { profile: profileName(profile()), slot: t(`slot_${result.slot}`) })),
+      el('strong', {}, t(result.already ? 'verdict_already' : `verdict_${verdict}`))),
+    result.already ? el('p', { class: 'sub' }, t('alreadyWorn', { slot: t(`slot_${result.slot}`) }))
+      : verdict !== 'unknown' && el('p', { class: 'sub' }, t('estimate', { profile: profileName(profile()), slot: t(`slot_${result.slot}`) })),
     lines.length > 0 && el('ul', { class: 'reasons' }, lines),
+    verdict === 'equal' && result.ignored.length > 0 && el('p', { class: 'sub' },
+      t('ignored', { list: result.ignored.map((r) => `${statInfo(r.id).label} ${amount(r.id, r.delta, true)}`).join(', ') })),
+    unknownResistance(result) && el('p', { class: 'sub' }, t('unknownResistances')),
     unknown.length > 0 && el('ul', { class: 'doubts' }, doubts(unknown)),
     warnings.map((w) => el('p', { class: 'warning' }, t(`need_${w.code}`, w))));
 }
@@ -71,7 +78,7 @@ function detailsTable(result) {
     el('caption', {}, t('comparedWith', { slot: t(`slot_${result.slot}`) })),
     el('thead', {}, el('tr', {}, ['d_stat', 'd_before', 'd_after', 'd_delta', 'd_weight', 'd_impact'].map((k) => el('th', { scope: 'col' }, t(k))))),
     el('tbody', {}, result.details.map((d) => el('tr', {},
-      el('th', { scope: 'row' }, statInfo(d.id).label, d.capped && el('small', {}, ` ${t('capped')}`)),
+      el('th', { scope: 'row' }, statInfo(d.id).label, (d.capped || d.idle) && el('small', {}, ` ${t(d.idle ? 'idle' : 'capped')}`)),
       cell(amount(d.id, d.before)), cell(amount(d.id, d.after)), cell(amount(d.id, d.delta, true)),
       cell(String(d.weight)), cell(`${d.impact > 0 ? '+' : d.impact < 0 ? '−' : ''}${number(Math.abs(d.impact))}`)))));
 }
@@ -110,9 +117,9 @@ export function itemView(app) {
   if (!item) return emptyView(app).flat();
   const slots = slotsFor(item);
   const result = judge({ item, gear: store.gear, profile: profile(), player: store.player });
-  const comparable = slots.length > 0;
+  const comparable = slots.length > 0 || result.unknown[0].code === 'unknown_class';
   const tabs = comparable ? ['why', 'sheet', 'details'] : ['sheet'];
-  const tab = store.itemTab ?? (comparable && result.verdict !== 'unknown' ? 'why' : 'sheet');
+  const tab = store.itemTab ?? (comparable && result.verdict !== 'unknown' && !result.already ? 'why' : 'sheet');
   const body = { why: () => why(result), sheet: () => sheet(item), details: () => details(result) }[tab]();
   const wearIn = (slot) => {
     store.notice = t('nowWorn', { slot: t(`slot_${slot}`) });

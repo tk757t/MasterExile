@@ -100,8 +100,9 @@ fn on_shortcut(app: &AppHandle, action: &str) {
         "lock" => toggle_lock(app),
         "item" => {
             // Une seule lecture, ici, à la demande du joueur.
+            let hidden = window(app).is_some_and(|w| !w.is_visible().unwrap_or(true));
             let payload = match clipboard::read_item() {
-                Ok(text) => json!({ "text": text }),
+                Ok(text) => json!({ "text": text, "hidden": hidden }),
                 Err(reason) => json!({ "error": reason }),
             };
             if let Some(w) = window(app) {

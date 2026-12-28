@@ -53,7 +53,7 @@ Règles :
 
 ### Propriétés
 
-`armour`, `evasion`, `energy_shield`, `ward`, `block`, `spirit`, `phys_damage`, `fire_damage`, `cold_damage`, `lightning_damage`, `chaos_damage`, `elemental_damage`, `crit_chance`, `attacks_per_second`, `reload_time`, `sockets`, `stack`, `gem_level`, et `other` pour toute propriété au libellé inconnu. Dégâts : `values: [min, max]` ; `elemental_damage` peut avoir plusieurs paires à la suite. `sockets` : nombre de châsses.
+`armour`, `evasion`, `energy_shield`, `ward`, `block`, `spirit`, `phys_damage`, `fire_damage`, `cold_damage`, `lightning_damage`, `chaos_damage`, `elemental_damage`, `crit_chance`, `attacks_per_second`, `reload_time`, `sockets`, `stack`, `gem_level`, et `other` pour toute propriété au libellé inconnu ou à la valeur illisible (le verdict en doute). Sur un équipement, un texte sans deux-points avant le niveau d'objet est une ligne non comprise. Dégâts : `values: [min, max]` ; `elemental_damage` peut avoir plusieurs paires à la suite. `sockets` : nombre de châsses.
 
 ### Statistiques
 
@@ -85,9 +85,10 @@ judge({ item, gear, profile, player })
 ```
 
 - `reasons` : `[{ id, delta, impact }]`, trois au plus, triées par importance ; `impact` positif = avantage du nouvel objet.
-- `unknown` : `[{ code, … }]`, vide sauf si le verdict est `unknown`. Codes : `not_equipment`, `not_worn` (avec `slot`), `unique`, `worn_unique`, `unknown_line` (avec `raw`), `worn_unknown_line` (avec `raw`), `unidentified`, `unknown_rarity`, `weapon_type`, `hands`, `no_priorities`.
+- `unknown` : `[{ code, … }]`, vide sauf si le verdict est `unknown`. Codes : `not_equipment`, `not_worn` (avec `slot`), `unique`, `worn_unique`, `unknown_line` (avec `raw`), `worn_unknown_line` (avec `raw`), `unidentified`, `unknown_rarity`, `weapon_type`, `hands`, `no_priorities`, `unknown_class` (équipement probable de classe inconnue), `off_type` (carquois face à autre chose), `reload` (temps de rechargement différents). Une ligne non comprise présente à l'identique sur les deux objets n'est pas un doute.
+- `already: true` : l'objet est celui déjà enregistré à `slot`. `ignored` : `[{ id, delta }]`, écarts que les priorités ne comptent pas.
 - `warnings` : `[{ code: 'level' | 'str' | 'dex' | 'int', need, have }]`, seulement si le joueur a donné la valeur.
-- `details` : `[{ id, before, after, delta, weight, impact }]`, toutes les statistiques des deux objets, et `ward` (affiché, jamais compté). `capped: true` si une partie du gain dépasse 75 %.
+- `details` : `[{ id, before, after, delta, weight, impact }]`, toutes les statistiques des deux objets, et `ward` (affiché, jamais compté). `capped: true` si une partie du gain dépasse 75 %. `idle: true` : `max_res` ne compte pas tant que les trois résistances élémentaires du joueur ne sont pas connues et à 75 %.
 - `others` : pour un anneau, le résultat de l'autre emplacement, sans son propre `others`.
 - Aux statistiques s'ajoutent `dps_phys` et `dps_elemental` (dégâts par seconde de l'arme, calculés depuis ses propriétés). Les lignes `local` ne sont jamais comptées une deuxième fois. `res_all` est réparti sur `res_fire`, `res_cold`, `res_lightning` ; `all_attributes` sur `str`, `dex`, `int`.
 - `resistances` est ce que montre la fiche de personnage, objet actuel porté. Une résistance qui dépasse 75 % ne vaut rien de plus. Les dégâts de chaos d'une arme comptent comme `add_chaos`.
