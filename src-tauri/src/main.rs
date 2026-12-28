@@ -5,28 +5,38 @@
 //! hormis la lecture facultative de son journal (voir `log.rs`).
 //! Le presse-papiers est lu une fois par appui sur un raccourci (voir `clipboard.rs`).
 
+mod autohide;
 mod clipboard;
 mod log;
+mod native;
+mod position;
 mod shortcuts;
 
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde_json::json;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
-use tauri::{AppHandle, Emitter, LogicalSize, Manager, State, WebviewWindow};
+use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, State, WebviewWindow, WindowEvent};
 use tauri_plugin_global_shortcut::ShortcutState;
-use tauri_plugin_window_state::StateFlags;
 
 const POLL: Duration = Duration::from_secs(1);
+const FRONT_POLL: Duration = Duration::from_millis(500);
+/// Attente avant d'écrire la position : un déplacement en produit des centaines.
+const SAVE_DELAY: Duration = Duration::from_secs(1);
 
 #[derive(Default)]
 struct App {
     locked: AtomicBool,
     /// Change à chaque démarrage ou arrêt du suivi : l'ancien lecteur s'arrête alors.
     tracking: Arc<AtomicU64>,
+    /// Même principe, pour le masquage hors du jeu.
+    hiding: Arc<AtomicU64>,
+    position: Mutex<position::Saved>,
+    saving: AtomicBool,
 }
 
 fn window(app: &AppHandle) -> Option<WebviewWindow> {
@@ -35,14 +45,123 @@ fn window(app: &AppHandle) -> Option<WebviewWindow> {
 
 fn toggle_visible(app: &AppHandle) {
     if let Some(w) = window(app) {
-        let _ = if w.is_visible().unwrap_or(false) { w.hide() } else { w.show() };
+        if w.is_visible().unwrap_or(false) {
+            native::hide(&w);
+        } else {
+            reveal(app, &w);
+        }
     }
+}
+
+fn screens(window: &WebviewWindow) -> Vec<position::Screen> {
+    let primary = window.primary_monitor().ok().flatten();
+    let all = window.available_monitors().unwrap_or_default();
+    all.iter()
+        .enumerate()
+        .map(|(i, m)| position::Screen {
+            name: m.name().cloned().unwrap_or_else(|| format!("{}", i + 1)),
+            x: m.position().x,
+            y: m.position().y,
+            width: m.size().width as i32,
+            height: m.size().height as i32,
+            primary: primary.as_ref().is_some_and(|p| p.position() == m.position()),
+        })
+        .collect()
+}
+
+/// Montre l'overlay sans prendre le clavier. S'il n'est plus sur aucun écran, il revient.
+fn reveal(app: &AppHandle, w: &WebviewWindow) {
+    let screens = screens(w);
+    let here = w.outer_position().map(|p| (p.x, p.y)).unwrap_or_default();
+    if position::screen_at(&screens, here).is_none() {
+        restore_position(app, w, &screens);
+    }
+    native::show(w);
+}
+
+fn restore_position(app: &AppHandle, w: &WebviewWindow, screens: &[position::Screen]) {
+    let place = app.state::<App>().position.lock().unwrap().place(screens);
+    if let Some((x, y)) = place {
+        let _ = w.set_position(PhysicalPosition::new(x, y));
+    }
+}
+
+fn position_file(app: &AppHandle) -> Option<PathBuf> {
+    Some(app.path().app_config_dir().ok()?.join("position.json"))
+}
+
+fn on_moved(app: &AppHandle, (x, y): (i32, i32)) {
+    let Some(w) = window(app) else { return };
+    let state = app.state::<App>();
+    let changed = state.position.lock().unwrap().remember(&screens(&w), (x, y));
+    if !changed || state.saving.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let app = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(SAVE_DELAY);
+        let state = app.state::<App>();
+        state.saving.store(false, Ordering::SeqCst);
+        let text = serde_json::to_string(&*state.position.lock().unwrap());
+        if let (Some(file), Ok(text)) = (position_file(&app), text) {
+            let _ = file.parent().map(std::fs::create_dir_all);
+            let _ = std::fs::write(file, text);
+        }
+    });
+}
+
+/// Écrans disponibles, pour en choisir un dans les réglages.
+#[tauri::command]
+fn list_screens(window: WebviewWindow) -> Vec<position::Screen> {
+    screens(&window)
+}
+
+#[tauri::command]
+fn move_to_screen(window: WebviewWindow, state: State<App>, name: String) {
+    if let Some(screen) = screens(&window).iter().find(|s| s.name == name) {
+        let (x, y) = state.position.lock().unwrap().place_on(screen);
+        let _ = window.set_position(PhysicalPosition::new(x, y));
+    }
+}
+
+/// Masque l'overlay hors du jeu. Tout s'arrête quand le réglage est désactivé.
+#[tauri::command]
+fn set_auto_hide(app: AppHandle, state: State<App>, on: bool) {
+    let hiding = state.hiding.clone();
+    let run = hiding.fetch_add(1, Ordering::SeqCst) + 1;
+    if !on {
+        return;
+    }
+    std::thread::spawn(move || {
+        let Some(w) = window(&app) else { return };
+        let visible = || w.is_visible().unwrap_or(true);
+        let set = |show: bool| {
+            let (app, w) = (app.clone(), w.clone());
+            let _ = app.clone().run_on_main_thread(move || {
+                if show {
+                    reveal(&app, &w);
+                } else {
+                    native::hide(&w);
+                }
+            });
+        };
+        let mut auto = autohide::AutoHide::default();
+        while hiding.load(Ordering::SeqCst) == run {
+            if let Some(show) = native::front().and_then(|front| auto.step(front, visible())) {
+                set(show);
+            }
+            std::thread::sleep(FRONT_POLL);
+        }
+        if auto.stop(visible()) {
+            set(true);
+        }
+    });
 }
 
 fn apply_lock(app: &AppHandle, locked: bool) {
     app.state::<App>().locked.store(locked, Ordering::Relaxed);
     if let Some(w) = window(app) {
-        let _ = w.set_ignore_cursor_events(locked);
+        native::click_through(&w, locked);
         let _ = w.emit("locked", locked);
     }
 }
@@ -60,7 +179,7 @@ fn set_locked(app: AppHandle, locked: bool) {
 #[tauri::command]
 fn hide(app: AppHandle) {
     if let Some(w) = window(&app) {
-        let _ = w.hide();
+        native::hide(&w);
     }
 }
 
@@ -105,8 +224,8 @@ fn on_shortcut(app: &AppHandle, action: &str) {
                 Ok(text) => json!({ "text": text, "hidden": hidden }),
                 Err(reason) => json!({ "error": reason }),
             };
-            if let Some(w) = window(app) {
-                let _ = w.show();
+            if let Some(w) = window(app).filter(|_| hidden) {
+                reveal(app, &w);
             }
             let _ = app.emit("item", payload);
         }
@@ -125,14 +244,28 @@ fn save_example(app: AppHandle, text: String) -> Result<String, &'static str> {
     }
     let folder = app.path().app_data_dir().map_err(|_| "other")?.join("exemples");
     std::fs::create_dir_all(&folder).map_err(|_| "other")?;
-    let time = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let time = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis());
     std::fs::write(folder.join(format!("objet-{time}.txt")), text).map_err(|_| "other")?;
     Ok(folder.display().to_string())
 }
 
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
-    let show = MenuItem::with_id(app, "show", "Afficher / Masquer (Show / Hide)", true, None::<&str>)?;
-    let lock = MenuItem::with_id(app, "lock", "Verrouiller / Déverrouiller (Lock / Unlock)", true, None::<&str>)?;
+    let show = MenuItem::with_id(
+        app,
+        "show",
+        "Afficher / Masquer (Show / Hide)",
+        true,
+        None::<&str>,
+    )?;
+    let lock = MenuItem::with_id(
+        app,
+        "lock",
+        "Verrouiller / Déverrouiller (Lock / Unlock)",
+        true,
+        None::<&str>,
+    )?;
     let quit = MenuItem::with_id(app, "quit", "Quitter (Quit)", true, None::<&str>)?;
     let mut tray = TrayIconBuilder::new()
         .tooltip("MasterExile")
@@ -154,10 +287,9 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(w) = window(app) {
-                let _ = w.show();
+                reveal(app, &w);
             }
         }))
-        .plugin(tauri_plugin_window_state::Builder::new().with_state_flags(StateFlags::POSITION).build())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, shortcut, event| {
@@ -178,11 +310,28 @@ fn main() {
             start_tracking,
             stop_tracking,
             save_example,
+            list_screens,
+            move_to_screen,
+            set_auto_hide,
             shortcuts::set_shortcuts
         ])
         .setup(|app| {
             build_tray(app.handle())?;
+            let handle = app.handle();
+            let saved = position_file(handle).and_then(|f| std::fs::read_to_string(f).ok());
+            let saved = saved
+                .and_then(|text| serde_json::from_str(&text).ok())
+                .unwrap_or_default();
+            *app.state::<App>().position.lock().unwrap() = saved;
+            if let Some(w) = window(handle) {
+                restore_position(handle, &w, &screens(&w));
+            }
             Ok(())
+        })
+        .on_window_event(|window, event| {
+            if let WindowEvent::Moved(p) = event {
+                on_moved(window.app_handle(), (p.x, p.y));
+            }
         })
         .run(tauri::generate_context!())
         .expect("MasterExile n'a pas pu démarrer");
