@@ -5,7 +5,7 @@ Vérifié par un deuxième agent le 28 décembre 2026 : les 46 objectifs ont ét
 - **Contrôlé** : ordre, boss, lieux, récompenses, bonus, niveaux et noms français des zones et des boss. Source ajoutée : [ConquestCapped, acte 3](https://conquestcapped.com/guides/path-of-exile-2/act-3/), lisible cette fois.
 - **Corrigé** : au campement, c'est en parlant à Alva que l'on ouvre le Temple de Kopec (PoE2DB, ConquestCapped).
 - **Ajouté en `confirm`** : leviers et temps limité chez Mektul, Cataclysme (une seule source lue pour chacun).
-- **Non contrôlé** : les identifiants, sauf `G3_2_2`, `G3_3`, `G3_7`, `G3_10`, `G3_10_Airlock`, `G3_11`, `G3_16` et `G3_17`, relus et exacts. Les autres n'ont pas été relus, faute de lectures disponibles.
+- **Identifiants** : seconde relecture terminée le 28 décembre 2026, sur la page PoE2DB de chaque zone. Déjà relus et exacts : `G3_2_2`, `G3_3`, `G3_7`, `G3_10`, `G3_10_Airlock`, `G3_11`, `G3_16` et `G3_17`. Les 11 qui manquaient sont relus : `G3_1`, `G3_town`, `G3_4`, `G3_2_1`, `G3_5`, `G3_6_1`, `G3_6_2`, `G3_8`, `G3_9`, `G3_12` et `G3_14`. Identifiants, actes et niveaux sont identiques à ceux du guide, sans correction ; un campement n'a pas de niveau dans le guide. Pages lues par un outil qui résume, souvent dans une copie en cache de décembre 2026. Restants : aucun.
 
 Pages consultées le 28 décembre 2026, parfois dans une copie en cache plus ancienne. Elles ont été lues à travers un outil qui résume. Les textes sont écrits pour MasterExile. Rien n'a été vérifié en jeu.
 
