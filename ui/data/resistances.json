@@ -1,0 +1,18 @@
+{
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "sources": {
+    "guides-factory": "https://guides-factory.com/guides/poe2-beginner-mistakes",
+    "conquestcapped": "https://conquestcapped.com/guides/path-of-exile-2/poe-2-gearing-guide/",
+    "metaroad": "https://metaroad.gg/poe2/walkthroughs/poe2-defences-explained",
+    "mobalytics": "https://mobalytics.gg/poe-2/profile/misoxshiru/guides/poe-2-beginner-s-guide-everything-you-need-for-your-first-hour"
+  },
+  "cap": 75,
+  "low": 30,
+  "penalty": { "1": 0, "2": -10, "3": -20, "4": -30, "5": -40, "6": -50, "after": -60 },
+  "slots": ["ring1", "ring2", "amulet", "belt", "boots", "gloves", "helmet", "body", "off"],
+  "notes": {
+    "fr": "Pendant la campagne, les guides ne visent pas tous la même valeur : ne jamais être négatif, dépasser 30 à 40 %, ou rester au plus près de 75 %. Choix de MasterExile : ne jamais être négatif, viser 30 %, puis 75 % avant la fin de la campagne.",
+    "en": "During the campaign, guides do not all aim for the same value: never be negative, go above 30 to 40%, or stay as close to 75% as possible. MasterExile's choice: never be negative, aim for 30%, then 75% before the end of the campaign."
+  }
+}
