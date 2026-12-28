@@ -33,3 +33,25 @@ test('interface : espaces insécables en français', () => {
   assert.equal(translator('fr')('colon'), '\u00a0: ');
   assert.equal(translator('en')('colon'), ': ');
 });
+
+test('données : chaque texte existe dans les deux langues', () => {
+  const data = new URL('data/', ui);
+  let count = 0;
+  const walk = (node, path) => {
+    if (node === null || typeof node !== 'object') return;
+    if (!Array.isArray(node) && ('fr' in node || 'en' in node)) {
+      for (const lang of ['fr', 'en']) assert.ok(node[lang]?.length > 0, `${path} : ${lang} absent`);
+      count += 1;
+    } else for (const [k, v] of Object.entries(node)) walk(v, `${path}.${k}`);
+  };
+  for (const file of readdirSync(data)) walk(JSON.parse(readFileSync(new URL(file, data), 'utf8')), file);
+  assert.ok(count > 900, `${count} textes trouvés`);
+});
+
+test('documents : les pages pour les joueurs existent dans les deux langues, avec les mêmes sections', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const titles = (text) => [...text.matchAll(/^(#+) /gm)].map((m) => m[1].length);
+  for (const [fr, en] of [['README.md', 'README.en.md'], ['docs/PORTABLE.md', 'docs/en/PORTABLE.md'], ['docs/TEST-EN-JEU.md', 'docs/en/IN-GAME-TEST.md']]) {
+    assert.deepEqual(titles(read(fr)), titles(read(en)), `${fr} et ${en}`);
+  }
+});

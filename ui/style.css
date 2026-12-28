@@ -119,6 +119,6 @@ th:first-child { text-align: left; padding-left: 0; }
 
 summary { cursor: pointer; padding: .15rem 0; } details details { margin-left: .6rem; } details p { margin: .2rem 0 .4rem; }
 .weight { display: grid; grid-template-columns: 1fr 7rem 1rem; gap: .6rem; align-items: center; font-size: .9rem; } .weight input { width: 100%; }
-.fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; } .fields input { width: 100%; }
+.fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; } .fields + .row { margin-top: .6rem; } .fields input { width: 100%; }
 .gear { list-style: none; padding: 0; display: grid; gap: .1rem; }
 .gear li { display: grid; grid-template-columns: 7.5rem 1fr 1.6rem; align-items: center; min-height: 1.7rem; }

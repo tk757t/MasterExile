@@ -90,7 +90,7 @@ Règle propre à MasterExile : ne jamais révéler une information que le jeu ca
 - **Légèreté** : un module désactivé ne consomme rien. Mesurer processeur, mémoire et effet sur les images par seconde avant d'affirmer qu'une fonction est légère.
 - **Fluidité** : l'overlay ne bloque ni les clics ni le clavier du jeu, sauf quand l'utilisateur interagit avec lui.
 - **Packs, profils et builds** : ce sont des données, jamais du code exécutable.
-- **Langues** : aucun texte d'interface écrit en dur ; français et anglais d'abord.
+- **Langues** : aucun texte d'interface écrit en dur ; français et anglais d'abord. Les pages destinées aux joueurs (README, version portable, test en jeu) existent dans les deux langues et changent ensemble. Les documents de travail sont en français.
 
 ## 6. Travailler dans ce dépôt
 

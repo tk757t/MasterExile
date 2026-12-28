@@ -130,5 +130,6 @@ export function settingsView(app) {
       e.target.dataset.sure = '1';
       e.target.textContent = t('resetConfirm');
     }, { class: 'plain-button' }),
+    t('noticeLocal') && el('p', { class: 'sub' }, t('noticeLocal')),
     el('p', { class: 'sub' }, t('notice'))))];
 }

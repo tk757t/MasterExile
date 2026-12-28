@@ -33,7 +33,7 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 | 2 | 10. Que faire de cet objet | fini |
 | 2 | 11. Comprendre sa mort | fini |
 | 3 | 12. Builds | fini |
-| 3 | 13. Filtre de loot | fini, jamais chargé dans le jeu |
+| 3 | 13. Filtre de butin | fini, jamais chargé dans le jeu |
 | 3 | 14. Confort | fini |
 | 3 | 15. Installateur signé | dossier prêt ; candidature à faire par le responsable |
 | 4 | 16. Actes 2 à 6 | écrits, chacun vérifié par un deuxième agent |
@@ -66,7 +66,7 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 - Résistances : jamais négatif, viser 30 %, puis 75 % avant la fin de la campagne. Les guides ne sont pas d'accord entre eux.
 - Prochaine étape : dans le doute, toujours « le garder ». Vendre ou démonter seulement si l'objet est jugé moins bon et qu'il n'est pas l'objet porté.
 - Un fichier `.build` ne dit pas quelles statistiques comptent : le joueur confirme celles que ses textes citent.
-- Le filtre de loot n'a aucun son et finit par un bloc `Show` général, pour que rien ne soit caché.
+- Le filtre de butin n'a aucun son et finit par un bloc `Show` général, pour que rien ne soit caché.
 - La version portable garde ses réglages dans le dossier de l'utilisateur, pas à côté du programme.
 - Dans l'acte 4, les îles sont en ordre libre ; la Baie des Ancres et l'Œil d'Hinekora sont notés facultatifs, avec leurs bonus permanents.
 - Un objectif incertain est affiché « à confirmer en jeu » plutôt que caché : 18 sur 277.

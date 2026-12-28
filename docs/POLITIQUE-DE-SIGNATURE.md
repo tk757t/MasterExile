@@ -28,7 +28,7 @@ Part of the code is written with an AI assistant (Claude), as shown in the commi
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
-One case to know about: if Microsoft WebView2 is missing, the installer downloads it from Microsoft, without a separate request. Microsoft then sees that connection, including the IP address. The portable version does not download it. WebView2 is a Microsoft component with its own privacy rules. Details: [README, « Vie privée »](../README.md#vie-privée) (in French).
+One case to know about: if Microsoft WebView2 is missing, the installer downloads it from Microsoft, without a separate request. Microsoft then sees that connection, including the IP address. The portable version does not download it. WebView2 is a Microsoft component with its own privacy rules. Details: [README, "Privacy"](../README.en.md#privacy).
 
 ## Français
 

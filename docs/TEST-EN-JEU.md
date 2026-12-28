@@ -1,3 +1,5 @@
+[English](en/IN-GAME-TEST.md)
+
 # Test en jeu
 
 Une liste de 15 minutes par phase, dans l'ordre. Cochez ce qui donne le résultat attendu ; notez le reste. **Rien de ce qui suit n'a encore été essayé en jeu.**
@@ -31,6 +33,7 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 ### Réglages (2 min)
 - [ ] Changer un raccourci. → Il marche tout de suite, et après un redémarrage.
 - [ ] Choisir un raccourci déjà pris par un autre logiciel. → Un message le dit.
+- [ ] Réglages → « Langue » : passer en anglais, puis clic droit sur l'icône près de l'horloge. → Les écrans et le menu changent de langue.
 - [ ] Mettre le jeu en anglais (facultatif) et copier un objet. → Il est compris aussi.
 
 ## Phase 2 : les besoins des joueurs
@@ -65,7 +68,7 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 - [ ] Ouvrir un fichier quelconque renommé en `.build`. → Un message clair, rien d'autre.
 
 ### Filtre (5 min)
-- [ ] « Perso » → « Filtre de loot », choisir une arme, enregistrer dans `Documents\My Games\Path of Exile 2`. → La fenêtre de Windows demande où.
+- [ ] « Perso » → « Filtre de butin », choisir une arme, enregistrer dans `Documents\My Games\Path of Exile 2`. → La fenêtre de Windows demande où.
 - [ ] Dans le jeu : Échap, Options, onglet Jeu, choisir le filtre. → **Aucune erreur.** S'il y en a une, notez la ligne indiquée.
 - [ ] Ramasser du butin dans une zone. → Les orbes et les objets rares ressortent. **Aucun objet n'est caché.**
 - [ ] Refaire l'essai avec le jeu en français. → Même résultat ; sinon, dites-le-nous.

@@ -13,6 +13,7 @@ mod log;
 mod native;
 mod position;
 mod shortcuts;
+mod tray;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -20,8 +21,6 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde_json::json;
-use tauri::menu::{Menu, MenuItem};
-use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, State, WebviewWindow, WindowEvent};
 use tauri_plugin_global_shortcut::ShortcutState;
 
@@ -266,34 +265,15 @@ fn save_example(app: AppHandle, text: String) -> Result<String, &'static str> {
 }
 
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
-    let show = MenuItem::with_id(
-        app,
-        "show",
-        "Afficher / Masquer (Show / Hide)",
-        true,
-        None::<&str>,
-    )?;
-    let lock = MenuItem::with_id(
-        app,
-        "lock",
-        "Verrouiller / Déverrouiller (Lock / Unlock)",
-        true,
-        None::<&str>,
-    )?;
-    let quit = MenuItem::with_id(app, "quit", "Quitter (Quit)", true, None::<&str>)?;
-    let mut tray = TrayIconBuilder::new()
-        .tooltip("MasterExile")
-        .menu(&Menu::with_items(app, &[&show, &lock, &quit])?)
-        .on_menu_event(|app, event| match event.id.as_ref() {
-            "show" => toggle_visible(app),
-            "lock" => toggle_lock(app),
-            "quit" => app.exit(0),
-            _ => {}
-        });
-    if let Some(icon) = app.default_window_icon() {
-        tray = tray.icon(icon.clone());
-    }
-    tray.build(app)?;
+    let (tray, items) = tray::build(app)?;
+    tray.on_menu_event(|app, event| match event.id.as_ref() {
+        "show" => toggle_visible(app),
+        "lock" => toggle_lock(app),
+        "quit" => app.exit(0),
+        _ => {}
+    })
+    .build(app)?;
+    app.manage(items);
     Ok(())
 }
 
@@ -329,7 +309,8 @@ fn main() {
             set_auto_hide,
             files::open_file,
             files::save_file,
-            shortcuts::set_shortcuts
+            shortcuts::set_shortcuts,
+            tray::set_language
         ])
         .setup(|app| {
             build_tray(app.handle())?;

@@ -78,9 +78,11 @@ window.addEventListener('pagehide', () => { if (store.timer.running) saveTimer()
 /** Le temps enregistré est toujours en pause : au redémarrage, rien ne tourne tout seul. */
 function saveTimer() { localStorage.setItem('timer', JSON.stringify(pause(store.timer, Date.now()))); }
 
+let menuLang = null; // langue déjà donnée au menu de l'icône
 function applyLook() {
   const { lang, theme, opacity, size } = store.settings;
   const root = document.documentElement;
+  if (lang !== menuLang) invoke('set_language', { lang: menuLang = lang }).catch(() => {});
   root.lang = lang;
   root.dataset.theme = theme;
   root.style.setProperty('--alpha', opacity / 100);

@@ -222,7 +222,7 @@ export const strings = {
     buildSkills: 'Aptitudes',
     otherSlot: 'autre emplacement',
     buildSays: '« {name} » dit ici',
-    filterTitle: 'Filtre de loot',
+    filterTitle: 'Filtre de butin',
     filterFor: 'Pour le profil « {name} »',
     filterHint: "Un filtre change l'aspect des objets au sol. Celui-ci met en valeur ce qui sert à votre profil.",
     filterWeapons: 'Mes armes (facultatif)',
@@ -297,6 +297,7 @@ export const strings = {
     key_duplicate: 'Déjà utilisé par une autre action de MasterExile.', key_taken: 'Déjà pris par un autre logiciel. Choisissez-en un autre.',
     reset: 'Recommencer le guide', resetConfirm: 'Effacer ma progression ?',
     notice: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
+    noticeLocal: "MasterExile n'est ni affilié à Grinding Gear Games, ni approuvé par eux.",
     loadError: "MasterExile n'a pas pu charger ses données. Réinstallez-le.",
 
     welcome1: 'Bienvenue', welcome2: 'Vos raccourcis', welcome3: 'Suivre vos zones', welcomePage: '{a} sur {b}', skip: 'Passer', startGuide: 'Commencer',
@@ -602,6 +603,7 @@ export const strings = {
     key_duplicate: 'Already used by another MasterExile action.', key_taken: 'Already taken by another program. Choose another one.',
     reset: 'Restart the guide', resetConfirm: 'Erase my progress?',
     notice: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
+    noticeLocal: '',
     loadError: 'MasterExile could not load its data. Reinstall it.',
 
     welcome1: 'Welcome', welcome2: 'Your shortcuts', welcome3: 'Follow your zones', welcomePage: '{a} of {b}', skip: 'Skip', startGuide: 'Start',

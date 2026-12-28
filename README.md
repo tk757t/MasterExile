@@ -1,45 +1,54 @@
+**Français** · [English](README.en.md)
+
 # MasterExile
 
-Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à installer, personnalisable, léger et fluide.
+![Le guide de la campagne, un objet expliqué et comparé, le bilan des résistances](docs/accueil.png)
 
-**État : première version de développement.** Le guide couvre les six actes de la campagne, écrits pour la version 1.0.1 du jeu à partir de sources publiques, avec les points incertains marqués « à confirmer en jeu ». La lecture d'objets marche sur des textes de test. **Rien n'a encore été essayé en jeu**, et le texte exact d'un objet copié en français reste à vérifier.
+Vous débutez dans Path of Exile 2 et vous quittez sans cesse le jeu pour comprendre ? MasterExile affiche l'explication par-dessus le jeu, en mots simples et avec la raison de chaque conseil. Il est gratuit, et tout son code est public.
 
-| Le guide | Un objet |
-| --- | --- |
-| ![Le guide affiche la zone, ses objectifs et les bonus permanents](docs/guide.png) | ![Un anneau comparé à celui que porte le joueur, avec les raisons](docs/objet.png) |
+> **Version de développement, pas encore essayée en jeu.** Il n'y a pas de version publiée. Le texte exact d'un objet copié avec le jeu en français reste à vérifier. [Aider à tester](#installation)
 
 ## Ce qu'il fait
 
-- **Explique un objet** : copiez-le dans le jeu (Ctrl+C), appuyez sur un raccourci, et chaque ligne connue est expliquée en mots simples. Une ligne inconnue est marquée « non comprise ».
-- **Dit s'il est plutôt mieux que le vôtre**, avec les raisons, selon vos priorités. C'est une estimation : dans le doute, il répond « je ne peux pas juger ».
-- **Conseille une seule prochaine étape** : garder, améliorer avec tel orbe, démonter ou vendre, avec la raison et le risque.
-- **Fait le bilan de vos résistances** à la fin d'un acte ou quand vous voulez, et rappelle une fois les bonus permanents oubliés.
-- **Lit votre fichier `.build`** pour comparer selon votre build, et fabrique un filtre de loot simple qui ne cache rien.
-- Montre les inconvénients d'une gemme en premier, et plus de 120 fiches courtes, avec une recherche : statistiques, orbes, types d'objets, mécaniques.
-- Affiche les objectifs de chaque zone, dans l'ordre, et les 30 bonus permanents de la campagne.
-- Avance avec vous si vous activez le suivi de zone.
-- Se personnalise : français ou anglais, trois thèmes, opacité, taille du texte, objectifs facultatifs, position.
-- Laisse passer les clics vers le jeu quand il est verrouillé, et se masque quand vous quittez le jeu.
+**Comprendre un objet.** Survolez-le, faites Ctrl+C, puis Ctrl+Maj+D. Chaque ligne connue est expliquée, l'objet est comparé à celui que vous portez, et une seule prochaine étape est conseillée. Dans le doute, il répond « je ne peux pas juger ».
 
-Il affiche des informations, rien de plus : il n'envoie aucune touche ni aucun clic au jeu, ne lit pas sa mémoire et ne modifie pas ses fichiers. Un filtre de loot est un nouveau fichier, enregistré par vous, là où vous le choisissez.
+**Avancer dans la campagne.** Les objectifs des six actes, zone par zone, avec les 30 bonus permanents. Il vous rappelle ceux que vous oubliez.
+
+**Éviter les pièges du début.** Le bilan des résistances dit laquelle corriger en premier. Plus de 120 fiches courtes expliquent les statistiques, les orbes, les gemmes et les mécaniques.
+
+**Suivre un build.** Il lit un fichier `.build` pour juger les objets selon vos besoins, et crée un filtre de butin simple qui ne cache rien.
+
+Vous choisissez la langue (français ou anglais), le thème, la taille, l'opacité, la position et les raccourcis.
+
+## Pourquoi lui faire confiance
+
+| MasterExile ne fait jamais | Vérifiez vous-même |
+| --- | --- |
+| Envoyer une touche ou un clic au jeu, lire sa mémoire, modifier ses fichiers | [`main.rs`](src-tauri/src/main.rs), [`native.rs`](src-tauri/src/native.rs) |
+| Surveiller votre presse-papiers : une lecture par appui, pas plus | [`clipboard.rs`](src-tauri/src/clipboard.rs) |
+| Garder vos messages ou le nom de votre personnage | [`log.rs`](src-tauri/src/log.rs) |
+| Demander un compte, un mot de passe ou un cookie de session | Aucun écran ne le demande |
+| Envoyer vos données : il n'ouvre aucune connexion pendant l'utilisation | [Connexions réseau](#connexions-réseau) |
+
+**Le seul endroit officiel est ce dépôt**, `github.com/tk757t/MasterExile`. Un fichier trouvé ailleurs n'est pas le nôtre.
 
 ## Installation
 
-**Il n'y a pas encore de version publiée.** Quand il y en aura une, la seule page de téléchargement officielle sera [github.com/tk757t/MasterExile/releases](https://github.com/tk757t/MasterExile/releases). Un fichier trouvé ailleurs n'est pas le nôtre.
+Il faut Windows 10 ou 11, et le jeu en mode fenêtré ou fenêtré sans bordure.
 
-En attendant, un installateur de test **non signé** et une [version portable](docs/PORTABLE.md) sont construits à chaque envoi : ouvrez la dernière exécution réussie des [vérifications](https://github.com/tk757t/MasterExile/actions/workflows/ci.yml?query=branch%3Adev), puis « installateur-de-test » (il faut un compte GitHub).
+La première version paraîtra sur la [page des versions](https://github.com/tk757t/MasterExile/releases). En attendant, vous pouvez essayer la version de test, avec un compte GitHub :
 
-Vérifier le fichier, en trois étapes :
+1. Ouvrez la dernière exécution réussie des [vérifications](https://github.com/tk757t/MasterExile/actions/workflows/ci.yml?query=branch%3Adev) et téléchargez « installateur-de-test ».
+2. Dans PowerShell, tapez `Get-FileHash` suivi du nom du fichier, puis comparez le résultat avec `SHA256SUMS.txt`. S'ils diffèrent, n'ouvrez pas le fichier.
+3. Lancez l'installateur, ou la [version portable](docs/PORTABLE.md). Aucun droit d'administrateur n'est demandé.
 
-1. Ouvrez `SHA256SUMS.txt`, fourni avec le fichier.
-2. Dans PowerShell, tapez `Get-FileHash` suivi du nom du fichier téléchargé.
-3. Comparez les deux suites de caractères. Si elles diffèrent, n'ouvrez pas le fichier.
+Ces fichiers **ne sont pas signés** : Windows peut afficher un avertissement. Voir la [politique de signature](docs/POLITIQUE-DE-SIGNATURE.md) et [où en est le dossier](docs/SIGNATURE.md).
 
-La marche à suivre pour un premier essai est dans [docs/TEST-EN-JEU.md](docs/TEST-EN-JEU.md). Le jeu doit être en mode fenêtré ou fenêtré sans bordure, car un overlay ne peut pas s'afficher sur un plein écran exclusif.
+Suivez ensuite la [liste d'essais en jeu](docs/TEST-EN-JEU.md) et [dites-nous ce qui ne va pas](https://github.com/tk757t/MasterExile/issues). Ne joignez ni nom de compte, ni capture de votre messagerie.
 
-L'installateur copie le programme dans votre dossier utilisateur, crée ses raccourcis et sa ligne dans les applications de Windows. Il ne demande pas les droits d'administrateur. **Pour désinstaller** : Paramètres de Windows, Applications, MasterExile. Vos réglages peuvent rester dans `%APPDATA%` et `%LOCALAPPDATA%`, dossier `io.github.tk757t.masterexile` ; supprimez-les pour tout effacer.
+**Pour désinstaller :** Paramètres de Windows, Applications, MasterExile. Vos réglages peuvent rester dans `%APPDATA%` et `%LOCALAPPDATA%`, dossier `io.github.tk757t.masterexile`. Supprimez-les pour tout effacer.
 
-Signature : aucun fichier n'est signé à ce jour. Voir la [Code signing policy](docs/POLITIQUE-DE-SIGNATURE.md) et [où en est le dossier](docs/SIGNATURE.md).
+## Raccourcis
 
 | Raccourci | Action |
 | --- | --- |
@@ -49,18 +58,18 @@ Signature : aucun fichier n'est signé à ce jour. Voir la [Code signing policy]
 | Ctrl+Maj+L | Verrouiller ou déverrouiller |
 | Ctrl+Maj+← / → | Étape précédente ou suivante |
 
-Tous se changent dans les réglages. L'icône près de l'horloge permet aussi d'afficher, de déverrouiller et de quitter.
+Tous se changent dans les réglages. Verrouillé, l'overlay laisse passer les clics vers le jeu. L'icône près de l'horloge permet aussi d'afficher, de déverrouiller et de quitter.
 
 ## Vie privée
 
-- Aucune télémétrie, aucun compte, aucune publicité.
-- Les réglages, la progression, vos priorités et les objets enregistrés comme portés restent sur votre ordinateur.
-- **Presse-papiers : une lecture par appui** sur le raccourci, jamais en continu. Un texte qui ne ressemble pas à une copie d'objet est aussitôt oublié. Un texte qui y ressemble sans être compris n'est pas affiché et reste en mémoire le temps de l'écran, pour que vous puissiez l'enregistrer. Rien n'est écrit dans un journal. Le code est dans [`clipboard.rs`](src-tauri/src/clipboard.rs).
-- **« Enregistrer cet exemple »** écrit le texte de l'objet affiché dans un fichier sur votre ordinateur, seulement quand vous cliquez.
-- **Titre de la fenêtre active.** Pour se masquer hors du jeu, MasterExile regarde deux fois par seconde si la fenêtre active s'appelle « Path of Exile 2 ». Le titre est comparé, puis oublié. Réglage activé par défaut, désactivable. Le code est dans [`native.rs`](src-tauri/src/native.rs).
-- **Position de l'overlay**, gardée pour chaque écran dans un fichier de réglages.
-- **Fichiers.** MasterExile ouvre ou enregistre un build, un profil, un filtre ou une sauvegarde seulement quand vous le demandez, à l'endroit que vous choisissez dans la fenêtre de Windows. Une sauvegarde contient vos réglages, votre progression, vos profils, votre build, vos objets portés, votre niveau et vos résistances, mais pas l'emplacement de `Client.txt`. Le code est dans [`files.rs`](src-tauri/src/files.rs).
-- **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone. Les messages et les noms de personnages ne sont ni conservés ni envoyés. Le code est dans [`log.rs`](src-tauri/src/log.rs).
+Aucune télémétrie, aucun compte, aucune publicité. Vos réglages, votre progression et vos objets restent sur votre ordinateur.
+
+- **Presse-papiers.** Une lecture par appui sur le raccourci, jamais en continu. Un texte qui ne ressemble pas à une copie d'objet est aussitôt oublié. Un texte qui y ressemble sans être compris n'est pas affiché et reste en mémoire le temps de l'écran, pour que vous puissiez l'enregistrer.
+- **« Enregistrer cet exemple ».** Écrit le texte de l'objet dans un fichier sur votre ordinateur, seulement quand vous cliquez.
+- **Titre de la fenêtre active.** Pour se masquer hors du jeu, MasterExile regarde deux fois par seconde si la fenêtre active s'appelle « Path of Exile 2 ». Le titre est comparé, puis oublié. Réglage activé par défaut, désactivable.
+- **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone.
+- **Fichiers.** Un build, un profil, un filtre ou une sauvegarde est ouvert ou enregistré seulement quand vous le demandez, là où vous le choisissez. Une sauvegarde contient vos réglages, votre progression, vos profils, votre build, vos objets portés, votre niveau et vos résistances, mais pas l'emplacement de `Client.txt`. Le code est dans [`files.rs`](src-tauri/src/files.rs).
+- **Position de l'overlay.** Gardée pour chaque écran dans un fichier de réglages.
 
 ### Connexions réseau
 
@@ -71,17 +80,18 @@ Tous se changent dans les réglages. L'icône près de l'horloge permet aussi d'
 
 WebView2 est un composant de Microsoft, qui a ses propres règles de confidentialité.
 
-## Compiler
+## Contribuer
 
-Il faut [Rust](https://rustup.rs), Node.js et les [prérequis de Tauri](https://tauri.app/start/prerequisites/).
+Le guide a été écrit pour la version 1.0.1 du jeu, à partir de [sources publiques](docs/SOURCES.md). Les points incertains sont marqués « à confirmer en jeu ». Voyez [comment corriger une donnée](docs/METTRE-A-JOUR.md) et les [règles du projet](AGENTS.md). Une partie du code est écrite avec un assistant d'IA (Claude).
+
+Pour compiler, il faut [Rust](https://rustup.rs), Node.js et les [prérequis de Tauri](https://tauri.app/start/prerequisites/) :
 
 ```sh
 npm test
 npx @tauri-apps/cli@2.13.1 build
 ```
 
-## Contribuer et réutiliser
+Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ».
 
-Les règles sont dans [AGENTS.md](AGENTS.md), la façon de corriger une donnée dans [docs/METTRE-A-JOUR.md](docs/METTRE-A-JOUR.md) et les sources dans [docs/SOURCES.md](docs/SOURCES.md). Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ».
-
+MasterExile n'est ni affilié à Grinding Gear Games, ni approuvé par eux.
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

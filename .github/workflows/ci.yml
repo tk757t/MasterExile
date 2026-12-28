@@ -22,6 +22,7 @@ jobs:
           Copy-Item src-tauri/target/release/masterexile.exe portable/MasterExile/MasterExile.exe
           Copy-Item LICENSE portable/MasterExile/LICENCE.txt
           Copy-Item docs/PORTABLE.md portable/MasterExile/LISEZ-MOI.txt
+          Copy-Item docs/en/PORTABLE.md portable/MasterExile/README.txt
           Compress-Archive portable/MasterExile "dist/MasterExile_${version}_portable.zip"
       - name: Sommes de contrôle
         shell: pwsh

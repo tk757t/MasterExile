@@ -20,7 +20,7 @@ Une donnée change avec **une source officielle, ou deux sources indépendantes*
 | Une ligne d'objet « non comprise » | `ui/item/patterns.js` | `node --test tests/parser.test.mjs tests/chain.test.mjs` |
 | L'importance d'une statistique dans un profil | `ui/data/profiles.json` | `node --test tests/verdict.test.mjs` |
 | Un verdict étonnant | `UNITS` dans `ui/item/verdict.js` | `node --test tests/verdict.test.mjs tests/chain.test.mjs` |
-| Les classes ou les orbes du filtre de loot | `ui/filter.js` | `node --test tests/filter.test.mjs` |
+| Les classes ou les orbes du filtre de butin | `ui/filter.js` | `node --test tests/filter.test.mjs` |
 | Un texte de l'interface | `ui/i18n.js`, dans les deux langues | `node --test tests/i18n.test.mjs` |
 
 Puis toujours `npm test` en entier.
