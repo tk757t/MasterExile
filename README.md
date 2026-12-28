@@ -2,12 +2,14 @@
 
 Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à installer, personnalisable, léger et fluide.
 
-**État : première version de développement.** Le guide de campagne couvre l'acte 1, vérifié pour la version 1.0.1 du jeu. L'overlay n'a pas encore été essayé en jeu.
+**État : première version de développement.** Le guide de campagne couvre l'acte 1, vérifié pour la version 1.0.1 du jeu. La lecture d'objets marche sur des textes de test ; **rien n'a encore été essayé en jeu**, et le texte exact d'un objet copié en français reste à vérifier.
 
 ![Le guide affiche la zone, ses objectifs et les bonus permanents](docs/guide.png)
 
 ## Ce qu'il fait
 
+- **Explique un objet** : copiez-le dans le jeu (Ctrl+C), appuyez sur un raccourci, et chaque ligne est expliquée en mots simples.
+- **Dit s'il est plutôt mieux que le vôtre**, avec les raisons, selon vos priorités. C'est une estimation : dans le doute, il répond « je ne peux pas juger ».
 - Affiche les objectifs de chaque zone, dans l'ordre, et signale les 5 bonus permanents de l'acte 1.
 - Avance avec vous si vous activez le suivi de zone.
 - Se personnalise : français ou anglais, trois thèmes, opacité, taille du texte, objectifs facultatifs, position.
@@ -17,20 +19,26 @@ Il affiche des informations, rien de plus : il n'envoie aucune touche ni aucun c
 
 ## Installation
 
-Il n'y a pas encore de version publiée. Le jeu doit être en mode fenêtré ou fenêtré sans bordure, car un overlay ne peut pas s'afficher sur un plein écran exclusif.
+Il n'y a pas encore de version publiée. Un installateur de test, **non signé**, est construit à chaque envoi : ouvrez la dernière exécution réussie des [vérifications](https://github.com/tk757t/masterexile/actions/workflows/ci.yml?query=branch%3Adev), puis « installateur-de-test » (il faut un compte GitHub). La marche à suivre est dans [docs/TEST-EN-JEU.md](docs/TEST-EN-JEU.md).
+
+ Le jeu doit être en mode fenêtré ou fenêtré sans bordure, car un overlay ne peut pas s'afficher sur un plein écran exclusif.
 
 | Raccourci | Action |
 | --- | --- |
+| Ctrl+Maj+D | Lire l'objet copié ; une deuxième fois : retour au guide |
+| Ctrl+Maj+F | Cocher le prochain objectif |
 | Ctrl+Maj+G | Afficher ou masquer |
 | Ctrl+Maj+L | Verrouiller ou déverrouiller |
 | Ctrl+Maj+← / → | Étape précédente ou suivante |
 
-L'icône près de l'horloge permet aussi d'afficher, de déverrouiller et de quitter.
+Tous se changent dans les réglages. L'icône près de l'horloge permet aussi d'afficher, de déverrouiller et de quitter.
 
 ## Vie privée
 
 - Aucune télémétrie, aucun compte, aucune publicité.
-- Les réglages et la progression restent sur votre ordinateur.
+- Les réglages, la progression, vos priorités et les objets enregistrés comme portés restent sur votre ordinateur.
+- **Presse-papiers : une lecture par appui** sur le raccourci, jamais en continu. Un texte qui ne ressemble pas à un objet est aussitôt oublié : il n'est ni affiché, ni gardé, ni écrit dans un journal. Le code est dans [`clipboard.rs`](src-tauri/src/clipboard.rs).
+- **« Enregistrer cet exemple »** écrit le texte de l'objet affiché dans un fichier sur votre ordinateur, seulement quand vous cliquez.
 - **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone. Les messages et les noms de personnages ne sont ni conservés ni envoyés. Le code est dans [`log.rs`](src-tauri/src/log.rs).
 
 ### Connexions réseau
