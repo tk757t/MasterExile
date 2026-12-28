@@ -1,0 +1,308 @@
+{
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "sources": {
+    "poe2db-keywords": "https://poe2db.tw/fr/Keywords",
+    "metaroad-defences": "https://metaroad.gg/poe2/walkthroughs/poe2-defences-explained",
+    "conquest-gearing": "https://conquestcapped.com/guides/path-of-exile-2/poe-2-gearing-guide/",
+    "conquest-leveling": "https://conquestcapped.com/guides/path-of-exile-2/best-leveling-gear/",
+    "poevault-minions": "https://www.poe-vault.com/poe2/witch/lich/minion-leveling-guide-2"
+  },
+  "stats": {
+    "life": {
+      "source": "metaroad-defences",
+      "what": {"fr": "La quantité de dégâts que vous pouvez subir avant de mourir.", "en": "How much damage you can take before you die."},
+      "who": {"fr": "À presque tous les personnages. Ceux qui comptent surtout sur le bouclier d'énergie en ont moins besoin.", "en": "Almost every character. Those who rely mostly on energy shield need it less."}
+    },
+    "life_inc": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Augmente votre vie maximale en proportion : plus vous avez déjà de vie, plus le gain est grand.", "en": "Raises your maximum life in proportion: the more life you already have, the bigger the gain."},
+      "who": {"fr": "Aux personnages qui misent sur la vie pour survivre et en ont déjà une bonne réserve.", "en": "Characters who rely on life to survive and already have a good amount of it."}
+    },
+    "life_regen": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Rend un peu de vie chaque seconde, sans rien faire.", "en": "Gives back a little life every second, without you doing anything."},
+      "who": {"fr": "Utile à tous entre deux combats. Ne remplace pas une fiole quand la vie baisse vite.", "en": "Useful to everyone between fights. It does not replace a flask when your life drops fast."}
+    },
+    "life_on_kill": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Rend un peu de vie chaque fois que vous tuez un ennemi.", "en": "Gives back a little life each time you kill an enemy."},
+      "who": {"fr": "À ceux qui affrontent des groupes d'ennemis faibles. Aide peu contre un boss seul.", "en": "Those fighting groups of weak enemies. It helps little against a lone boss."}
+    },
+    "life_leech": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Vous rend en vie une petite partie des dégâts de vos coups, étalée sur une seconde.", "en": "Returns a small part of your hits' damage to you as life, spread over one second."},
+      "who": {"fr": "Aux personnages qui attaquent et dont les coups font déjà beaucoup de dégâts.", "en": "Characters who attack and whose hits already deal a lot of damage."}
+    },
+    "mana": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "La réserve dépensée pour utiliser la plupart des aptitudes. Vide, elle vous empêche de les lancer.", "en": "The pool you spend to use most skills. When it is empty, you cannot use them."},
+      "who": {"fr": "À ceux qui tombent souvent à court de mana, en particulier s'ils lancent des sorts.", "en": "Those who often run out of mana, spell casters in particular."}
+    },
+    "mana_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente votre mana maximal en proportion : plus vous en avez déjà, plus le gain est grand.", "en": "Raises your maximum mana in proportion: the more you already have, the bigger the gain."},
+      "who": {"fr": "Aux lanceurs de sorts qui ont déjà une grande réserve de mana.", "en": "Spell casters who already have a large mana pool."}
+    },
+    "mana_regen_inc": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Votre mana remonte tout seul avec le temps ; ce bonus le fait remonter plus vite.", "en": "Your mana refills by itself over time; this bonus makes it refill faster."},
+      "who": {"fr": "À ceux qui utilisent leurs aptitudes sans arrêt et doivent attendre leur mana.", "en": "Those who use skills constantly and find themselves waiting for mana."}
+    },
+    "mana_on_kill": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Rend un peu de mana chaque fois que vous tuez un ennemi.", "en": "Gives back a little mana each time you kill an enemy."},
+      "who": {"fr": "À ceux qui manquent de mana face à des groupes. Aide peu contre un boss seul.", "en": "Those who run short of mana against groups. It helps little against a lone boss."}
+    },
+    "mana_leech": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Vous rend en mana une petite partie des dégâts de vos coups, étalée sur une seconde.", "en": "Returns a small part of your hits' damage to you as mana, spread over one second."},
+      "who": {"fr": "Aux personnages qui attaquent, frappent fort et manquent de mana.", "en": "Characters who attack, hit hard and run short of mana."}
+    },
+    "spirit": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Une réserve à part, occupée par les effets qui restent actifs : auras, créatures permanentes…", "en": "A separate pool, taken up by effects that stay active: auras, permanent minions…"},
+      "who": {"fr": "À ceux qui ont une aptitude permanente à activer. Sans elle, l'esprit en trop ne sert à rien.", "en": "Those with a permanent skill to turn on. Without one, spare spirit does nothing."}
+    },
+    "res_fire": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Réduit les dégâts de feu que vous subissez, jusqu'à 75 % par défaut.", "en": "Reduces the fire damage you take, up to 75% by default."},
+      "who": {"fr": "À tous. Elle baisse au fil des actes : il faut la remonter grâce à l'équipement.", "en": "Everyone. It drops as you move through the acts, so your gear has to make up for it."}
+    },
+    "res_cold": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Réduit les dégâts de froid que vous subissez, jusqu'à 75 % par défaut.", "en": "Reduces the cold damage you take, up to 75% by default."},
+      "who": {"fr": "À tous. Elle baisse au fil des actes : il faut la remonter grâce à l'équipement.", "en": "Everyone. It drops as you move through the acts, so your gear has to make up for it."}
+    },
+    "res_lightning": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Réduit les dégâts de foudre que vous subissez, jusqu'à 75 % par défaut.", "en": "Reduces the lightning damage you take, up to 75% by default."},
+      "who": {"fr": "À tous. Elle baisse au fil des actes : il faut la remonter grâce à l'équipement.", "en": "Everyone. It drops as you move through the acts, so your gear has to make up for it."}
+    },
+    "res_chaos": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Réduit les dégâts de chaos subis, jusqu'à 75 % par défaut. Le chaos entame deux fois plus le bouclier d'énergie.", "en": "Reduces chaos damage taken, up to 75% by default. Chaos removes twice as much energy shield."},
+      "who": {"fr": "À tous, souvent après les trois résistances élémentaires, qui, elles, baissent au fil des actes.", "en": "Everyone, often after the three elemental resistances, which drop as you move through the acts."}
+    },
+    "res_all": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Augmente d'un coup les résistances au feu, au froid et à la foudre. Le chaos n'est pas compris.", "en": "Raises fire, cold and lightning resistance at once. Chaos is not included."},
+      "who": {"fr": "À tous, surtout si plusieurs de ces résistances sont sous leur maximum.", "en": "Everyone, especially if several of these resistances are below their maximum."}
+    },
+    "max_res": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Relève la limite d'une résistance, de 75 % par défaut, sans jamais dépasser 90 %.", "en": "Raises the limit of a resistance, 75% by default, and never beyond 90%."},
+      "who": {"fr": "À ceux dont la résistance atteint déjà sa limite. En dessous, ce bonus ne change rien.", "en": "Those whose resistance is already at its limit. Below it, this bonus changes nothing."}
+    },
+    "armour": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Réduit les dégâts physiques des coups reçus. Elle protège mieux des petits coups que des gros.", "en": "Reduces physical damage from hits you take. It works better against small hits than big ones."},
+      "who": {"fr": "Aux personnages qui portent de l'armure lourde et se battent au contact.", "en": "Characters who wear heavy armour and fight up close."}
+    },
+    "armour_inc": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Augmente l'armure en proportion : plus il y en a au départ, plus le gain est grand.", "en": "Raises armour in proportion: the more there is to begin with, the bigger the gain."},
+      "who": {"fr": "À ceux qui misent déjà sur l'armure. Presque sans effet si vous en avez peu.", "en": "Those already relying on armour. It does almost nothing if you have little."}
+    },
+    "evasion": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Donne une chance d'éviter entièrement un coup ennemi. Elle ne réduit pas les coups qui passent.", "en": "Gives a chance to avoid an enemy hit entirely. It does not reduce the hits that land."},
+      "who": {"fr": "Aux personnages qui portent un équipement léger, lié à la Dextérité.", "en": "Characters wearing light gear, tied to Dexterity."}
+    },
+    "evasion_inc": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Augmente l'évasion en proportion : plus il y en a au départ, plus le gain est grand.", "en": "Raises evasion in proportion: the more there is to begin with, the bigger the gain."},
+      "who": {"fr": "À ceux qui misent déjà sur l'évasion. Presque sans effet si vous en avez peu.", "en": "Those already relying on evasion. It does almost nothing if you have little."}
+    },
+    "energy_shield": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Une réserve qui encaisse les dégâts avant la vie. Le poison et le saignement passent au travers.", "en": "A pool that takes damage before your life does. Poison and bleeding go straight through it."},
+      "who": {"fr": "Aux personnages qui portent un équipement lié à l'Intelligence, souvent des lanceurs de sorts.", "en": "Characters wearing gear tied to Intelligence, often spell casters."}
+    },
+    "energy_shield_inc": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Augmente le bouclier d'énergie en proportion : plus il y en a au départ, plus le gain est grand.", "en": "Raises energy shield in proportion: the more there is to begin with, the bigger the gain."},
+      "who": {"fr": "À ceux qui misent déjà sur le bouclier d'énergie. Sans bouclier, il n'apporte rien.", "en": "Those already relying on energy shield. Without any shield, it gives nothing."}
+    },
+    "energy_shield_recharge": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Le bouclier d'énergie remonte seul si vous cessez d'en perdre un moment ; ce bonus accélère son retour.", "en": "Energy shield refills by itself once you stop losing it for a while; this bonus speeds up its return."},
+      "who": {"fr": "À ceux qui ont un grand bouclier d'énergie et savent se mettre à l'abri quelques secondes.", "en": "Those with a large energy shield who can get to safety for a few seconds."}
+    },
+    "block": {
+      "source": "metaroad-defences",
+      "what": {"fr": "La chance d'arrêter un coup et tous ses dégâts. Certains coups de boss ne se bloquent pas.", "en": "The chance to stop a hit and all its damage. Some boss hits cannot be blocked."},
+      "who": {"fr": "Surtout aux personnages qui portent un bouclier.", "en": "Mostly characters who carry a shield."}
+    },
+    "stun_threshold": {
+      "source": "metaroad-defences",
+      "what": {"fr": "Plus il est haut, moins les coups reçus risquent de vous étourdir, donc d'interrompre votre action.", "en": "The higher it is, the less likely hits are to stun you and interrupt what you are doing."},
+      "who": {"fr": "Aux personnages au contact, et à ceux qui ont peu de vie : ce seuil part de la vie maximale.", "en": "Characters fighting up close, and those with little life: this threshold starts from maximum life."}
+    },
+    "thorns": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Inflige des dégâts aux ennemis qui vous frappent au corps à corps.", "en": "Deals damage to enemies that hit you in melee."},
+      "who": {"fr": "Aux personnages solides, prêts à recevoir des coups. Inutile si vous restez à distance.", "en": "Sturdy characters willing to take hits. No use if you stay at range."}
+    },
+    "str": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Permet de porter les objets et aptitudes qui en demandent. Chaque point donne aussi 2 de vie maximale.", "en": "Lets you use the items and skills that require it. Each point also gives 2 maximum life."},
+      "who": {"fr": "Surtout à ceux qui portent des armures lourdes ou des armes de mêlée.", "en": "Mostly those using heavy armour or melee weapons."}
+    },
+    "dex": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Permet de porter les objets et aptitudes qui en demandent. Donne aussi de la précision, pour toucher.", "en": "Lets you use the items and skills that require it. Also gives accuracy, which helps you hit."},
+      "who": {"fr": "Surtout à ceux qui portent un équipement d'évasion ou des armes à distance, comme l'arc.", "en": "Mostly those using evasion gear or ranged weapons, such as bows."}
+    },
+    "int": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Permet de porter les objets et aptitudes qui en demandent. Chaque point donne aussi 2 de mana maximal.", "en": "Lets you use the items and skills that require it. Each point also gives 2 maximum mana."},
+      "who": {"fr": "Surtout à ceux qui lancent des sorts ou portent un équipement à bouclier d'énergie.", "en": "Mostly those casting spells or wearing energy shield gear."}
+    },
+    "all_attributes": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente à la fois la Force, la Dextérité et l'Intelligence.", "en": "Raises Strength, Dexterity and Intelligence all at once."},
+      "who": {"fr": "À ceux à qui il manque quelques points, dans plusieurs attributs, pour porter un objet ou une gemme.", "en": "Those a few points short, in several attributes, of using an item or a gem."}
+    },
+    "less_requirements": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Cet objet demande moins de Force, de Dextérité ou d'Intelligence pour être porté.", "en": "This item needs less Strength, Dexterity or Intelligence to be worn."},
+      "who": {"fr": "À ceux qui n'ont pas assez d'attributs pour le porter. Sinon, cette ligne n'apporte rien.", "en": "Those without enough attributes to wear it. Otherwise this line gives nothing."}
+    },
+    "move_speed": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Vous vous déplacez plus vite. Ce bonus se trouve surtout sur les bottes.", "en": "You move faster. This bonus is found mostly on boots."},
+      "who": {"fr": "À tous : elle aide à éviter les attaques et raccourcit les trajets.", "en": "Everyone: it helps you avoid attacks and shortens every trip."}
+    },
+    "attack_speed": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Vous attaquez plus souvent, donc vous faites plus de dégâts dans le même temps.", "en": "You attack more often, so you deal more damage in the same time."},
+      "who": {"fr": "À ceux qui attaquent avec une arme. N'accélère pas les sorts.", "en": "Those who attack with a weapon. It does not speed up spells."}
+    },
+    "cast_speed": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Vous lancez vos sorts plus vite, donc plus souvent dans le même temps.", "en": "You cast your spells faster, so you cast more of them in the same time."},
+      "who": {"fr": "À ceux qui lancent des sorts. N'accélère pas les attaques avec une arme.", "en": "Those who cast spells. It does not speed up weapon attacks."}
+    },
+    "add_phys": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des dégâts physiques à vos attaques. L'armure de l'ennemi peut les réduire.", "en": "Adds physical damage to your attacks. Enemy armour can reduce it."},
+      "who": {"fr": "Aux personnages qui attaquent avec une arme, plutôt qu'à ceux qui lancent des sorts.", "en": "Characters who attack with a weapon, rather than those who cast spells."}
+    },
+    "add_fire": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des dégâts de feu à vos attaques. La résistance de l'ennemi peut les réduire.", "en": "Adds fire damage to your attacks. Enemy resistance can reduce it."},
+      "who": {"fr": "Aux personnages qui attaquent avec une arme, plutôt qu'à ceux qui lancent des sorts.", "en": "Characters who attack with a weapon, rather than those who cast spells."}
+    },
+    "add_cold": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des dégâts de froid à vos attaques. La résistance de l'ennemi peut les réduire.", "en": "Adds cold damage to your attacks. Enemy resistance can reduce it."},
+      "who": {"fr": "Aux personnages qui attaquent avec une arme, plutôt qu'à ceux qui lancent des sorts.", "en": "Characters who attack with a weapon, rather than those who cast spells."}
+    },
+    "add_lightning": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des dégâts de foudre à vos attaques. La résistance de l'ennemi peut les réduire.", "en": "Adds lightning damage to your attacks. Enemy resistance can reduce it."},
+      "who": {"fr": "Aux personnages qui attaquent avec une arme, plutôt qu'à ceux qui lancent des sorts.", "en": "Characters who attack with a weapon, rather than those who cast spells."}
+    },
+    "add_chaos": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des dégâts de chaos à vos attaques. La résistance de l'ennemi peut les réduire.", "en": "Adds chaos damage to your attacks. Enemy resistance can reduce it."},
+      "who": {"fr": "Aux personnages qui attaquent avec une arme, plutôt qu'à ceux qui lancent des sorts.", "en": "Characters who attack with a weapon, rather than those who cast spells."}
+    },
+    "phys_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion les dégâts physiques que vous infligez déjà.", "en": "Raises, in proportion, the physical damage you already deal."},
+      "who": {"fr": "À ceux dont l'arme ou l'aptitude principale fait des dégâts physiques. Sans effet sur les autres types.", "en": "Those whose weapon or main skill deals physical damage. It has no effect on other types."}
+    },
+    "fire_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion les dégâts de feu que vous infligez déjà.", "en": "Raises, in proportion, the fire damage you already deal."},
+      "who": {"fr": "À ceux dont l'arme ou l'aptitude principale fait des dégâts de feu. Sans effet sur les autres types.", "en": "Those whose weapon or main skill deals fire damage. It has no effect on other types."}
+    },
+    "cold_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion les dégâts de froid que vous infligez déjà.", "en": "Raises, in proportion, the cold damage you already deal."},
+      "who": {"fr": "À ceux dont l'arme ou l'aptitude principale fait des dégâts de froid. Sans effet sur les autres types.", "en": "Those whose weapon or main skill deals cold damage. It has no effect on other types."}
+    },
+    "lightning_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion les dégâts de foudre que vous infligez déjà.", "en": "Raises, in proportion, the lightning damage you already deal."},
+      "who": {"fr": "À ceux dont l'arme ou l'aptitude principale fait des dégâts de foudre. Sans effet sur les autres types.", "en": "Those whose weapon or main skill deals lightning damage. It has no effect on other types."}
+    },
+    "chaos_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion les dégâts de chaos que vous infligez déjà.", "en": "Raises, in proportion, the chaos damage you already deal."},
+      "who": {"fr": "À ceux dont l'arme ou l'aptitude principale fait des dégâts de chaos. Sans effet sur les autres types.", "en": "Those whose weapon or main skill deals chaos damage. It has no effect on other types."}
+    },
+    "elemental_attack_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion les dégâts de feu, de froid et de foudre de vos attaques.", "en": "Raises, in proportion, the fire, cold and lightning damage of your attacks."},
+      "who": {"fr": "À ceux qui attaquent avec une arme et font des dégâts élémentaires. Sans effet sur les sorts.", "en": "Those who attack with a weapon and deal elemental damage. It has no effect on spells."}
+    },
+    "spell_inc": {
+      "source": "conquest-gearing",
+      "what": {"fr": "Augmente en proportion les dégâts de vos sorts.", "en": "Raises, in proportion, the damage of your spells."},
+      "who": {"fr": "À ceux qui lancent des sorts. Sans effet sur les attaques avec une arme.", "en": "Those who cast spells. It has no effect on weapon attacks."}
+    },
+    "crit_chance_inc": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente en proportion vos chances de touche critique, un coup qui fait plus de dégâts.", "en": "Raises, in proportion, your chance of a critical hit, a hit that deals more damage."},
+      "who": {"fr": "À ceux dont l'arme ou le sort a déjà de bonnes chances de critique au départ.", "en": "Those whose weapon or spell already starts with a good critical hit chance."}
+    },
+    "crit_chance_add": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "S'ajoute directement à vos chances de touche critique, un coup qui fait plus de dégâts.", "en": "Adds directly to your chance of a critical hit, a hit that deals more damage."},
+      "who": {"fr": "À ceux qui misent sur les touches critiques. Sur une arme, il profite aux attaques de cette arme.", "en": "Those relying on critical hits. On a weapon, it helps that weapon's attacks."}
+    },
+    "crit_damage": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Rend vos touches critiques plus fortes. Par défaut, elles infligent 100 % de dégâts en plus.", "en": "Makes your critical hits stronger. By default, they deal 100% extra damage."},
+      "who": {"fr": "À ceux qui font souvent des touches critiques. Peu utile si les vôtres sont rares.", "en": "Those who land critical hits often. Of little use if yours are rare."}
+    },
+    "accuracy": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente les chances que vos attaques touchent au lieu d'être évitées, surtout de loin.", "en": "Raises the chance that your attacks hit instead of being evaded, especially from afar."},
+      "who": {"fr": "À ceux qui attaquent avec une arme et ratent souvent. Les sorts n'en ont pas besoin.", "en": "Those who attack with a weapon and often miss. Spells do not need it."}
+    },
+    "level_spell": {
+      "source": "conquest-gearing",
+      "what": {"fr": "Ajoute des niveaux à vos sorts, ce qui les rend plus puissants.", "en": "Adds levels to your spells, which makes them more powerful."},
+      "who": {"fr": "À ceux dont l'aptitude principale est un sort. Sans effet sur les attaques.", "en": "Those whose main skill is a spell. It has no effect on attacks."}
+    },
+    "level_melee": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des niveaux à vos aptitudes de mêlée, celles du corps à corps, ce qui les rend plus puissantes.", "en": "Adds levels to your melee skills, the ones used up close, which makes them more powerful."},
+      "who": {"fr": "À ceux dont l'aptitude principale frappe au corps à corps.", "en": "Those whose main skill strikes up close."}
+    },
+    "level_projectile": {
+      "source": "conquest-leveling",
+      "what": {"fr": "Ajoute des niveaux à vos aptitudes qui tirent ou lancent un projectile, comme une flèche, ce qui les rend plus puissantes.", "en": "Adds levels to your skills that fire or throw a projectile, such as an arrow, which makes them more powerful."},
+      "who": {"fr": "À ceux dont l'aptitude principale tire ou lance des projectiles, comme avec un arc.", "en": "Those whose main skill fires or throws projectiles, as with a bow."}
+    },
+    "level_minion": {
+      "source": "poevault-minions",
+      "what": {"fr": "Ajoute des niveaux à vos aptitudes qui invoquent des créatures alliées, ce qui les rend plus puissantes.", "en": "Adds levels to your skills that summon allied minions, which makes them more powerful."},
+      "who": {"fr": "À ceux qui laissent leurs créatures se battre pour eux.", "en": "Those who let their minions do the fighting."}
+    },
+    "minion_damage": {
+      "source": "poevault-minions",
+      "what": {"fr": "Augmente les dégâts infligés par les créatures que vous invoquez, pas les vôtres.", "en": "Raises the damage dealt by the minions you summon, not your own."},
+      "who": {"fr": "À ceux dont les créatures font l'essentiel des dégâts. Inutile si vous n'en invoquez pas.", "en": "Those whose minions deal most of the damage. No use if you do not summon any."}
+    },
+    "minion_life": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente la vie des créatures que vous invoquez : elles meurent moins vite.", "en": "Raises the life of the minions you summon, so they die less quickly."},
+      "who": {"fr": "À ceux dont les créatures tombent souvent au combat. Inutile si vous n'en invoquez pas.", "en": "Those whose minions often fall in battle. No use if you do not summon any."}
+    },
+    "rarity": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Augmente les chances que les objets laissés par les ennemis soient magiques, rares ou uniques.", "en": "Raises the chance that items dropped by enemies are magic, rare or unique."},
+      "who": {"fr": "À ceux qui survivent déjà bien : ce bonus ne vous rend ni plus fort ni plus résistant.", "en": "Those who already survive well: this bonus makes you neither stronger nor tougher."}
+    },
+    "light_radius": {
+      "source": "poe2db-keywords",
+      "what": {"fr": "Éclaire plus loin autour de vous dans les lieux sombres et révèle la carte sur une plus grande distance.", "en": "Lights up more of the dark around you and reveals the map from further away."},
+      "who": {"fr": "À ceux que l'obscurité gêne. C'est un confort : il n'ajoute ni dégâts ni protection.", "en": "Those bothered by the dark. It is a comfort: it adds neither damage nor protection."}
+    }
+  }
+}
