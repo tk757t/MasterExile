@@ -49,7 +49,21 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 ## Bloqué
 
 - **Vérifier l'installateur lui-même** : le téléchargement des fichiers construits n'est pas accessible depuis l'environnement des agents. Seule la réussite de la construction est connue.
-- **Épingler l'action SignPath** par son identifiant de commit : à faire avant d'activer la signature.
+- **Licences des bibliothèques** : leurs notices ne sont pas encore jointes à l'installateur. À faire avant la première version publiée.
+
+## Contrôle de sécurité, 28 décembre 2026
+
+Un agent qui n'a pas écrit le code l'a relu et a tenté des entrées piégées. Rien de critique. Ce n'est pas un audit professionnel, et rien n'a été essayé sous Windows à la main.
+
+| Constat | État |
+| --- | --- |
+| Un texte non reconnu restait en mémoire si on quittait l'écran par un raccourci | corrigé |
+| Une sauvegarde piégée pouvait prendre Ctrl+C, Ctrl+V ou Alt+F4 | corrigé, testé |
+| Un emplacement réseau de `Client.txt` était accepté | refusé, testé. Un lecteur réseau monté reste possible |
+| Un fichier `.tmp` voisin pouvait être écrasé à l'enregistrement | corrigé |
+| Politique de contenu de la page incomplète | complétée |
+| Outils de construction non figés | figés par identifiant et `package-lock.json` |
+| Notices des bibliothèques absentes | à faire, voir « Bloqué » |
 
 ## Décisions prises
 

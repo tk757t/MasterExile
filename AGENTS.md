@@ -50,7 +50,7 @@ Un manquement peut entraîner la fermeture par GGG des comptes des auteurs **et 
 - L'utilisateur doit savoir ce qui est lu et ce qui en est fait.
 - Écran et presse-papiers : une seule lecture par appui manuel sur une touche. Aucune surveillance continue.
 - Le joueur copie lui-même l'objet. MasterExile n'envoie pas Ctrl+C à sa place. Un texte qui n'est pas un objet du jeu n'est ni affiché, ni gardé.
-- Fenêtre active : seul son titre peut être lu, pour savoir si le jeu est au premier plan.
+- Fenêtre active : seul son titre peut être lu, pour savoir si le jeu est au premier plan, et si elle appartient à MasterExile lui-même.
 - Journal du jeu : lecture désactivée par défaut, activée par l'utilisateur. Seul l'identifiant de zone est conservé.
 
 **Aucune action dans le jeu**

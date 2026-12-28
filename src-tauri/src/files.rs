@@ -68,10 +68,16 @@ fn with_extension(path: PathBuf, extension: &str) -> PathBuf {
 
 /// Écrit à côté, puis remplace : un disque plein ne détruit pas le fichier précédent.
 fn replace(path: &Path, text: &str) -> std::io::Result<()> {
+    use std::io::Write;
+    let time = std::time::UNIX_EPOCH.elapsed().map_or(0, |d| d.as_nanos());
     let mut name = path.as_os_str().to_owned();
-    name.push(".tmp");
+    name.push(format!(".{time}.tmp"));
     let temporary = PathBuf::from(name);
-    let done = std::fs::write(&temporary, text).and_then(|()| std::fs::rename(&temporary, path));
+    // `create_new` : un fichier déjà présent sous ce nom n'est jamais touché.
+    let mut file = std::fs::File::create_new(&temporary)?;
+    let written = file.write_all(text.as_bytes());
+    drop(file);
+    let done = written.and_then(|()| std::fs::rename(&temporary, path));
     if done.is_err() {
         let _ = std::fs::remove_file(&temporary);
     }

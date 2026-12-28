@@ -66,7 +66,7 @@ No telemetry, no account, no ads. Your settings, progress and items stay on your
 
 - **Clipboard.** One read per press of the shortcut, never continuously. Text that does not look like a copied item is forgotten at once. Text that looks like one but is not understood is not displayed, and stays in memory only while that screen is open, so that you can save it.
 - **"Save this example".** Writes the item text to a file on your computer, only when you click.
-- **Active window title.** To hide outside the game, MasterExile checks twice a second whether the active window is called "Path of Exile 2". The title is compared, then forgotten. On by default, can be turned off.
+- **Active window title.** To hide outside the game, MasterExile checks twice a second whether the active window is called "Path of Exile 2". The title is compared, then forgotten. It also checks whether that window is its own. On by default, can be turned off.
 - **Zone tracking, off by default.** If you turn it on, MasterExile reads new lines of the game's log (`Client.txt`) and keeps only the area ID.
 - **Files.** A build, profile, filter or backup is opened or saved only when you ask, where you choose. A backup contains your settings, progress, profiles, build, worn items, level and resistances, but not the location of `Client.txt`. The code is in [`files.rs`](src-tauri/src/files.rs).
 - **Overlay position.** Kept for each screen in a settings file.
@@ -87,8 +87,9 @@ The guide was written for version 1.0.1 of the game, from [public sources](docs/
 To build, you need [Rust](https://rustup.rs), Node.js and the [Tauri prerequisites](https://tauri.app/start/prerequisites/):
 
 ```sh
+npm ci
 npm test
-npx @tauri-apps/cli@2.13.1 build
+npx tauri build
 ```
 
 The code is under the [MIT](LICENSE) licence: reuse it anywhere, keeping the "MasterExile" credit.

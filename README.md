@@ -66,7 +66,7 @@ Aucune télémétrie, aucun compte, aucune publicité. Vos réglages, votre prog
 
 - **Presse-papiers.** Une lecture par appui sur le raccourci, jamais en continu. Un texte qui ne ressemble pas à une copie d'objet est aussitôt oublié. Un texte qui y ressemble sans être compris n'est pas affiché et reste en mémoire le temps de l'écran, pour que vous puissiez l'enregistrer.
 - **« Enregistrer cet exemple ».** Écrit le texte de l'objet dans un fichier sur votre ordinateur, seulement quand vous cliquez.
-- **Titre de la fenêtre active.** Pour se masquer hors du jeu, MasterExile regarde deux fois par seconde si la fenêtre active s'appelle « Path of Exile 2 ». Le titre est comparé, puis oublié. Réglage activé par défaut, désactivable.
+- **Titre de la fenêtre active.** Pour se masquer hors du jeu, MasterExile regarde deux fois par seconde si la fenêtre active s'appelle « Path of Exile 2 ». Le titre est comparé, puis oublié. Il regarde aussi si cette fenêtre est la sienne. Réglage activé par défaut, désactivable.
 - **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone.
 - **Fichiers.** Un build, un profil, un filtre ou une sauvegarde est ouvert ou enregistré seulement quand vous le demandez, là où vous le choisissez. Une sauvegarde contient vos réglages, votre progression, vos profils, votre build, vos objets portés, votre niveau et vos résistances, mais pas l'emplacement de `Client.txt`. Le code est dans [`files.rs`](src-tauri/src/files.rs).
 - **Position de l'overlay.** Gardée pour chaque écran dans un fichier de réglages.
@@ -87,8 +87,9 @@ Le guide a été écrit pour la version 1.0.1 du jeu, à partir de [sources publ
 Pour compiler, il faut [Rust](https://rustup.rs), Node.js et les [prérequis de Tauri](https://tauri.app/start/prerequisites/) :
 
 ```sh
+npm ci
 npm test
-npx @tauri-apps/cli@2.13.1 build
+npx tauri build
 ```
 
 Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ».

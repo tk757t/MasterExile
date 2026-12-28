@@ -18,6 +18,9 @@ const panel = document.getElementById('panel');
 const VIEWS = { guide: guideView, route: routeView, item: itemView, character: characterView, resistances: resistancesView, build: buildView, filter: filterView, cards: cardsView, settings: settingsView, welcome: welcomeView };
 const TABS = ['guide', 'item', 'character', 'cards', 'settings'];
 
+/** Un texte non reconnu n'est pas gardé en mémoire une fois l'écran quitté, quelle que soit la sortie. */
+function forgetUnread() { if (store.item?.error) store.item = null; }
+
 /** Ce que les écrans peuvent demander. */
 const app = {
   render,
@@ -25,8 +28,7 @@ const app = {
     stopCapture();
     store.fileNotice = null;
     store.pendingBackup = null;
-    // Un texte non reconnu n'est pas gardé en mémoire une fois l'écran quitté.
-    if (view !== 'item' && store.item?.error) store.item = null;
+    if (view !== 'item') forgetUnread();
     store.view = view;
     render();
   },
@@ -115,6 +117,7 @@ function onZone(zone) {
 
 function onCheck() {
   if (store.view === 'welcome') return;
+  forgetUnread();
   store.view = 'guide';
   const next = tickNext(store.progress, store.data.stages, store.zone);
   if (next === store.progress) render();
@@ -201,7 +204,7 @@ async function setTracking(on) {
   try {
     await (on ? invoke('start_tracking', { path: store.settings.logPath }) : invoke('stop_tracking'));
   } catch (error) {
-    store.trackingError = ['not_found', 'wrong_file', 'app'].includes(error) ? error : 'other';
+    store.trackingError = ['not_found', 'wrong_file', 'network', 'app'].includes(error) ? error : 'other';
     if (on) invoke('stop_tracking').catch(() => {});
   }
   app.set('tracking', on && !store.trackingError);
@@ -239,7 +242,7 @@ async function start() {
   if (!tauri) return;
   const { listen } = tauri.event;
   await listen('zone', (e) => onZone(e.payload));
-  await listen('step', (e) => { if (store.view === 'welcome') return; store.view = 'guide'; app.setProgress(go(store.progress, store.data.stages, store.progress.stage + e.payload)); });
+  await listen('step', (e) => { if (store.view === 'welcome') return; forgetUnread(); store.view = 'guide'; app.setProgress(go(store.progress, store.data.stages, store.progress.stage + e.payload)); });
   await listen('check', onCheck);
   await listen('item', (e) => onItem(e.payload));
   await listen('locked', (e) => { store.locked = e.payload; render(); });

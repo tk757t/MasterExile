@@ -16,7 +16,7 @@ La piste retenue est [SignPath Foundation](https://signpath.org), qui signe grat
 | Fonctions décrites sur la page de téléchargement | Dans le README seulement | Les reprendre dans la page de la version |
 | Ni logiciel indésirable, ni outil de piratage | L'overlay ne lit pas la mémoire du jeu et ne lui envoie rien | L'expliquer dans la candidature |
 | Ne signer que ses propres fichiers | Installateur et programme construits depuis ce dépôt | |
-| Double authentification, sur GitHub et SignPath | **Inconnu** | À vérifier par le responsable |
+| Double authentification, sur GitHub et SignPath | Activée sur GitHub, d'après le responsable | À activer sur SignPath à la création du compte |
 | Auteurs, relecteurs, approbateurs | Une seule personne, `tk757t` | Demander si elle peut tenir les trois rôles |
 | Chaque version approuvée à la main | Pas encore réglé | Étape 5 |
 | Changements du système annoncés | En partie, dans le README | Décrire ce que l'installateur ajoute |
@@ -51,7 +51,7 @@ La piste retenue est [SignPath Foundation](https://signpath.org), qui signe grat
 | Variable | `SIGNPATH_ACTIF` | `oui`, **en dernier** |
 
 7. **Protéger le jeton avant d'activer quoi que ce soit** :
-   - dans `ci.yml`, remplacer `@v3` par l'identifiant complet du commit de cette version de l'action SignPath : une étiquette peut être déplacée par un tiers ;
+   - dans `ci.yml`, vérifier que l'identifiant de commit de l'action SignPath correspond à la version voulue. Il est déjà figé ;
    - ranger le secret dans un environnement GitHub limité aux étiquettes `v*`, avec votre approbation.
 
 ## Ce qui se passe ensuite

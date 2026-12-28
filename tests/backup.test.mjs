@@ -146,3 +146,11 @@ test('exporter des données absentes ou abîmées ne fait pas d’exception', ()
     assert.deepEqual(importProfile(exportProfile(raw), known), { ok: true, name: '', weights: {} });
   }
 });
+
+test('raccourcis : une sauvegarde ne peut pas prendre Ctrl+C ou Alt+F4', async () => {
+  const { restoreKeys, fromEvent, DEFAULT_KEYS } = await import('../ui/keys.js');
+  const keys = restoreKeys({ item: 'Control+KeyC', toggle: 'Control+KeyV', lock: 'Alt+F4', check: 'Control+Alt+KeyK' });
+  assert.deepEqual(keys, { ...DEFAULT_KEYS, check: 'Control+Alt+KeyK' });
+  assert.equal(fromEvent({ key: 'c', code: 'KeyC', ctrlKey: true }), 'invalid');
+  assert.equal(fromEvent({ key: 'C', code: 'KeyC', ctrlKey: true, shiftKey: true }), 'Control+Shift+KeyC');
+});

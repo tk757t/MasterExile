@@ -28,6 +28,13 @@ pub fn action(app: &AppHandle, shortcut: &Shortcut) -> Option<&'static str> {
     app.state::<Active>().action(shortcut)
 }
 
+/// Raccourcis courants (copier, coller, fermer…) : pris ici, ils ne marcheraient plus nulle part.
+fn reserved(s: &Shortcut) -> bool {
+    use tauri_plugin_global_shortcut::{Code::*, Modifiers};
+    (s.mods == Modifiers::CONTROL && matches!(s.key, KeyA | KeyC | KeyV | KeyX | KeyZ | KeyS))
+        || (s.mods == Modifiers::ALT && matches!(s.key, F4 | Space))
+}
+
 /// Lit les choix du joueur. Un raccourci sans Ctrl ou Alt gênerait la frappe : refusé.
 fn parse(
     keys: &HashMap<String, String>,
@@ -39,7 +46,7 @@ fn parse(
             continue;
         };
         match Shortcut::from_str(text) {
-            Ok(s) if s.mods.intersects(Modifiers::CONTROL | Modifiers::ALT) => {
+            Ok(s) if s.mods.intersects(Modifiers::CONTROL | Modifiers::ALT) && !reserved(&s) => {
                 if wanted.iter().any(|(other, _)| *other == s) {
                     errors.insert(action, "duplicate");
                 } else {
@@ -113,5 +120,14 @@ mod tests {
             errors,
             HashMap::from([("toggle", "invalid"), ("next", "duplicate"), ("check", "invalid")])
         );
+    }
+
+    #[test]
+    fn refuse_les_raccourcis_courants() {
+        let keys = |text: &str| HashMap::from([("item".to_owned(), text.to_owned())]);
+        for text in ["Control+KeyC", "Control+KeyV", "Alt+F4"] {
+            assert_eq!(parse(&keys(text)).1.get("item"), Some(&"invalid"), "{text}");
+        }
+        assert!(parse(&keys("Control+Shift+KeyC")).1.is_empty());
     }
 }
