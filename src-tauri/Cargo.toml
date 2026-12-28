@@ -20,6 +20,8 @@ tauri-plugin-single-instance = "2"
 # Lecture du presse-papiers en quelques lignes sûres. Licence BSL-1.0, compatible MIT.
 [target.'cfg(windows)'.dependencies]
 clipboard-win = "5"
+# Fenêtres « Ouvrir » et « Enregistrer » de Windows. Licence MIT.
+rfd = { version = "0.18", default-features = false }
 # Déjà utilisée par Tauri : afficher la fenêtre sans prendre le clavier au jeu, savoir s'il est au premier plan.
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
 

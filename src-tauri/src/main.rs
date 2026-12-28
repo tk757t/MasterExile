@@ -7,6 +7,7 @@
 
 mod autohide;
 mod clipboard;
+mod files;
 mod log;
 mod native;
 mod position;
@@ -325,6 +326,8 @@ fn main() {
             list_screens,
             move_to_screen,
             set_auto_hide,
+            files::open_file,
+            files::save_file,
             shortcuts::set_shortcuts
         ])
         .setup(|app| {

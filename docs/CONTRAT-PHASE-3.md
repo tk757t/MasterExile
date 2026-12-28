@@ -6,7 +6,7 @@ Fonctions pures, sans DOM ni stockage, sans exception quel que soit le fichier. 
 
 ```
 open_file(kind)              // kind : 'build' | 'profile' | 'backup' -> texte, ou null si le joueur annule ; erreurs : 'too_big' | 'not_text' | 'other'
-save_file(kind, name, text)  // kind : 'profile' | 'backup' | 'filter' -> true, ou false si annulé ; erreur : 'other'
+save_file(kind, name, text)  // kind : 'profile' | 'backup' | 'filter' -> true, ou false si annulé ; erreurs : 'exists' (un autre fichier serait écrasé) | 'other'
 ```
 
 Le joueur choisit toujours l'emplacement dans la fenêtre de Windows. L'extension est imposée : `.build`, `.json`, `.filter`. Taille lue : 1 Mo au plus. La page n'a aucun autre accès aux fichiers.
