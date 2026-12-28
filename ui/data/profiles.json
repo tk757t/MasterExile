@@ -1,0 +1,51 @@
+{
+  "profiles": [
+    { "id": "survival",
+      "label": {"fr":"Survie","en":"Survival"},
+      "hint": {"fr":"Rester en vie avant tout ; les dégâts comptent un peu.","en":"Staying alive comes first; damage counts a little."},
+      "weights": {
+        "life": 5, "life_inc": 5, "life_regen": 3, "life_on_kill": 1, "life_leech": 2, "mana": 1, "mana_regen_inc": 1, "spirit": 2,
+        "res_fire": 5, "res_cold": 5, "res_lightning": 5, "res_chaos": 3, "max_res": 4, "armour": 4, "armour_inc": 3, "evasion": 4,
+        "evasion_inc": 3, "energy_shield": 4, "energy_shield_inc": 3, "energy_shield_recharge": 2, "block": 4, "stun_threshold": 2, "thorns": 1, "str": 1,
+        "dex": 1, "int": 1, "move_speed": 4, "attack_speed": 1, "cast_speed": 1, "dps_phys": 3, "dps_elemental": 3, "add_phys": 1,
+        "add_fire": 1, "add_cold": 1, "add_lightning": 1, "add_chaos": 1, "spell_inc": 1, "level_spell": 2, "level_melee": 2, "level_projectile": 2,
+        "level_minion": 2 } },
+    { "id": "physical",
+      "label": {"fr":"Attaques physiques","en":"Physical attacks"},
+      "hint": {"fr":"Frapper avec une arme aux dégâts surtout physiques.","en":"Hitting with a weapon that deals mostly physical damage."},
+      "weights": {
+        "life": 3, "life_inc": 3, "life_regen": 1, "life_on_kill": 1, "life_leech": 3, "mana": 1, "mana_regen_inc": 1, "mana_on_kill": 1,
+        "mana_leech": 2, "spirit": 2, "res_fire": 3, "res_cold": 3, "res_lightning": 3, "res_chaos": 1, "max_res": 2, "armour": 2,
+        "armour_inc": 1, "evasion": 2, "evasion_inc": 1, "energy_shield": 2, "energy_shield_inc": 1, "block": 2, "stun_threshold": 1, "str": 2,
+        "dex": 2, "int": 1, "move_speed": 4, "attack_speed": 4, "dps_phys": 5, "dps_elemental": 3, "add_phys": 5, "add_fire": 2,
+        "add_cold": 2, "add_lightning": 2, "add_chaos": 2, "phys_inc": 4, "elemental_attack_inc": 1, "crit_chance_inc": 2, "crit_chance_add": 2, "crit_damage": 2,
+        "accuracy": 3, "level_melee": 5, "level_projectile": 5 } },
+    { "id": "elemental",
+      "label": {"fr":"Attaques élémentaires","en":"Elemental attacks"},
+      "hint": {"fr":"Frapper avec une arme de feu, de froid ou de foudre.","en":"Hitting with a fire, cold or lightning weapon."},
+      "weights": {
+        "life": 3, "life_inc": 3, "life_regen": 1, "life_on_kill": 1, "life_leech": 1, "mana": 2, "mana_regen_inc": 1, "mana_on_kill": 1,
+        "mana_leech": 1, "spirit": 2, "res_fire": 3, "res_cold": 3, "res_lightning": 3, "res_chaos": 1, "max_res": 2, "armour": 2,
+        "armour_inc": 1, "evasion": 2, "evasion_inc": 1, "energy_shield": 2, "energy_shield_inc": 1, "block": 2, "stun_threshold": 1, "str": 1,
+        "dex": 2, "int": 1, "move_speed": 4, "attack_speed": 4, "dps_phys": 3, "dps_elemental": 5, "add_phys": 2, "add_fire": 4,
+        "add_cold": 4, "add_lightning": 4, "add_chaos": 2, "fire_inc": 3, "cold_inc": 3, "lightning_inc": 3, "elemental_attack_inc": 5, "crit_chance_inc": 2,
+        "crit_chance_add": 2, "crit_damage": 2, "accuracy": 3, "level_melee": 5, "level_projectile": 5 } },
+    { "id": "spells",
+      "label": {"fr":"Sorts","en":"Spells"},
+      "hint": {"fr":"Lancer des sorts ; les dégâts de frappe de l’arme ne comptent pas.","en":"Casting spells; the weapon’s own hit damage does not count."},
+      "weights": {
+        "life": 3, "life_inc": 3, "life_regen": 1, "mana": 4, "mana_inc": 3, "mana_regen_inc": 4, "mana_on_kill": 2, "spirit": 3,
+        "res_fire": 3, "res_cold": 3, "res_lightning": 3, "res_chaos": 1, "max_res": 2, "armour": 1, "armour_inc": 1, "evasion": 1,
+        "evasion_inc": 1, "energy_shield": 3, "energy_shield_inc": 2, "energy_shield_recharge": 2, "block": 2, "stun_threshold": 1, "str": 1, "dex": 1,
+        "int": 3, "move_speed": 4, "cast_speed": 4, "fire_inc": 3, "cold_inc": 3, "lightning_inc": 3, "chaos_inc": 2, "phys_inc": 1,
+        "spell_inc": 5, "crit_chance_inc": 2, "crit_damage": 2, "level_spell": 5 } },
+    { "id": "minions",
+      "label": {"fr":"Créatures","en":"Minions"},
+      "hint": {"fr":"Laisser ses créatures se battre et rester en vie derrière elles.","en":"Letting your minions fight while you stay alive behind them."},
+      "weights": {
+        "life": 3, "life_inc": 3, "life_regen": 1, "mana": 2, "mana_inc": 2, "mana_regen_inc": 2, "spirit": 5, "res_fire": 3,
+        "res_cold": 3, "res_lightning": 3, "res_chaos": 1, "max_res": 2, "armour": 2, "armour_inc": 1, "evasion": 2, "evasion_inc": 1,
+        "energy_shield": 3, "energy_shield_inc": 2, "energy_shield_recharge": 1, "block": 2, "stun_threshold": 1, "str": 1, "dex": 1, "int": 2,
+        "move_speed": 4, "cast_speed": 1, "level_minion": 5, "minion_damage": 5, "minion_life": 4 } }
+  ]
+}
