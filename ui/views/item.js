@@ -2,6 +2,7 @@ import { slotsFor, wear } from '../item/gear.js';
 import { judge } from '../item/verdict.js';
 import { nextStep } from '../item/next.js';
 import { explainGem } from '../item/gem.js';
+import { normalize } from '../item/patterns.js';
 import { el, button } from '../dom.js';
 import { store, invoke, t, tr, shortcut, profile, profileName, statInfo, amount, number } from '../store.js';
 
@@ -41,6 +42,7 @@ function verdictBlock(result) {
       el('strong', {}, t(result.already ? 'verdict_already' : `verdict_${verdict}`))),
     result.already ? el('p', { class: 'sub' }, t('alreadyWorn', { slot: t(`slot_${result.slot}`) }))
       : verdict !== 'unknown' && el('p', { class: 'sub' }, t('estimate', { profile: profileName(profile()), slot: t(`slot_${result.slot}`) })),
+    result.changed && el('p', { class: 'sub' }, t('changed', { slot: t(`slot_${result.changed}`) })),
     lines.length > 0 && el('ul', { class: 'reasons' }, lines),
     verdict === 'equal' && result.ignored.length > 0 && el('p', { class: 'sub' },
       t('ignored', { list: result.ignored.map((r) => `${statInfo(r.id).label} ${amount(r.id, r.delta, true)}`).join(', ') })),
@@ -157,7 +159,7 @@ export function itemView(app) {
   const item = store.item?.item;
   if (!item) return emptyView(app);
   if (isGem(item)) return gemView(app, item);
-  const known = store.data.currencies.find((c) => [c.names.fr, c.names.en].includes(itemTitle(item)));
+  const known = store.data.currencies.find((c) => [c.names.fr, c.names.en].some((n) => normalize(n) === normalize(itemTitle(item))));
   const slots = slotsFor(item);
   const result = judge({ item, gear: store.gear, profile: profile(), player: store.player });
   const comparable = slots.length > 0 || result.unknown[0].code === 'unknown_class';

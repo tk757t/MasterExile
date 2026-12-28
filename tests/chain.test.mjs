@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { judge } from '../ui/item/verdict.js';
 import { parseItem } from '../ui/item/parser.js';
+import { nextStep } from '../ui/item/next.js';
 
 const { profiles } = JSON.parse(readFileSync(new URL('../ui/data/profiles.json', import.meta.url)));
 
@@ -69,4 +70,26 @@ test('relecture : carquois face à un bouclier, classe inconnue, écarts non com
   assert.equal(spells.verdict, 'equal');
   assert.equal(spells.ignored[0].id, 'dps_phys');
   assert.equal(against(helmet('Armour: 1550', sep, 'Item Level: 5'), 'helmet', helmet('Armour: 1500', sep, 'Item Level: 5')).verdict, 'equal');
+});
+
+test('relecture : jamais de conseil destructeur sur l’objet porté, même modifié', () => {
+  const boots = (...rows) => read('Item Class: Boots', 'Rarity: Rare', 'Dusk Trail', 'Charmed Shoes', sep, 'Quality: +20%', 'Sockets: S', sep, 'Item Level: 71', sep, ...rows);
+  const worn = boots('+45 to maximum Life', '+20% to Cold Resistance');
+  for (const profile of profiles) {
+    const item = boots('+12 to maximum Mana', '+20% to Cold Resistance');
+    const result = judge({ item, gear: { boots: worn }, profile });
+    assert.equal(result.changed, 'boots');
+    assert.deepEqual([nextStep({ item, result }).action, nextStep({ item, result }).reason], ['keep', 'worn_changed'], profile.id);
+  }
+  const magic = (name, ...rows) => read('Item Class: Boots', 'Rarity: Magic', name, sep, 'Item Level: 9', sep, ...rows);
+  const item = magic('Rawhide Boots of Ice', '+5% to Cold Resistance');
+  const result = judge({ item, gear: { boots: magic('Healthy Rawhide Boots', '+40 to maximum Life') }, profile: survival });
+  assert.equal(nextStep({ item, result }).action, 'keep');
+});
+
+test('relecture : un objet reflété ou sanctifié ne s’améliore pas', () => {
+  for (const state of ['Mirrored', 'Sanctified', 'Corrupted']) {
+    const item = read('Item Class: Boots', 'Rarity: Rare', 'A', 'B', sep, 'Item Level: 71', sep, '+45 to maximum Life', sep, state);
+    assert.equal(nextStep({ item, result: judge({ item, gear: { boots: item }, profile: survival }) }).action, 'keep', state);
+  }
 });

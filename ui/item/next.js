@@ -9,7 +9,7 @@ export const REASONS = [
   'unidentified', 'unique_read_sheet', 'corrupted_locked', 'unclear_item',
   'normal_to_magic', 'magic_has_room', 'magic_maybe_room', 'magic_to_rare', 'worn_rare_has_room', 'worn_rare_full',
   'better_wear_it', 'equal_no_rush', 'level_too_low', 'attributes_too_low',
-  'worse_has_sockets', 'worse_has_quality', 'worse_sell', 'worse_normal',
+  'worn_changed', 'worse_has_sockets', 'worse_has_quality', 'worse_sell', 'worse_normal',
   'doubt_priorities', 'doubt_not_worn', 'doubt_worn_unidentified', 'doubt_worn_unique', 'doubt_other_type', 'doubt_unread',
   'doubt_other_slot', 'doubt_other',
 ];
@@ -89,9 +89,10 @@ export function nextStep(input) {
   if (!isReadable(item)) return keep('unclear_item');
 
   const already = result?.already === true;
+  if (result?.changed && !already) return keep('worn_changed');
   if (result?.verdict === 'worse' && !already) return discard(item, result);
   if (!['better', 'equal'].includes(result?.verdict)) return keep(doubtOf(result));
-  if (item.corrupted) return keep('corrupted_locked');
+  if (item.corrupted || item.locked) return keep('corrupted_locked');
   const early = already ? null : tooEarly(item, result, level);
   return early ? keep(early) : build(item, result);
 }

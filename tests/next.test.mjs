@@ -166,7 +166,7 @@ test('avec le vrai analyseur et le vrai verdict', () => {
     assert.equal(run(rare, { ring1: rare }).currency, 'exalted');
     assert.equal(run(parseItem(texts.unique).item, {}).reason, 'unique_read_sheet');
     // Deuxième anneau non enregistré : le premier ne suffit pas pour conseiller de vendre.
-    const weak = { ...rare, lines: rare.lines.slice(0, 2) };
+    const weak = { ...rare, name: 'Faible', lines: rare.lines.slice(0, 2) };
     assert.equal(run(weak, { ring1: rare }).reason, 'doubt_other_slot');
     assert.equal(run(weak, { ring1: rare, ring2: { ...rare, name: 'Autre' } }).action, 'sell');
   }

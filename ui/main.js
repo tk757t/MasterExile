@@ -38,6 +38,7 @@ const app = {
   set(name, value) { store.settings[name] = value; save('settings'); applyLook(); },
   /** Un rappel montré ou écarté ne revient pas. */
   markSeen(...ids) { store.seen = [...new Set([...store.seen, ...ids])]; save('seen'); render(); },
+  dismissMissed() { const keys = store.missed.map((x) => x.key); store.missed = []; if (keys.length) app.markSeen(...keys); },
   openCard(id) { store.card = id; app.show('cards'); },
   setTracking, applyKeys, setAutoHide,
 };
@@ -53,8 +54,9 @@ function applyLook() {
 
 /** Bonus permanents laissés derrière : un seul rappel chacun, au moment d'avancer. */
 function remindBonuses(forward) {
+  // En avançant, le rappel affiché a eu sa chance. Un retour arrière ne le consomme pas.
+  if (forward) app.dismissMissed();
   store.missed = forward ? missedBonuses(store.progress, store.data.stages, store.seen) : [];
-  if (store.missed.length) app.markSeen(...store.missed.map((x) => x.key));
 }
 
 /** Le rappel reste affiché tant que le joueur n'a pas coché ou n'est pas revenu dans la zone de l'étape. */
@@ -135,16 +137,21 @@ function draw() {
   const focused = document.activeElement?.id;
   const scroll = panel.querySelector('.scroll')?.scrollTop ?? 0;
   const before = panel.dataset.view;
+  const place = view === 'cards' && store.card ? `cards/${store.card}` : null;
   const open = new Set([...panel.querySelectorAll('details[open]')].map((d) => d.id));
   // Verrouillé, seuls le guide et l'objet se lisent sans souris.
-  const shown = locked && !['guide', 'item', 'welcome'].includes(view) ? 'guide' : view;
+  const shownView = locked && !['guide', 'item', 'welcome'].includes(view) ? 'guide' : view;
+  const shown = place && shownView === 'cards' ? place : shownView;
   stale = before === shown && isTyping(document.activeElement);
   if (stale) return;
   panel.dataset.view = shown;
   panel.classList.toggle('locked', locked);
-  panel.replaceChildren(bar(), ...VIEWS[shown](app).flat(Infinity).filter(Boolean));
+  panel.replaceChildren(bar(), ...VIEWS[shownView](app).flat(Infinity).filter(Boolean));
   if (before === shown) for (const d of panel.querySelectorAll('details')) if (open.has(d.id)) d.open = true;
-  if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+  // Le bouton utilisé peut avoir disparu : le clavier reprend alors au titre du nouvel écran.
+  const target = focused ? document.getElementById(focused) ?? panel.querySelector('h1') : null;
+  if (target?.tagName === 'H1') target.tabIndex = -1;
+  target?.focus({ preventScroll: true });
   const area = panel.querySelector('.scroll');
   if (before === shown && area) area.scrollTop = scroll;
   else panel.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });
@@ -199,7 +206,6 @@ async function start() {
   await listen('locked', (e) => { store.locked = e.payload; render(); });
   await applyKeys();
   setAutoHide(store.settings.autoHide);
-  store.screens = (await invoke('list_screens').catch(() => null)) ?? [];
   if (store.settings.tracking) setTracking(true);
 }
 

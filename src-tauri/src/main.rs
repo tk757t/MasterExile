@@ -37,6 +37,7 @@ struct App {
     hiding: Arc<AtomicU64>,
     position: Mutex<position::Saved>,
     saving: AtomicBool,
+    moves: AtomicU64,
 }
 
 fn window(app: &AppHandle) -> Option<WebviewWindow> {
@@ -90,20 +91,31 @@ fn position_file(app: &AppHandle) -> Option<PathBuf> {
     Some(app.path().app_config_dir().ok()?.join("position.json"))
 }
 
-fn on_moved(app: &AppHandle, (x, y): (i32, i32)) {
-    let Some(w) = window(app) else { return };
+/// Un déplacement produit des centaines d'événements : seule la position d'arrivée est retenue.
+/// Sinon, traverser un écran écraserait la position gardée pour lui.
+fn on_moved(app: &AppHandle) {
     let state = app.state::<App>();
-    let changed = state.position.lock().unwrap().remember(&screens(&w), (x, y));
-    if !changed || state.saving.swap(true, Ordering::SeqCst) {
+    state.moves.fetch_add(1, Ordering::SeqCst);
+    if state.saving.swap(true, Ordering::SeqCst) {
         return;
     }
     let app = app.clone();
     std::thread::spawn(move || {
-        std::thread::sleep(SAVE_DELAY);
         let state = app.state::<App>();
+        let mut seen = u64::MAX;
+        while seen != state.moves.load(Ordering::SeqCst) {
+            seen = state.moves.load(Ordering::SeqCst);
+            std::thread::sleep(SAVE_DELAY);
+        }
         state.saving.store(false, Ordering::SeqCst);
-        let text = serde_json::to_string(&*state.position.lock().unwrap());
-        if let (Some(file), Ok(text)) = (position_file(&app), text) {
+        let Some(w) = window(&app) else { return };
+        let Ok(place) = w.outer_position() else { return };
+        let screens = screens(&w);
+        let mut position = state.position.lock().unwrap();
+        if !position.remember(&screens, (place.x, place.y)) {
+            return;
+        }
+        if let (Some(file), Ok(text)) = (position_file(&app), serde_json::to_string(&*position)) {
             let _ = file.parent().map(std::fs::create_dir_all);
             let _ = std::fs::write(file, text);
         }
@@ -329,8 +341,8 @@ fn main() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            if let WindowEvent::Moved(p) = event {
-                on_moved(window.app_handle(), (p.x, p.y));
+            if let WindowEvent::Moved(_) = event {
+                on_moved(window.app_handle());
             }
         })
         .run(tauri::generate_context!())

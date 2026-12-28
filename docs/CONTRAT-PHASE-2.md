@@ -48,7 +48,7 @@ Obligatoires : `title`, `what`, `when` (quand s'en soucier), `mistake` (l'erreur
 explainGem(item, data)
 // -> { name, type: 'skill' | 'support' | 'spirit' | null, known: fiche | null,
 //      drawbacks: [ { raw, code } ], effects: [ raw ], rest: [ raw ], pitfalls: [ code ] }
-// code d'inconvénient : 'less' | 'cannot' | 'cost' | 'reservation' | 'reduced' | 'only'
+// code d'inconvénient : 'less' | 'cannot' | 'cost' | 'reservation' | 'reduced' | 'only' | 'instead' | 'more' (coût, durée ou dégâts subis en hausse) | 'loses'
 // pitfalls : règles générales utiles ici, parmi les clés de data.rules
 ```
 

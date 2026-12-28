@@ -21,8 +21,8 @@ function missedHint(app) {
   return el('div', { class: 'hint', role: 'status' }, el('p', {}, el('strong', {}, t('missedTitle'))),
     missed.slice(0, MISSED_SHOWN).map((x) => el('p', {}, `${tr(x.step.reward)}${t('colon')}${tr(x.stage.name)}`)),
     missed.length > MISSED_SHOWN && el('p', {}, t('missedMore', { n: missed.length - MISSED_SHOWN })),
-    !store.locked && el('p', { class: 'choices' }, button('missed-list', t('seeBonuses'), () => app.show('route')),
-      button('missed-ok', t('dismiss'), () => { store.missed = []; app.render(); })));
+    !store.locked && el('p', { class: 'choices' }, button('missed-list', t('seeBonuses'), () => { app.dismissMissed(); app.show('route'); }),
+      button('missed-ok', t('dismiss'), () => { app.dismissMissed(); app.render(); })));
 }
 
 /** Dernière étape d'un acte : proposer, une fois, de noter ses résistances. */

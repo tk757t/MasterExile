@@ -11,13 +11,18 @@ Mis à jour après chaque lot. Pour reprendre : lire ce fichier, puis continuer 
 | 1 | 3. Fiche qui explique | fini |
 | 1 | 4. Comparer | fini |
 | 1 | 5. Prêt à tester | fini |
-| 2 | 6 à 11 | à faire |
+| 2 | 6. Bilan des résistances | fini |
+| 2 | 7. Bonus à ne pas rater | fini |
+| 2 | 8. Se faire oublier | fini |
+| 2 | 9. Fiche de gemme | fini |
+| 2 | 10. Que faire de cet objet | fini |
+| 2 | 11. Comprendre sa mort | fini |
 | 3 | 12 à 15 | à faire |
 | 4 | 16 à 18 | à faire |
 
 ## Prochaine action
 
-Phase 2 : contrat et plan, puis les quatre lots en parallèle.
+Phase 3 : contrats et plan (`docs/superpowers/plans/`), puis les lots 12 à 15.
 
 ## Bloqué
 
@@ -34,6 +39,10 @@ Rien.
 - Deux arbalètes au temps de rechargement différent : pas de verdict.
 - Les unités et les seuils du verdict sont des choix du projet, à ajuster après des essais en jeu.
 
+- `tauri-plugin-window-state` est retiré : la position par écran est gérée par `position.rs`. `windows-sys`, déjà utilisée par Tauri, sert à afficher la fenêtre sans prendre le clavier au jeu.
+- Résistances : jamais négatif, viser 30 %, puis 75 % avant la fin de la campagne. Les guides ne sont pas d'accord entre eux.
+- Prochaine étape : dans le doute, toujours « le garder ». Vendre ou démonter seulement si l'objet est jugé moins bon et qu'il n'est pas l'objet porté.
+
 ## À décider par le responsable du projet
 
 - Le tout premier commit du dépôt porte une adresse e-mail personnelle, visible publiquement et contraire à `AGENTS.md`. La retirer demande de réécrire l'historique : interdit aux agents, donc laissé tel quel.
@@ -41,4 +50,5 @@ Rien.
 ## Pas vérifié
 
 - Rien n'a été essayé en jeu.
-- Le texte exact d'un objet copié avec le jeu en français : aucun exemple public trouvé.
+- Le texte exact d'un objet ou d'une gemme copiés avec le jeu en français : aucun exemple public trouvé.
+- L'affichage sans prise de clavier et le masquage hors du jeu : compilés et testés en partie par l'intégration continue, jamais essayés à la main sous Windows.

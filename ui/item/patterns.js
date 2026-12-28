@@ -90,7 +90,8 @@ export const REQUIREMENTS = table({
 export const STATES = table({
   corrupted: ['Corrupted', 'Corrompu', 'Corrompue'],
   unidentified: ['Unidentified', 'Non identifié', 'Non identifiée'],
-  note: ['Mirrored', 'Split', 'Sanctified', 'Reflété', 'Divisé', 'Sanctifié'], // français : formulation non vérifiée
+  locked: ['Mirrored', 'Sanctified', 'Reflété', 'Sanctifié'], // ne se modifie plus
+  note: ['Split', 'Divisé'], // français : formulation non vérifiée
 });
 
 /** Suffixes entre parenthèses à la fin d'une ligne d'effet ; ceux qui donnent l'origine de la ligne ont un `kind`. */

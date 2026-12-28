@@ -250,6 +250,13 @@ function judgeSlot(slot, { item, gear, profile, player }) {
   };
 }
 
+/** Sans doute le même objet, modifié depuis son enregistrement. Un objet magique n'a pas de nom propre. */
+function isChanged(worn, item) {
+  if (!isObject(worn) || worn.itemClass !== item.itemClass) return false;
+  if (worn.name && item.name) return worn.name === item.name && worn.base === item.base;
+  return Number.isFinite(item.itemLevel) && worn.itemLevel === item.itemLevel;
+}
+
 /** Verdict complet, au format de docs/CONTRAT-OBJET.md. Ne lève jamais d'exception. */
 export function judge(input) {
   const { item, gear, profile, player } = input ?? {};
@@ -263,17 +270,19 @@ export function judge(input) {
     const { details } = judgeSlot(same, { item, gear, profile, player }).judged;
     return { verdict: 'equal', already: true, slot: same, reasons: [], ignored: [], unknown: [], warnings: warningsFor(item, player), details, others: [] };
   }
+  const changed = slots.find((s) => isChanged(own(gear, s), item));
+  const mark = changed ? { changed } : {};
   const context = { item, gear, profile, player };
   if (item.itemClass !== 'ring') {
     // Arme à une main : la main principale, sauf si seule la main secondaire porte le même type.
     const slot = slots.find((s) => own(gear, s)?.itemClass === item.itemClass) ?? slots[0];
     // Deux armes portées : l'autre main est jugée aussi, si elle est du même type.
     const others = slots.filter((s) => s !== slot && own(gear, s)?.itemClass === item.itemClass).map((s) => judgeSlot(s, context).judged);
-    return { ...judgeSlot(slot, context).judged, others };
+    return { ...judgeSlot(slot, context).judged, others, ...mark };
   }
   // Anneaux : d'abord un verdict connu, puis un emplacement enregistré, puis le plus grand gain.
   const known = (r) => Number(r.judged.verdict !== 'unknown');
   const [best, second] = slots.map((slot) => judgeSlot(slot, context))
     .sort((a, b) => known(b) - known(a) || Number(b.worn) - Number(a.worn) || known(a) * (b.score - a.score));
-  return { ...best.judged, others: [second.judged] };
+  return { ...best.judged, others: [second.judged], ...mark };
 }

@@ -13,7 +13,7 @@ Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à i
 - **Explique un objet** : copiez-le dans le jeu (Ctrl+C), appuyez sur un raccourci, et chaque ligne connue est expliquée en mots simples. Une ligne inconnue est marquée « non comprise ».
 - **Dit s'il est plutôt mieux que le vôtre**, avec les raisons, selon vos priorités. C'est une estimation : dans le doute, il répond « je ne peux pas juger ».
 - **Conseille une seule prochaine étape** : garder, améliorer avec tel orbe, démonter ou vendre, avec la raison et le risque.
-- **Fait le bilan de vos résistances** à chaque fin d'acte, et rappelle une fois les bonus permanents oubliés.
+- **Fait le bilan de vos résistances** à la fin d'un acte ou quand vous voulez, et rappelle une fois les bonus permanents oubliés.
 - Montre les inconvénients d'une gemme en premier, et des fiches courtes sur le jeu.
 - Affiche les objectifs de chaque zone, dans l'ordre, et signale les 5 bonus permanents de l'acte 1.
 - Avance avec vous si vous activez le suivi de zone.

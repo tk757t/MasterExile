@@ -64,7 +64,20 @@ export function trackingFields(app) {
   ];
 }
 
+/** Relit les écrans à l'ouverture des réglages : l'un d'eux a pu être branché depuis. */
+let screensAt = 0;
+function refreshScreens(app) {
+  if (Date.now() - screensAt < 5000) return;
+  screensAt = Date.now();
+  invoke('list_screens').then((list) => {
+    const changed = JSON.stringify(list ?? []) !== JSON.stringify(store.screens);
+    store.screens = list ?? [];
+    if (changed) app.render();
+  }).catch(() => {});
+}
+
 export function settingsView(app) {
+  refreshScreens(app);
   const { settings } = store;
   const range = (name, min, max) => el('label', { class: 'row' }, t(name),
     el('input', { id: `set-${name}`, type: 'range', min, max, step: 1, value: settings[name], oninput: (e) => app.set(name, Number(e.target.value)) }));

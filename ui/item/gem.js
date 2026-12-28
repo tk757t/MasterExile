@@ -14,12 +14,21 @@ const RESERVATION = /\badditional (?:spirit )?reservation\b|\breserves? .*\baddi
 // Une phrase peut contenir un avantage et un inconvénient : chaque partie est jugée seule.
 const CLAUSES = /[.;] |, | but | mais | and (?=\d|less |reduced |cannot |can't )| et (?=\d|moins |ne )/;
 
+// Hausses qui gênent le joueur : coût, réservation, recharge, durée, dégâts qu'il subit.
+const PAINS = '(?:costs?|couts?|reservation|cooldowns?|temps de recharge(?:ment)?|(?:cast|use|reload) times?|temps d\'(?:incantation|utilisation)|damage taken|degats subis)';
+const UP = '(?:increased|more|longer|higher|additional|augmentation|davantage|plus)';
+const MORE_COST = new RegExp(`\\b${UP} (?:\\S+ ){0,3}${PAINS}\\b(?! (?:efficiency|recovery))`
+  + `|\\b(?:costs?|coutent?|takes?|subi(?:t|ssez|ssent)) (?:\\S+ ){0,4}(?:d')?${UP}\\b|\\breserves? (?:\\S+ ){0,3}more\\b`);
+
 const WORDS = [
-  ['cannot', /\bcannot\b|\bcan't\b|\bcan no longer\b|\bunable to\b|\bpreventing\b|\bne (?:peut|peuvent) (?:pas|plus)\b|\bempechant\b|\bincapables?\b/],
+  ['cannot', /\bcannot\b|\bcan't\b|\bunable to\b|\bpreventing\b|\bne (?:peut|peuvent) (?!que\b)|\bempechant\b|\bincapables?\b/],
+  ['loses', /\bloses?\b|\bsacrifices?\b|\bno longer\b|\b(?:deals?|dealing) no\b|\bperd(?:ez|ent)?\b|\bsacrifi(?:e|ez|ent)\b|\baucune?\b/],
+  ['more', MORE_COST],
   // « au moins » et « à moins que » ne sont pas des baisses.
   ['less', /\bless\b|(?<!\bau )(?<!\ba )\bmoins\b|\bperte de\b|\bat the expense of\b/],
   ['reduced', /\breduced\b|\blowers?\b|\bsmaller\b|\breduction\b|\breduite?s?\b|\bdiminue(?:nt)?\b|\bplus petite?s?\b/],
-  ['only', /\bonly\b|\binstead\b|\buniquement\b|\bseulement\b|\ba la place\b|\bau lieu d/],
+  ['instead', /\binstead\b|\ba la place\b|\bau lieu d/],
+  ['only', /\bonly\b|\buniquement\b|\bseulement\b/],
 ];
 
 // Baisser ceci aide le joueur. « Cost Efficiency » et « Cooldown Recovery Rate » sont l'inverse : les baisser le gêne.

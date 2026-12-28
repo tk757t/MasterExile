@@ -19,6 +19,10 @@ pub struct AutoHide {
 impl AutoHide {
     /// `Some(true)` : montrer ; `Some(false)` : masquer. Ce que le joueur a masqué lui-même reste masqué.
     pub fn step(&mut self, front: Front, visible: bool) -> Option<bool> {
+        // Visible hors du jeu : le joueur l'a remontré, notre masquage ne compte plus.
+        if front != Front::Game && visible {
+            self.hidden_by_us = false;
+        }
         match front {
             Front::Game => {
                 self.seen_game = true;
@@ -73,6 +77,16 @@ mod tests {
             "remontré par le joueur hors du jeu : on le laisse"
         );
         assert_eq!(auto.step(Front::Game, true), None);
+    }
+
+    #[test]
+    fn hidden_again_by_the_player_stays_hidden() {
+        let mut auto = AutoHide::default();
+        auto.step(Front::Game, true);
+        assert_eq!(auto.step(Front::Other, true), Some(false));
+        assert_eq!(auto.step(Front::Other, true), None, "remontré par le joueur");
+        assert_eq!(auto.step(Front::Other, false), None, "puis masqué par lui");
+        assert_eq!(auto.step(Front::Game, false), None);
     }
 
     #[test]

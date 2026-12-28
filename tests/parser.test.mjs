@@ -33,7 +33,7 @@ const effect = (raw, id, value, more = {}) => {
 const unknown = (raw, more = {}) => ({ raw, kind: 'explicit', known: false, local: false, stats: [], ...more });
 const NO_REQ = { level: null, str: null, dex: null, int: null };
 const item = (more) => ({
-  lang: 'en', rarity: 'rare', itemClass: null, classText: '', name: null, base: null, identified: true, corrupted: false,
+  lang: 'en', rarity: 'rare', itemClass: null, classText: '', name: null, base: null, identified: true, corrupted: false, locked: false,
   quality: null, itemLevel: null, requires: NO_REQ, properties: [], lines: [], notes: [], modifiers: null, ...more,
 });
 

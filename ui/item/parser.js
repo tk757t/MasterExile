@@ -193,8 +193,9 @@ function readSection(item, rows, lang, inProperties) {
     }
     const state = STATES.get(norm);
     if (state === 'corrupted') { item.corrupted = true; continue; }
+    if (state === 'locked') item.locked = true;
     if (state === 'unidentified') { item.identified = false; continue; }
-    if (state === 'note') { texts.push({ raw, note: true }); continue; }
+    if (state === 'note' || state === 'locked') { texts.push({ raw, note: true }); continue; }
     if (requirements && pair && REQUIREMENTS.has(withoutRemarks(pair.label)) && readRequirements(item, norm)) continue;
     requirements = field === 'REQUIRES' && !pair.value;
     if (readField(item, row)) continue;
@@ -257,7 +258,7 @@ export function parseItem(text) {
   const lang = sections.length ? detectLang(sections[0]) : null;
   if (!lang) return { ok: false, reason: 'not_item' };
   const item = {
-    lang, rarity: null, itemClass: null, classText: '', name: null, base: null, identified: true, corrupted: false,
+    lang, rarity: null, itemClass: null, classText: '', name: null, base: null, identified: true, corrupted: false, locked: false,
     quality: null, itemLevel: null, requires: { level: null, str: null, dex: null, int: null },
     properties: [], lines: [], notes: [], modifiers: null,
   };

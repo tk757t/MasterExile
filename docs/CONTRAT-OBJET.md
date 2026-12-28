@@ -24,6 +24,7 @@ Fonction pure, sans exception quel que soit le texte. L'objet :
   name: 'Serre du Néant',       // null si l'objet n'a pas de nom propre
   base: 'Anneau en rubis',      // magique : ligne entière, affixes compris
   identified: true, corrupted: false,
+  locked: false,                // reflété ou sanctifié : ne se modifie plus
   quality: 20, itemLevel: 71,   // null si absents
   requires: { level: 37, str: null, dex: null, int: null },
   properties: [ { id: 'armour', values: [715], raw: 'Armure: 715 (augmented)' } ],
@@ -87,6 +88,7 @@ judge({ item, gear, profile, player })
 
 - `reasons` : `[{ id, delta, impact }]`, trois au plus, triées par importance ; `impact` positif = avantage du nouvel objet.
 - `unknown` : `[{ code, … }]`, vide sauf si le verdict est `unknown`. Codes : `not_equipment`, `not_worn` (avec `slot`), `unique`, `worn_unique`, `unknown_line` (avec `raw`), `worn_unknown_line` (avec `raw`), `unidentified`, `unknown_rarity`, `weapon_type`, `hands`, `no_priorities`, `unknown_class` (équipement probable de classe inconnue), `off_type` (carquois face à autre chose), `reload` (temps de rechargement différents). Une ligne non comprise présente à l'identique sur les deux objets n'est pas un doute.
+- `changed: slot` : l'objet est sans doute celui enregistré à `slot`, modifié depuis (même nom et même base, ou même classe et même niveau d'objet si l'un des deux n'a pas de nom propre). Aucun conseil destructeur dans ce cas.
 - `already: true` : l'objet est celui déjà enregistré à `slot`. `ignored` : `[{ id, delta }]`, écarts que les priorités ne comptent pas.
 - `warnings` : `[{ code: 'level' | 'str' | 'dex' | 'int', need, have }]`, seulement si le joueur a donné la valeur.
 - `details` : `[{ id, before, after, delta, weight, impact }]`, toutes les statistiques des deux objets, et `ward` (affiché, jamais compté). `capped: true` si une partie du gain dépasse 75 %. `idle: true` : `max_res` ne compte pas tant que les trois résistances élémentaires du joueur ne sont pas connues et à 75 %.
