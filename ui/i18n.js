@@ -266,8 +266,8 @@ export const strings = {
     moreAdviceLevel: "Et {n} de plus. Notez votre niveau dans « Perso » pour ne voir que ceux qui vous concernent.",
 
     noCard: "Aucune fiche ne contient ces mots.",
-    searchCards: "Chercher une statistique, un orbe, une gemme…",
-    cardsCover: "Les fiches couvrent ce qu'on rencontre pendant la campagne. Pas encore : l'après-campagne, la plupart des gemmes, les objets uniques et les ligues.",
+    searchCards: "Chercher : résistance, orbe royal…",
+    cardsCover: "Les fiches couvrent ce qu'on rencontre pendant la campagne. Pas encore : l'après-campagne, la plupart des gemmes, chaque objet unique et les ligues.",
     card_who: "À qui c'est utile",
     card_drawback: "Son inconvénient",
     category_mechanic: "Comprendre le jeu",
@@ -568,8 +568,8 @@ export const strings = {
     moreAdviceLevel: "And {n} more. Enter your level in \"Character\" to see only those that concern you.",
 
     noCard: "No card contains these words.",
-    searchCards: "Search a stat, an orb, a gem…",
-    cardsCover: "Cards cover what you meet during the campaign. Not yet: the endgame, most gems, unique items and leagues.",
+    searchCards: "Search: resistance, regal orb…",
+    cardsCover: "Cards cover what you meet during the campaign. Not yet: the endgame, most gems, each unique item and leagues.",
     card_who: "Who it helps",
     card_drawback: "Its drawback",
     category_mechanic: "Understanding the game",
@@ -606,7 +606,7 @@ export const strings = {
 };
 
 /** Espaces insécables du français : jamais de « ou de : seul en bout de ligne. */
-const french = (text) => text.replace(/« /g, '«\u00a0').replace(/ (?=[»:;?!%])/g, '\u00a0');
+export const french = (text) => text.replace(/« /g, '«\u00a0').replace(/ (?=[»:;?!%])/g, '\u00a0');
 
 export const translator = (lang) => (id, vars = {}) => {
   const text = strings[lang][id].replace(/\{(\w+)\}/g, (_, v) => vars[v]);

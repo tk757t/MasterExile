@@ -93,10 +93,25 @@ export function guideView(app) {
   ];
 }
 
+function stageLine(app, s, i) {
+  const { progress } = store;
+  const done = s.steps.filter((x) => progress.done[key(s, x)]).length;
+  return el('li', {}, button(`stage-${s.id}`, el('span', {}, tr(s.name)), () => {
+    store.view = 'guide';
+    app.setProgress(go(progress, store.data.stages, i));
+    app.render();
+  }, {
+    'data-count': `${done}/${s.steps.length}`,
+    class: done === s.steps.length ? 'complete' : undefined,
+    'aria-current': i === progress.stage ? 'step' : undefined,
+  }));
+}
+
 export function routeView(app) {
   const { progress, data: { stages } } = store;
   const p = permanentProgress(progress, stages);
   const recap = bonusRecap(progress, stages);
+  const acts = [...new Set(stages.map((s) => s.act))];
   return [
     el('div', { class: 'scroll' },
       el('details', { id: 'bonuses', class: 'recap' }, el('summary', {}, t('rewards', { a: p.done, b: p.total })),
@@ -106,18 +121,8 @@ export function routeView(app) {
             el('span', { 'aria-hidden': 'true' }, x.done ? '✓ ' : '○ '), `${tr(x.step.reward)} · ${tr(x.stage.name)}`,
             el('span', { class: 'hidden' }, ` (${t(x.done ? 'bonusGot' : 'bonusMissing')})`)))),
         ])),
-      el('ol', { class: 'route' }, stages.map((s, i) => {
-      const done = s.steps.filter((x) => progress.done[key(s, x)]).length;
-      return el('li', {}, button(`stage-${s.id}`, el('span', {}, tr(s.name)), () => {
-        store.view = 'guide';
-        app.setProgress(go(progress, stages, i));
-        app.render();
-      }, {
-        'data-count': `${done}/${s.steps.length}`,
-        class: done === s.steps.length ? 'complete' : undefined,
-        'aria-current': i === progress.stage ? 'step' : undefined,
-      }));
-    }))),
+      acts.map((act) => el('details', { id: `route-${act}`, class: 'recap', open: act === stages[progress.stage].act },
+        el('summary', {}, t('act', { n: act })), el('ol', { class: 'route' }, stages.map((s, i) => s.act === act && stageLine(app, s, i)))))),
     el('div', { class: 'nav' }, button('back', t('backToGuide'), () => app.show('guide'))),
   ];
 }

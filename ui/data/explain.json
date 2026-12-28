@@ -22,7 +22,7 @@
     "life_regen": {
       "source": "conquest-leveling",
       "what": {"fr": "Rend un peu de vie chaque seconde, sans rien faire.", "en": "Gives back a little life every second, without you doing anything."},
-      "who": {"fr": "Utile à tous entre deux combats. Ne remplace pas une fiole quand la vie baisse vite.", "en": "Useful to everyone between fights. It does not replace a flask when your life drops fast."}
+      "who": {"fr": "Utile à tous entre deux combats. Ne remplace pas un flacon quand la vie baisse vite.", "en": "Useful to everyone between fights. It does not replace a flask when your life drops fast."}
     },
     "life_on_kill": {
       "source": "conquest-leveling",

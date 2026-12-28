@@ -3,7 +3,7 @@ import { restore, newState } from './guide.js';
 import { restoreGear } from './item/gear.js';
 import { restoreProfiles, restorePlayer, currentProfile } from './profile.js';
 import { restoreKeys, keyLabel } from './keys.js';
-import { translator } from './i18n.js';
+import { translator, french } from './i18n.js';
 import { restoreBuild } from './build.js';
 import { newTimer, restoreTimer } from './timer.js';
 
@@ -60,7 +60,7 @@ export const store = {
 };
 
 export const t = (id, vars) => translator(store.settings.lang)(id, vars);
-export const tr = (text) => text[store.settings.lang];
+export const tr = (text) => (store.settings.lang === 'fr' ? french(text.fr) : text.en);
 export const shortcut = (action) => keyLabel(store.settings.keys[action], store.settings.lang);
 export const profile = () => currentProfile(store.profiles, store.data.profiles);
 export const profileName = (p) => p.name || (p.label ? tr(p.label) : t('myProfile'));
@@ -82,7 +82,7 @@ export function amount(id, x, signed = false) {
 }
 
 /** Actes terminés et vérifiés, dans l'ordre. Un acte incomplet n'est pas affiché. */
-export const ACTS = [1];
+export const ACTS = [1, 2, 3, 4, 5];
 
 export async function loadData() {
   const get = async (name) => (await fetch(`data/${name}.json`)).json();

@@ -143,7 +143,7 @@
       "confirm": true
     },
     {
-      "id": "rarity",
+      "id": "item-rarity",
       "category": "item",
       "sources": [
         "conquest-crafting"
@@ -1276,7 +1276,7 @@
       },
       "see": [
         "read-item",
-        "rarity",
+        "item-rarity",
         "armour-bases"
       ]
     },
@@ -1316,7 +1316,7 @@
       ],
       "see": [
         "read-item",
-        "rarity",
+        "item-rarity",
         "gold-vendors"
       ]
     },
@@ -1363,7 +1363,7 @@
         "en": "A magic item has up to 2 modifiers. A rare one has up to 6: 3 prefixes and 3 suffixes. The implicit does not count."
       },
       "see": [
-        "rarity",
+        "item-rarity",
         "item-level",
         "armour-bases"
       ]
@@ -1698,7 +1698,7 @@
       },
       "see": [
         "passive-points",
-        "rarity"
+        "item-rarity"
       ]
     },
     {
@@ -1736,7 +1736,7 @@
         }
       ],
       "see": [
-        "rarity",
+        "item-rarity",
         "uniques",
         "quality"
       ]
@@ -1780,7 +1780,7 @@
         }
       ],
       "see": [
-        "rarity",
+        "item-rarity",
         "read-item",
         "corrupted"
       ]

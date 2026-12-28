@@ -26,7 +26,7 @@ test('fiches : version du jeu et date de vérification', () => {
 
 test('fiches : identifiants uniques, les quatre premières présentes', () => {
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of ['death', 'resistances', 'rarity', 'permanent-bonuses']) assert.ok(ids.includes(id), id);
+  for (const id of ['death', 'resistances', 'item-rarity', 'permanent-bonuses']) assert.ok(ids.includes(id), id);
 });
 
 test('fiches : catégories et champs du contrat', () => {

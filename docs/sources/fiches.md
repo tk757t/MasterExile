@@ -2,7 +2,7 @@
 
 Les textes de `ui/data/cards.json` sont écrits pour MasterExile. Seuls des faits viennent de ces pages, consultées le 28 décembre 2026 (jeu en 1.0.1). Elles ont été lues par un outil qui en donne un résumé, souvent depuis une copie de la veille : rien n'a été vérifié en jeu.
 
-Ce document couvre les 35 fiches du lot 17. Les quatre premières (`death`, `resistances`, `rarity`, `permanent-bonuses`) gardent les sources écrites dans le fichier.
+Ce document couvre les 35 fiches du lot 17. Les quatre premières (`death`, `resistances`, `item-rarity`, `permanent-bonuses`) gardent les sources écrites dans le fichier.
 
 ## Fiche et sources
 
