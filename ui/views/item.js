@@ -3,6 +3,7 @@ import { judge } from '../item/verdict.js';
 import { nextStep } from '../item/next.js';
 import { explainGem } from '../item/gem.js';
 import { normalize } from '../item/patterns.js';
+import { adviceFor } from '../build.js';
 import { el, button } from '../dom.js';
 import { store, invoke, t, tr, shortcut, profile, profileName, statInfo, amount, number } from '../store.js';
 
@@ -129,6 +130,14 @@ function emptyView(app) {
   ];
 }
 
+/** Ce que l'auteur du build a écrit pour cet emplacement, tel quel. */
+function buildAdvice(slots) {
+  const advice = store.build && slots.length ? adviceFor(store.build, slots, store.player.level) : [];
+  if (!advice.length) return null;
+  return el('section', { class: 'next' }, el('p', {}, el('strong', {}, t('buildSays', { name: store.build.name || t('unnamedBuild') }))),
+    advice.slice(0, 2).map((a) => el('p', { class: 'long' }, [a.unique, a.text].filter(Boolean).join(' — '))));
+}
+
 const isGem = (item) => item.rarity === 'gem' || ['skill_gem', 'support_gem', 'spirit_gem'].includes(item.itemClass);
 
 /** Fiche d'une gemme : les inconvénients d'abord. Rien n'est inventé pour une gemme inconnue. */
@@ -175,6 +184,7 @@ export function itemView(app) {
     known && el('section', { class: 'next' }, el('p', {}, tr(known.does)), known.confirm && el('p', { class: 'sub' }, t('toConfirm'))),
     comparable && verdictBlock(result),
     comparable && nextBlock(item, result),
+    buildAdvice(slots),
     // Verrouillé : le verdict suffit s'il est connu ; sinon la fiche aide à décider.
     (!store.locked || tab === 'sheet') && [
       tabs.length > 1 && el('div', { class: 'tabs' }, tabs.map((x) => button(`item-${x}`, t(`tab_${x}`),

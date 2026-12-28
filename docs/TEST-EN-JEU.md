@@ -55,3 +55,25 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 - [ ] Copier une gemme de soutien (Ctrl+C), puis Ctrl+Maj+D. → Ses inconvénients sont en haut. Enregistrer l'exemple : le format des gemmes n'a jamais été vérifié.
 - [ ] Copier un objet normal, un magique et un rare. → « À faire » propose une seule chose, avec la raison et le risque.
 - [ ] Copier un orbe. → Son effet correspond au texte du jeu, et son nom français est le bon.
+
+## Phase 3 : build, filtre, version portable
+
+### Build (4 min)
+- [ ] « Perso » → « Lire un fichier .build », ouvrir un build du dossier `Documents\My Games\Path of Exile 2\BuildPlanner`. → Son nom, ses conseils et ses aptitudes s'affichent. Le fichier n'est pas modifié.
+- [ ] Vérifier que les conseils sont rangés au bon emplacement, surtout pour les armes et la main secondaire.
+- [ ] « Créer ce profil et l'utiliser », puis lire un objet. → Le verdict cite ce profil, et le conseil du build s'affiche sous le verdict.
+- [ ] Ouvrir un fichier quelconque renommé en `.build`. → Un message clair, rien d'autre.
+
+### Filtre (5 min)
+- [ ] « Perso » → « Filtre de loot », choisir une arme, enregistrer dans `Documents\My Games\Path of Exile 2`. → La fenêtre de Windows demande où.
+- [ ] Dans le jeu : Échap, Options, onglet Jeu, choisir le filtre. → **Aucune erreur.** S'il y en a une, notez la ligne indiquée.
+- [ ] Ramasser du butin dans une zone. → Les orbes et les objets rares ressortent. **Aucun objet n'est caché.**
+- [ ] Refaire l'essai avec le jeu en français. → Même résultat ; sinon, dites-le-nous.
+
+### Confort (4 min)
+- [ ] Réglages → « Chronomètre par acte ». → Il apparaît dans le guide, se lance et se met en pause.
+- [ ] « Exporter tous mes réglages », changer deux réglages, puis « Importer ». → Tout revient comme avant ; le suivi de zone est coupé.
+- [ ] Extraire la version portable et lancer `MasterExile.exe`. → Elle s'ouvre sans installation, avec les mêmes réglages.
+
+### Désinstaller (2 min)
+- [ ] Paramètres de Windows, Applications, MasterExile, Désinstaller. → Le programme et ses raccourcis disparaissent.

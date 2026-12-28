@@ -1,6 +1,8 @@
 import { el, button } from '../dom.js';
 import { store, t, tr, profile, profileName, weightIds, statInfo } from '../store.js';
-import { allProfiles, setWeight, rename, removeProfile } from '../profile.js';
+import { allProfiles, setWeight, rename, removeProfile, addProfile } from '../profile.js';
+import { exportProfile, importProfile } from '../backup.js';
+import { openFile, saveFile, fail, fileNotice } from './build.js';
 import { itemTitle } from './item.js';
 
 const SLOTS = ['helmet', 'body', 'gloves', 'boots', 'belt', 'amulet', 'ring1', 'ring2', 'main', 'off'];
@@ -9,6 +11,21 @@ const GROUPS = ['defence', 'resistance', 'damage', 'speed', 'resource', 'minion'
 export const profileSelect = (app) => el('label', { class: 'row' }, t('priorities'),
   el('select', { id: 'profile', onchange: (e) => app.update('profiles', { ...store.profiles, current: e.target.value }) },
     allProfiles(store.profiles, store.data.profiles).map((p) => el('option', { value: p.id, selected: p.id === store.profiles.current }, profileName(p)))));
+
+async function openProfile(app) {
+  const text = await openFile(app, 'profile');
+  if (text === null || text === undefined) return;
+  const result = importProfile(text, weightIds());
+  if (!result.ok) { fail(app, result.reason); return; }
+  const next = addProfile(store.profiles, result.name, result.weights);
+  if (next === store.profiles) { fail(app, 'too_many'); return; }
+  store.fileNotice = { ok: true, text: t('profileImported') };
+  app.update('profiles', next);
+}
+
+const tools = (app) => el('div', { class: 'group' }, el('strong', {}, t('buildAndLoot')),
+  el('div', { class: 'choices' }, button('open-build', store.build ? (store.build.name || t('unnamedBuild')) : t('openBuildView'), () => app.show('build')),
+    button('open-filter', t('filterTitle'), () => app.show('filter'))));
 
 function priorities(app) {
   const { data, profiles } = store;
@@ -21,6 +38,10 @@ function priorities(app) {
     !current.hint && el('label', { class: 'row' }, t('profileName'),
       el('input', { id: 'profile-name', type: 'text', maxlength: 40, value: current.name, onchange: (e) => change(rename(store.profiles, e.target.value)) })),
     !current.hint && button('profile-remove', t('removeProfile'), () => change(removeProfile(profiles, data.profiles)), { class: 'plain-button' }),
+    el('div', { class: 'choices' },
+      button('profile-export', t('profileExport'), () => saveFile(app, 'profile', profileName(current), exportProfile({ name: profileName(current), weights: current.weights }))),
+      button('profile-import', t('profileImport'), () => openProfile(app))),
+    fileNotice(),
     el('details', { id: 'weights' }, el('summary', {}, t('adjust')),
       el('p', {}, t('adjustHint')),
       GROUPS.map((group) => el('details', { id: `weights-${group}` }, el('summary', {}, t(`group_${group}`)),
@@ -66,4 +87,4 @@ function worn(app) {
         : el('span', { class: 'sub' }, t('nothingWorn'))))));
 }
 
-export const characterView = (app) => [el('div', { class: 'scroll' }, el('div', { class: 'form' }, priorities(app), numbers(app), worn(app)))];
+export const characterView = (app) => [el('div', { class: 'scroll' }, el('div', { class: 'form' }, priorities(app), tools(app), numbers(app), worn(app)))];

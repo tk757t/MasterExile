@@ -2,6 +2,7 @@ import { go, toggle, key, permanentProgress } from '../guide.js';
 import { el, button } from '../dom.js';
 import { store, save, t, tr, shortcut } from '../store.js';
 import { bonusRecap } from '../bonuses.js';
+import { start, pause, elapsed, resetAct, formatTime } from '../timer.js';
 
 /** Comment déverrouiller : par l'icône si le raccourci n'a pas pu être activé. */
 export const lockHint = () => t(store.keyErrors.lock ? 'lockedHintTray' : 'lockedHint', { check: shortcut('check'), lock: shortcut('lock') });
@@ -37,6 +38,23 @@ function actEndHint(app) {
       button('act-end-ignore', t('ignore'), () => app.markSeen(id))));
 }
 
+let ticking = null;
+
+/** Chronomètre de l'acte affiché. L'horloge ne tourne que s'il est visible et lancé. */
+function timerRow(app) {
+  clearInterval(ticking);
+  if (!store.settings.timer) return null;
+  const { act } = store.data.stages[store.progress.stage];
+  const show = () => formatTime(elapsed(store.timer, act, Date.now()));
+  const time = el('span', { class: 'time', role: 'timer' }, show());
+  const running = store.timer.running && store.timer.act === act;
+  if (running) ticking = setInterval(() => { if (time.isConnected) time.textContent = show(); else clearInterval(ticking); }, 1000);
+  const set = (next) => { app.setTimer(next); app.render(); };
+  return el('div', { class: 'timer' }, el('span', { class: 'sub' }, t('act', { n: act })), time,
+    !store.locked && button('timer-run', t(running ? 'timerPause' : 'timerStart'), () => set(running ? pause(store.timer, Date.now()) : start(store.timer, act, Date.now()))),
+    !store.locked && button('timer-reset', t('timerReset'), () => set(resetAct(store.timer, act, Date.now()))));
+}
+
 export function guideView(app) {
   const { progress, settings, locked, blocked, data: { stages } } = store;
   const stage = stages[progress.stage];
@@ -46,6 +64,7 @@ export function guideView(app) {
     el('div', { class: 'head' },
       el('h1', {}, tr(stage.name)),
       el('p', { class: 'sub' }, `${t('act', { n: stage.act })} · ${info}${stage.optional ? ` · ${t('optional')}` : ''}`)),
+    timerRow(app),
     keyTrouble(app),
     missedHint(app),
     actEndHint(app),

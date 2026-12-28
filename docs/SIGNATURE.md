@@ -54,7 +54,7 @@ La piste retenue est [SignPath Foundation](https://signpath.org), qui signe grat
 
 À chaque étiquette, GitHub construit les fichiers et envoie l'artefact `installateur-de-test` à SignPath. Le responsable approuve à la main. GitHub récupère les fichiers, vérifie la signature et refait les sommes. Un envoi sans étiquette reste non signé.
 
-L'action n'attend que **10 minutes** par défaut : sans approbation dans ce délai, l'étape échoue. Allonger `wait-for-completion-timeout-in-seconds` avant la première signature.
+L'étape attend l'approbation pendant trois heures, puis échoue (`wait-for-completion-timeout-in-seconds` dans `ci.yml`).
 
 ## Quels fichiers signer
 
@@ -75,9 +75,9 @@ L'artefact est un zip : la racine de la configuration est donc `zip-file`. **La 
 </artifact-configuration>
 ```
 
-Deux limites à régler :
-- La vérification automatique ne regarde que les `.exe` à la racine. Il faut aussi extraire le zip portable et vérifier son programme.
-- Signer l'installateur ne signe pas le programme **qu'il installe**, ni son désinstallateur. La documentation de SignPath ne mentionne pas NSIS parmi les formats dont elle signe le contenu. Il faudrait signer le programme avant de fabriquer l'installateur : à étudier.
+La vérification automatique contrôle l'installateur et le programme du zip portable.
+
+**Limite à régler :** signer l'installateur ne signe pas le programme **qu'il installe**, ni son désinstallateur. La documentation de SignPath ne mentionne pas NSIS parmi les formats dont elle signe le contenu. Il faudrait signer le programme avant de fabriquer l'installateur : à étudier.
 
 ## Ce qu'on n'écrit jamais trop tôt
 

@@ -1,6 +1,9 @@
 import { go, enterZone, tickNext, blockedBy } from './guide.js';
 import { parseItem } from './item/parser.js';
-import { store, save, tauri, invoke, t, loadData } from './store.js';
+import { store, save, tauri, invoke, t, loadData, replaceAll } from './store.js';
+import { pause, toAct } from './timer.js';
+import { buildView } from './views/build.js';
+import { filterView } from './views/filter.js';
 import { el, button, icon, ICONS } from './dom.js';
 import { guideView, routeView } from './views/guide.js';
 import { itemView } from './views/item.js';
@@ -12,7 +15,7 @@ import { settingsView, stopCapture } from './views/settings.js';
 import { welcomeView } from './views/welcome.js';
 
 const panel = document.getElementById('panel');
-const VIEWS = { guide: guideView, route: routeView, item: itemView, character: characterView, resistances: resistancesView, cards: cardsView, settings: settingsView, welcome: welcomeView };
+const VIEWS = { guide: guideView, route: routeView, item: itemView, character: characterView, resistances: resistancesView, build: buildView, filter: filterView, cards: cardsView, settings: settingsView, welcome: welcomeView };
 const TABS = ['guide', 'item', 'character', 'cards', 'settings'];
 
 /** Ce que les écrans peuvent demander. */
@@ -20,6 +23,7 @@ const app = {
   render,
   show(view) {
     stopCapture();
+    store.fileNotice = null;
     // Un texte non reconnu n'est pas gardé en mémoire une fois l'écran quitté.
     if (view !== 'item' && store.item?.error) store.item = null;
     store.view = view;
@@ -30,6 +34,7 @@ const app = {
     const before = store.progress.stage;
     store.progress = next;
     if (next.stage !== before) remindBonuses(next.stage > before);
+    if (store.settings.timer) app.setTimer(toAct(store.timer, store.data.stages[next.stage].act, Date.now()));
     updateBlocked();
     save('progress');
     render();
@@ -41,7 +46,23 @@ const app = {
   dismissMissed() { const keys = store.missed.map((x) => x.key); store.missed = []; if (keys.length) app.markSeen(...keys); },
   openCard(id) { store.card = id; app.show('cards'); },
   setTracking, applyKeys, setAutoHide,
+  setTimer(next) {
+    if (next === store.timer) return;
+    store.timer = next;
+    saveTimer();
+  },
+  async restoreBackup(data) {
+    await replaceAll(data);
+    applyLook();
+    store.fileNotice = { ok: true, text: t('backupRestored') };
+    invoke('stop_tracking').catch(() => {});
+    setAutoHide(store.settings.autoHide);
+    await applyKeys();
+  },
 };
+
+/** Le temps enregistré est toujours en pause : au redémarrage, rien ne tourne tout seul. */
+function saveTimer() { localStorage.setItem('timer', JSON.stringify(pause(store.timer, Date.now()))); }
 
 function applyLook() {
   const { lang, theme, opacity, size } = store.settings;
@@ -197,6 +218,7 @@ async function start() {
   }
   if (!store.settings.welcomed) store.view = 'welcome';
   render();
+  setInterval(() => { if (store.settings.timer && store.timer.running) saveTimer(); }, 30_000);
   if (!tauri) return;
   const { listen } = tauri.event;
   await listen('zone', (e) => onZone(e.payload));

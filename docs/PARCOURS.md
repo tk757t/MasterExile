@@ -1,5 +1,22 @@
 # Journal de parcours
 
+## Phase 3, en cours
+
+```
+coordinateur ── contrats ──┬─ I fichiers .build ─┐
+                           ├─ J filtre ──────────┤
+                           ├─ K signature ───────┼── réunion dans dev ── écrans ── relecture
+                           ├─ L sauvegarde ──────┤
+                           └─ Rust, CI (coord.) ─┘
+```
+
+| Heure (UTC) | Agent | Lot | Fait | Fichiers | Tests | Résultat | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 03:17 | I | 12. Builds | Lecture des fichiers .build, statistiques citées, conseils | `ui/build.js` | 240/240 | fini | `eb31179` |
+| 03:13 | J | 13. Filtre | Filtre qui ne cache rien, vérificateur de syntaxe | `ui/filter.js` | 228/228 | fini | `76e3f69` |
+| 03:13 | K | 15. Signature | Conditions, ce qui manque, politique ; limite NSIS trouvée | `docs/SIGNATURE.md` | — | fini | `0453e23` |
+| 03:13 | L | 12 et 14 | Export et import, chronomètre | `ui/backup.js`, `ui/timer.js` | 243/243 | fini | `7065798` |
+
 ## Phase 2, terminée
 
 ```

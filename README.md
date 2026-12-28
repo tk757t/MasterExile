@@ -14,6 +14,7 @@ Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à i
 - **Dit s'il est plutôt mieux que le vôtre**, avec les raisons, selon vos priorités. C'est une estimation : dans le doute, il répond « je ne peux pas juger ».
 - **Conseille une seule prochaine étape** : garder, améliorer avec tel orbe, démonter ou vendre, avec la raison et le risque.
 - **Fait le bilan de vos résistances** à la fin d'un acte ou quand vous voulez, et rappelle une fois les bonus permanents oubliés.
+- **Lit votre fichier `.build`** pour comparer selon votre build, et fabrique un filtre de loot simple qui ne cache rien.
 - Montre les inconvénients d'une gemme en premier, et des fiches courtes sur le jeu.
 - Affiche les objectifs de chaque zone, dans l'ordre, et signale les 5 bonus permanents de l'acte 1.
 - Avance avec vous si vous activez le suivi de zone.
@@ -24,9 +25,21 @@ Il affiche des informations, rien de plus : il n'envoie aucune touche ni aucun c
 
 ## Installation
 
-Il n'y a pas encore de version publiée. Un installateur de test, **non signé**, est construit à chaque envoi : ouvrez la dernière exécution réussie des [vérifications](https://github.com/tk757t/masterexile/actions/workflows/ci.yml?query=branch%3Adev), puis « installateur-de-test » (il faut un compte GitHub). La marche à suivre est dans [docs/TEST-EN-JEU.md](docs/TEST-EN-JEU.md).
+**Il n'y a pas encore de version publiée.** Quand il y en aura une, la seule page de téléchargement officielle sera [github.com/tk757t/MasterExile/releases](https://github.com/tk757t/MasterExile/releases). Un fichier trouvé ailleurs n'est pas le nôtre.
 
- Le jeu doit être en mode fenêtré ou fenêtré sans bordure, car un overlay ne peut pas s'afficher sur un plein écran exclusif.
+En attendant, un installateur de test **non signé** et une [version portable](docs/PORTABLE.md) sont construits à chaque envoi : ouvrez la dernière exécution réussie des [vérifications](https://github.com/tk757t/MasterExile/actions/workflows/ci.yml?query=branch%3Adev), puis « installateur-de-test » (il faut un compte GitHub).
+
+Vérifier le fichier, en trois étapes :
+
+1. Ouvrez `SHA256SUMS.txt`, fourni avec le fichier.
+2. Dans PowerShell, tapez `Get-FileHash` suivi du nom du fichier téléchargé.
+3. Comparez les deux suites de caractères. Si elles diffèrent, n'ouvrez pas le fichier.
+
+La marche à suivre pour un premier essai est dans [docs/TEST-EN-JEU.md](docs/TEST-EN-JEU.md). Le jeu doit être en mode fenêtré ou fenêtré sans bordure, car un overlay ne peut pas s'afficher sur un plein écran exclusif.
+
+L'installateur copie le programme dans votre dossier utilisateur, crée ses raccourcis et sa ligne dans les applications de Windows. Il ne demande pas les droits d'administrateur. **Pour désinstaller** : Paramètres de Windows, Applications, MasterExile. Vos réglages peuvent rester dans `%APPDATA%` et `%LOCALAPPDATA%`, dossier `io.github.tk757t.masterexile` ; supprimez-les pour tout effacer.
+
+Signature : aucun fichier n'est signé à ce jour. Voir la [Code signing policy](docs/POLITIQUE-DE-SIGNATURE.md) et [où en est le dossier](docs/SIGNATURE.md).
 
 | Raccourci | Action |
 | --- | --- |
@@ -46,6 +59,7 @@ Tous se changent dans les réglages. L'icône près de l'horloge permet aussi d'
 - **« Enregistrer cet exemple »** écrit le texte de l'objet affiché dans un fichier sur votre ordinateur, seulement quand vous cliquez.
 - **Titre de la fenêtre active.** Pour se masquer hors du jeu, MasterExile regarde deux fois par seconde si la fenêtre active s'appelle « Path of Exile 2 ». Le titre est comparé, puis oublié. Réglage activé par défaut, désactivable. Le code est dans [`native.rs`](src-tauri/src/native.rs).
 - **Position de l'overlay**, gardée pour chaque écran dans un fichier de réglages.
+- **Fichiers.** MasterExile ouvre ou enregistre un build, un profil, un filtre ou une sauvegarde seulement quand vous le demandez, à l'endroit que vous choisissez dans la fenêtre de Windows. Une sauvegarde ne contient pas l'emplacement de `Client.txt`. Le code est dans [`files.rs`](src-tauri/src/files.rs).
 - **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone. Les messages et les noms de personnages ne sont ni conservés ni envoyés. Le code est dans [`log.rs`](src-tauri/src/log.rs).
 
 ### Connexions réseau

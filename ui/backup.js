@@ -21,7 +21,7 @@ const SECTIONS = {
 // Un réglage ajouté à l'application doit être ajouté ici, sinon il n'est pas sauvegardé.
 const SETTINGS = {
   lang: 'string', theme: 'string', opacity: 'number', size: 'number',
-  showOptional: 'boolean', welcomed: 'boolean', autoHide: 'boolean',
+  showOptional: 'boolean', welcomed: 'boolean', autoHide: 'boolean', timer: 'boolean',
 };
 
 const write = (kind, content) => JSON.stringify({ app: APP, kind, version: VERSION, ...content }, withoutDropped, 2);

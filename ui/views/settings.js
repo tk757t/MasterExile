@@ -2,6 +2,9 @@ import { newState } from '../guide.js';
 import { el, button } from '../dom.js';
 import { store, invoke, t, shortcut } from '../store.js';
 import { fromEvent } from '../keys.js';
+import { exportAll, importAll } from '../backup.js';
+import { pause } from '../timer.js';
+import { openFile, saveFile, fail, fileNotice } from './build.js';
 
 const ACTIONS = ['item', 'check', 'toggle', 'lock', 'previous', 'next'];
 
@@ -76,6 +79,14 @@ function refreshScreens(app) {
   }).catch(() => {});
 }
 
+async function openBackup(app) {
+  const text = await openFile(app, 'backup');
+  if (text === null || text === undefined) return;
+  const result = importAll(text);
+  if (result.ok) await app.restoreBackup(result.data);
+  else fail(app, result.reason);
+}
+
 export function settingsView(app) {
   refreshScreens(app);
   const { settings } = store;
@@ -100,7 +111,16 @@ export function settingsView(app) {
           el('option', { value: '' }, t('chooseScreen')),
           store.screens.map((s, i) => el('option', { value: s.name }, `${t(s.primary ? 'mainScreen' : 'otherScreen', { n: i + 1 })} (${s.width}×${s.height})`))))),
     el('div', { class: 'group' }, trackingFields(app)),
+    el('div', { class: 'group' },
+      el('label', { class: 'check' },
+        el('input', { id: 'set-timer', type: 'checkbox', checked: settings.timer, onchange: (e) => { app.setTimer(pause(store.timer, Date.now())); app.set('timer', e.target.checked); } }),
+        t('timer')),
+      el('p', {}, t('timerInfo'))),
     el('div', { class: 'group' }, el('strong', {}, t('shortcuts')), el('p', {}, t('shortcutsHint')), shortcutList(app)),
+    el('div', { class: 'group' }, el('strong', {}, t('backup')), el('p', {}, t('backupInfo')),
+      el('div', { class: 'choices' }, button('backup-save', t('backupSave'), () => saveFile(app, 'backup', t('backupName'), exportAll({ ...store, timer: pause(store.timer, Date.now()) }))),
+        button('backup-open', t('backupOpen'), () => openBackup(app))),
+      fileNotice()),
     button('reset', t('reset'), (e) => {
       if (e.target.dataset.sure) { store.missed = []; app.update('seen', []); store.view = 'guide'; app.setProgress(newState()); app.render(); return; }
       e.target.dataset.sure = '1';

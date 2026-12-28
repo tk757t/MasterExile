@@ -4,17 +4,35 @@ import { restoreGear } from './item/gear.js';
 import { restoreProfiles, restorePlayer, currentProfile } from './profile.js';
 import { restoreKeys, keyLabel } from './keys.js';
 import { translator } from './i18n.js';
+import { restoreBuild } from './build.js';
+import { newTimer, restoreTimer } from './timer.js';
 
 export const tauri = window.__TAURI__;
 export const invoke = (cmd, args) => (tauri ? tauri.core.invoke(cmd, args) : Promise.reject('app'));
 
 const DEFAULTS = {
   lang: navigator.language.startsWith('fr') ? 'fr' : 'en',
-  theme: 'slate', opacity: 88, size: 14, showOptional: true, tracking: false, logPath: '', welcomed: false, autoHide: true,
+  theme: 'slate', opacity: 88, size: 14, showOptional: true, tracking: false, logPath: '', welcomed: false, autoHide: true, timer: false,
 };
 
 const read = (name) => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
 export const save = (name) => localStorage.setItem(name, JSON.stringify(store[name]));
+
+const SAVED = ['settings', 'progress', 'gear', 'profiles', 'player', 'seen', 'timer', 'build'];
+
+/** Remplace tout par une sauvegarde. Chaque valeur repasse par les réparations habituelles. */
+export async function replaceAll(data) {
+  const { logPath } = store.settings;
+  for (const name of SAVED) {
+    if (name === 'settings') continue;
+    if (name in data) localStorage.setItem(name, JSON.stringify(data[name]));
+    else localStorage.removeItem(name);
+  }
+  // L'emplacement du journal est propre à cet ordinateur ; le suivi se réactive à la main.
+  localStorage.setItem('settings', JSON.stringify({ ...data.settings, logPath, tracking: false, welcomed: true }));
+  store.settings = loadSettings();
+  await loadData();
+}
 
 function loadSettings() {
   const raw = read('settings') ?? {};
@@ -41,6 +59,7 @@ export const store = {
   seen: [],                    // rappels déjà montrés, une seule fois chacun
   missed: [],                  // bonus oubliés à rappeler sur l'étape affichée
   card: null,                  // fiche ouverte
+  build: null, timer: newTimer(), fileNotice: null,
 };
 
 export const t = (id, vars) => translator(store.settings.lang)(id, vars);
@@ -81,6 +100,8 @@ export async function loadData() {
   store.gear = restoreGear(read('gear'));
   store.profiles = restoreProfiles(read('profiles'), store.data.profiles, weightIds());
   store.player = restorePlayer(read('player'));
+  store.build = restoreBuild(read('build'));
+  store.timer = restoreTimer(read('timer'));
   const seen = read('seen');
   store.seen = Array.isArray(seen) ? seen.filter((x) => typeof x === 'string').slice(0, 500) : [];
 }

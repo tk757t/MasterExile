@@ -33,6 +33,16 @@ Chaque fichier de `ui/data/` porte ses propres sources, la version du jeu et la 
 | Orbes | Noms et effets : [PoE2DB](https://poe2db.tw/fr/Stackable_Currency), copie du 25 octobre 2026, avant la 1.0 ; recoupés avec [ConquestCapped](https://conquestcapped.com/guides/fr/path-of-exile-2/crafting/) (1.0) |
 | Gemmes | [PoE2DB](https://poe2db.tw/fr/Support_Gems), [OutputLag](https://outputlag.com/guides/path-of-exile-2-1-0-support-gems/), [Guides Factory](https://guides-factory.com/guides/poe2-skill-gems-guide) |
 
+## Builds et filtres
+
+| Source | Ce qu'elle appuie |
+| --- | --- |
+| [Documentation développeur de GGG, formats de fichiers](https://www.pathofexile.com/developer/docs/game) | Format `.build`, « Version: 1 (Experimental) », et dossier `BuildPlanner` |
+| [GGG, « About Item Filters »](https://pathofexile.com/item-filter/about) | Blocs, conditions et actions des filtres. Elle ne dit rien des commentaires, de la langue des noms, ni d'un objet qu'aucun bloc ne retient |
+| [GGG, filtres de The Third Edict](https://www.pathofexile.com/forum/view-thread/3828542) | Noms anglais des classes d'objets |
+| [ConquestCapped, filtres](https://conquestcapped.com/guides/path-of-exile-2/loot-filter/) (1.0) | Dossier et activation dans le jeu |
+| [SignPath Foundation](https://signpath.org/terms) | Conditions de la signature gratuite : voir [SIGNATURE.md](SIGNATURE.md) |
+
 Les explications des statistiques ont leurs propres sources : [sources/explications.md](sources/explications.md).
 
 ## À confirmer en jeu
@@ -42,6 +52,8 @@ Les explications des statistiques ont leurs propres sources : [sources/explicati
 - Le moment exact où tombe le malus de résistance, et le nom français de l'icône du résumé de mort.
 - « Elemental Confluence » (PoE2DB) ou « Elemental Conflux » (Guides Factory).
 - Les noms français de l'orbe d'artificier, de la pierre à aiguiser et de la ferraille : ils varient selon les sources.
+- Un filtre généré par MasterExile : noms anglais dans un jeu en français, lignes commençant par `#`, bloc `Show` sans condition.
+- Le numéro d'emplacement de la main secondaire dans un fichier `.build`.
 - Ervig est donné comme facultatif par PoE2DB, mais obligatoire par le guide 1.0. MasterExile suit le guide 1.0.
 - Les deux sources décrivent un peu différemment la fin de « Sombres secrets » (passage ou non au campement). MasterExile suit la version 1.0.
 - Le format de la ligne du journal qui annonce une zone vient d'outils de la communauté, pas de GGG.

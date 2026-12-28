@@ -26,6 +26,8 @@ weightsFor(base, mentions)            // -> poids : ceux du profil de base, avec
 adviceFor(build, slots, level)        // -> [ { unique, text } ] écrits par l'auteur du build pour ces emplacements et ce niveau
 ```
 
+Champs absents : `null` pour `author`, `ascendancy`, `unique` et `levels`, texte vide pour `description` et `text`. Une statistique qui en regroupe d'autres (`res_all`, `all_attributes`) relève aussi celles qu'elle regroupe. Les textes des passifs et des soutiens ne sont pas gardés.
+
 `name` d'une aptitude : tiré de son identifiant (`SkillGemEarthquake` → « Earthquake »), sans le présenter comme un nom officiel.
 
 ## Filtre : `ui/filter.js`
@@ -46,6 +48,8 @@ importProfile(text, known)            // -> { ok: true, name, weights } ou { ok:
 exportAll({ settings, progress, gear, profiles, player, seen, timer, build })  // -> texte JSON, sans l'emplacement de Client.txt
 importAll(text)                       // -> { ok: true, data } ou { ok: false, reason: 'not_json' | 'not_backup' | 'too_big' | 'newer' }
 ```
+
+L'appelant exporte `pause(timer, now)`. Un nouveau réglage doit être ajouté à `SETTINGS` dans `ui/backup.js`, sinon il n'est pas sauvegardé.
 
 `importAll` ne rend que les clés connues ; chaque valeur passe ensuite par les fonctions de restauration habituelles.
 
