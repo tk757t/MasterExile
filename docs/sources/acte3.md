@@ -1,5 +1,12 @@
 # Sources de l'acte 3
 
+Vérifié par un deuxième agent le 28 décembre 2026 : les 46 objectifs ont été comparés aux pages en ligne, lues par un outil qui résume ; rien n'a été vérifié en jeu.
+
+- **Contrôlé** : ordre, boss, lieux, récompenses, bonus, niveaux et noms français des zones et des boss. Source ajoutée : [ConquestCapped, acte 3](https://conquestcapped.com/guides/path-of-exile-2/act-3/), lisible cette fois.
+- **Corrigé** : au campement, c'est en parlant à Alva que l'on ouvre le Temple de Kopec (PoE2DB, ConquestCapped).
+- **Ajouté en `confirm`** : leviers et temps limité chez Mektul, machine de guerre de Doryani, Cataclysme (une seule source lue pour chacun).
+- **Non contrôlé** : les identifiants, sauf `G3_2_2`, `G3_7`, `G3_10`, `G3_10_Airlock`, `G3_11` et `G3_16`, relus et exacts. Les autres n'ont pas été relus, faute de lectures disponibles.
+
 Pages consultées le 28 décembre 2026, parfois dans une copie en cache plus ancienne. Elles ont été lues à travers un outil qui résume. Les textes sont écrits pour MasterExile. Rien n'a été vérifié en jeu.
 
 | Source | Version | Utilisée pour |
@@ -12,7 +19,7 @@ Pages consultées le 28 décembre 2026, parfois dans une copie en cache plus anc
 | [Exile Companion, acte 3](https://exilecompanion.com/poe2-campaign-guide/act-3) | non indiquée | Recoupement de l'ordre, fin de l'acte |
 | ConquestCapped, [campagne](https://conquestcapped.com/guides/path-of-exile-2/campaign/) et [bonus permanents](https://conquestcapped.com/guides/path-of-exile-2/permanent-stats/) | 1.0 | Bonus |
 
-Non lues : [ConquestCapped, acte 3](https://conquestcapped.com/guides/path-of-exile-2/act-3/) (accès non autorisé pendant la recherche) et [PoE Guru](https://poeguru.com/campaign/act-3) (contenu chargé par JavaScript).
+Non lue : [PoE Guru](https://poeguru.com/campaign/act-3) (contenu chargé par JavaScript).
 
 ## Bonus permanents
 
@@ -29,9 +36,9 @@ L'établi obtenu grâce à Mektul n'est pas un bonus de statistique : il est cla
 
 ## Désaccords entre les sources
 
-- **Bonus de Servi définitif ou non** : PoE2DB dit que le choix ne peut pas être changé ; poexile.com conseille de faire comme si, faute d'information pour la 1.0. ConquestCapped dit qu'il se change dans l'écran des talents. Le guide conseille de choisir comme si c'était définitif.
+- **Bonus de Servi définitif ou non** : PoE2DB, PathofExile.gg (1.0) et Maxroll (2024) disent que le choix ne peut pas être changé ; poexile.com conseille de faire comme si, faute d'information pour la 1.0. ConquestCapped dit qu'il se change dans l'écran des talents. Le guide conseille de choisir comme si c'était définitif.
 - **Ceinture rare** : à la tombe des Ruines de la jungle selon PoE2DB et PathofExile.gg ; sur un cadavre de l'Aqueduc de Matlan selon poexile.com ; au Marais des Azaks selon Exile Companion. Marqué `confirm`.
-- **Autel du Grand Noyau d'âme** : Ruines de la jungle selon poexile.com, PathofExile.gg, Aelegion et Exile Companion ; Landes infestées selon le texte de PoE2DB. Pourtant, PoE2DB relie l'Aqueduc aux Ruines de la jungle. Le guide suit les Ruines.
+- **Autel du Grand Noyau d'âme** : Ruines de la jungle selon poexile.com, PathofExile.gg, Aelegion et Exile Companion ; Landes infestées selon le texte de PoE2DB. Pourtant, PoE2DB relie l'Aqueduc aux Ruines de la jungle. Les [notes officielles 0.2.0e](https://www.pathofexile.com/forum/view-thread/3754474) plaçaient encore l'entrée dans les Landes : le texte de PoE2DB décrit sans doute cette ancienne version. Le guide suit les Ruines.
 - **Orbe turquoise de la Cité engloutie** : à éviter selon PoE2DB, poexile.com et Aelegion ; à suivre selon Exile Companion. Le guide dit de ne pas y rester.
 - **Cœur sacrificiel** : Goliaths vaal d'Utzaal selon PoE2DB et PathofExile.gg, d'Aggorat selon Aelegion. Le guide cite les deux zones.
 - **Esprit d'Ignagduk** : +30 partout ; poexile.com signale un guide non daté qui dit +20, sans doute périmé.
@@ -53,5 +60,5 @@ Tous sont lus sur la ligne « Id » de PoE2DB, aucun n'est déduit.
 - Le nom français de l'établi en 1.0 : « Établi de reforgeage » est le nom de l'ancien « Reforging Bench ». Marqué `confirm`.
 - « Crâne flêtrigemme » : orthographe de PoE2DB, avec un accent circonflexe inattendu.
 - Les noms français de la tombe, de l'autel de pierre, de l'autel du sacrifice, de la dague et de la statue du Chaos : le guide les décrit.
-- La porte du temple au campement : Aelegion est la seule source qui la décrit. Marqué `confirm`. PoE2DB confirme l'objet et la liaison entre le campement et le Temple de Kopec.
+- Les leviers et le temps limité chez Mektul, la machine de guerre de Doryani et le Cataclysme. Marqués `confirm`.
 - Aelegion indique que l'Épreuve des Sekhemas doit être réussie avant de recevoir les points de l'Épreuve de Chaos. Une seule source : le guide n'en parle pas.
