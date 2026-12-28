@@ -225,3 +225,23 @@ test('un groupe d’étapes se parcourt dans n’importe quel ordre', () => {
   assert.equal(stageAfter(1, 'C'), 'suite');
   assert.equal(stageAfter(4, 'A'), 'suite', 'hors du groupe, on ne recule jamais');
 });
+
+test('un groupe : on n’en sort au campement que lorsqu’il est fini, dans tout ordre', () => {
+  const step = (id) => ({ id, text: { fr: id, en: id } });
+  const route = [
+    { id: 'ile1', group: 'iles', zones: ['A'], steps: [step('a')] },
+    { id: 'ile2', group: 'iles', zones: ['B'], steps: [step('a')] },
+    { id: 'ile3', group: 'iles', zones: ['C'], optional: true, steps: [{ ...step('a'), optional: true }] },
+    { id: 'camp', zones: ['P'], steps: [step('a')] },
+  ];
+  const id = (s) => route[s.stage].id;
+  let s = enterZone(newState(), route, 'C');
+  assert.equal(id(s = enterZone(s, route, 'P')), 'ile3', 'aucune île obligatoire n’est faite');
+  s = enterZone(s, route, 'B');
+  s = tickNext(s, route, 'B');
+  assert.equal(id(s), 'ile1', 'il reste la première île');
+  assert.equal(id(enterZone(s, route, 'P')), 'ile1');
+  assert.equal(blockedBy(s, route, 'P'), null, 'pas de rappel à chaque passage au campement');
+  s = tickNext(enterZone(s, route, 'A'), route, 'A');
+  assert.equal(id(enterZone(s, route, 'P')), 'camp');
+});

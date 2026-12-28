@@ -67,7 +67,7 @@ export function guideView(app) {
   return [
     el('div', { class: 'head' },
       el('h1', {}, tr(stage.name)),
-      el('p', { class: 'sub' }, `${t('act', { n: stage.act })} · ${info}${stage.optional ? ` · ${t('optional')}` : ''}`)),
+      el('p', { class: 'sub' }, [t('act', { n: stage.act }), info, stage.optional && t('optional'), stage.group && t('anyOrder')].filter(Boolean).join(' · '))),
     timerRow(app),
     keyTrouble(app),
     missedHint(app),
@@ -76,7 +76,7 @@ export function guideView(app) {
       t(blocked.remaining > 1 ? 'blockedMany' : 'blockedOne', { n: blocked.remaining, zone: tr(blocked.next.name), keys: shortcut('check') })),
     el('ul', { class: 'steps' }, steps.map((s) => {
       const tag = s.permanent ? t('permanent') : s.optional ? t('optional') : '';
-      const extra = [tag, s.reward && tr(s.reward)].filter(Boolean).join(t('colon'));
+      const extra = [[tag, s.reward && tr(s.reward)].filter(Boolean).join(t('colon')), s.confirm && t('toConfirm')].filter(Boolean).join(' · ');
       return el('li', {}, el('label', { class: 'step' },
         el('input', {
           id: `step-${s.id}`, type: 'checkbox', checked: Boolean(progress.done[key(stage, s)]),

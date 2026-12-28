@@ -54,7 +54,7 @@ export const store = {
   itemTab: null, notice: null,
   seen: [],                    // rappels déjà montrés, une seule fois chacun
   missed: [],                  // bonus oubliés à rappeler sur l'étape affichée
-  card: null,                  // fiche ouverte
+  card: null, cardQuery: '',   // fiche ouverte, recherche en cours
   build: null, timer: newTimer(), fileNotice: null,
   pendingBackup: null,         // sauvegarde lue, en attente de confirmation
 };

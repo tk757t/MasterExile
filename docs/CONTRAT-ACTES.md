@@ -12,9 +12,10 @@ Un fichier par acte, `ui/data/actN.json`, au format de `act1.json` :
 ```
 
 - `id` d'étape : unique dans **tous** les actes. Deux passages dans la même zone font deux étapes (`…-return`).
-- `zones` : identifiants internes, lus sur la page de la zone dans PoE2DB (« Id: … »), jamais déduits. Introuvable : `[]` et `"confirm": true` sur l'étape. Le guide avance alors avec le raccourci ou le bouton.
+- `zones` : identifiants internes, lus sur la page de la zone dans PoE2DB (« Id: … »), jamais déduits. Introuvable : `[]` et `"confirm": true` sur l'étape elle-même. Identifiants multiples d'usage inconnu : n'écrire que celui qui est sûr et noter les autres dans les sources. Le guide avance alors avec le raccourci ou le bouton.
 - `town: true` pour un campement, sans `level`. `optional: true` sur l'étape si toute la zone est facultative.
-- `group` : même valeur pour des étapes voisines qui se font dans n'importe quel ordre.
+- `group` : même valeur pour des étapes voisines qui se font dans n'importe quel ordre, ou pour une zone et sa zone facultative voisine. Le guide suit alors le joueur dans les deux sens, et ne sort du groupe par le campement que lorsque tout l'obligatoire du groupe est coché.
+- Un objectif fait au campement pendant une île ou une zone reste dans l'étape de cette zone, avec « Au campement : … ».
 - Objectifs : obligatoires par défaut ; `optional` ; `permanent` pour ce qui mène à un bonus permanent, avec `reward` seulement sur l'objectif qui le donne. Bonus au choix : un seul objectif, les choix dans `reward`.
 - `confirm: true` sur un objectif : information incertaine, affichée « à confirmer en jeu ».
 - Textes : une action par objectif, 120 caractères au plus, à l'infinitif en français. Rédigés pour ce projet. Noms français officiels ; un nom français introuvable reste en anglais, avec `confirm`.

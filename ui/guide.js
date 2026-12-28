@@ -8,9 +8,20 @@ export const isRequired = (step) => !step.optional && !step.permanent;
 const isDone = (stage, state) => (step) => Boolean(state.done[key(stage, step)]);
 const requiredLeft = (stage, state) => stage.steps.filter((x) => isRequired(x) && !isDone(stage, state)(x));
 
-/** Index de la prochaine étape non facultative si `zone` lui appartient, sinon -1. */
+const inGroupOf = (stage) => (s) => Boolean(stage.group) && s.group === stage.group;
+
+/** Étapes du groupe affiché, ou l'étape seule, où il reste des objectifs obligatoires. */
+const unfinished = (state, stages) => stages.filter((s) => (s === stages[state.stage] || inGroupOf(stages[state.stage])(s))
+  && requiredLeft(s, state).length > 0);
+
+/**
+ * Index de la prochaine étape non facultative si `zone` lui appartient, sinon -1.
+ * On ne sort d'un groupe que lorsqu'il est fini : repasser au campement entre deux îles ne compte pas.
+ */
 function nextIndexFor(state, stages, zone) {
-  const next = stages.findIndex((s, i) => i > state.stage && !s.optional);
+  const together = inGroupOf(stages[state.stage]);
+  if (stages[state.stage].group && unfinished(state, stages).some((s) => s !== stages[state.stage])) return -1;
+  const next = stages.findIndex((s, i) => i > state.stage && !s.optional && !together(s));
   return next !== -1 && stages[next].zones.includes(zone) ? next : -1;
 }
 
@@ -37,7 +48,11 @@ export function toggle(state, stages, stageIndex, stepId) {
   else done[k] = true;
   const next = { ...state, done };
   const complete = done[k] && stageIndex === state.stage && stage.steps.every(isDone(stage, next));
-  return complete ? go(next, stages, stageIndex + 1) : next;
+  if (!complete) return next;
+  if (!stage.group) return go(next, stages, stageIndex + 1);
+  // Dans un groupe : ce qui reste à faire d'abord, puis la suite.
+  const left = unfinished(next, stages)[0];
+  return go(next, stages, left ? stages.indexOf(left) : stages.findLastIndex(inGroupOf(stage)) + 1);
 }
 
 /**
@@ -80,7 +95,7 @@ export function blockedBy(state, stages, zone) {
   const stage = stages[state.stage];
   const next = nextIndexFor(state, stages, zone);
   const remaining = requiredLeft(stage, state).length;
-  if (next === -1 || remaining === 0 || stage.zones.includes(zone)) return null;
+  if (next === -1 || remaining === 0 || stage.group || stage.zones.includes(zone)) return null;
   return { next: stages[next], remaining };
 }
 
