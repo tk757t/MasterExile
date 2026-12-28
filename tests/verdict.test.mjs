@@ -130,6 +130,29 @@ test('résistances : au-delà de 75 %, rien de plus', () => {
   assert.equal(run(helmet(line('res_fire', 40)), { helmet: helmet() }, { player: { resistances: { fire: 75 } } }).verdict, 'equal');
 });
 
+test('résistance négative : les points sous 0 comptent double, dans les deux sens', () => {
+  const go = (id, have, before, after) => detail(run(helmet(line(id, after)), { helmet: helmet(line(id, before)) },
+    { profile: { weights: { [id]: 3 } }, player: { resistances: { [id.slice(4)]: have } } }), id);
+  for (const id of ['res_fire', 'res_cold', 'res_lightning', 'res_chaos']) {
+    assert.equal(go(id, -30, 10, 34).impact, 12, id); // 24 points, tous sous 0
+    assert.equal(go(id, -20, 10, 34).impact, 11, id); // 20 points doublés, 4 simples
+    assert.equal(go(id, 0, 10, 34).impact, 6, id);
+    assert.equal(go(id, 4, 34, 10).impact, -11, id); // l'échange inverse vaut exactement l'opposé
+    assert.equal('capped' in go(id, -20, 10, 34), false);
+  }
+  // De -20 à 100 : 20 points doublés, 75 simples, le reste dépasse le plafond.
+  assert.deepEqual(go('res_fire', -20, 0, 120), { id: 'res_fire', before: 0, after: 120, delta: 120, weight: 3, impact: 28.75, capped: true });
+});
+
+test('résistance négative : elle peut changer le verdict, le plafond aussi', () => {
+  const swap = (fire) => run(helmet(line('res_fire', 20)), { helmet: helmet(line('life', 80)) }, { player: { resistances: { fire } } });
+  assert.equal(swap(20).verdict, 'worse');
+  assert.equal(swap(null).verdict, 'worse');
+  assert.equal(swap(-20).verdict, 'better');
+  assert.equal(swap(-20).reasons[0].id, 'res_fire');
+  assert.deepEqual(swap(75).reasons.map((r) => r.id), ['life']);
+});
+
 test('inconnu : non équipable', () => {
   for (const item of [make('charm'), make('skill_gem'), null, undefined, 'x']) {
     const r = run(item, {});
