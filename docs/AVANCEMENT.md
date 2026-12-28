@@ -71,10 +71,6 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 - Dans l'acte 4, les îles sont en ordre libre ; la Baie des Ancres et l'Œil d'Hinekora sont notés facultatifs, avec leurs bonus permanents.
 - Un objectif incertain est affiché « à confirmer en jeu » plutôt que caché : 18 sur 277.
 
-## À décider par le responsable du projet
-
-- Le tout premier commit du dépôt porte une adresse e-mail personnelle, visible publiquement et contraire à `AGENTS.md`. La retirer demande de réécrire l'historique : interdit aux agents, donc laissé tel quel.
-
 ## Pas vérifié
 
 - Rien n'a été essayé en jeu.

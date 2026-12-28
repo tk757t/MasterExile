@@ -24,6 +24,7 @@ Il doit être **facile à installer, personnalisable, léger et fluide**.
 ### Auteurs et contributeurs
 - Un pseudonyme suffit pour contribuer. Ne jamais publier le vrai nom, l'e-mail ou un autre détail personnel d'un auteur.
 - Utiliser l'adresse e-mail `noreply` de GitHub pour les commits.
+- Aucun lien vers une session d'IA (`claude.ai/code/...`, ligne `Claude-Session:`) dans un commit, une pull request ou un fichier. Retirer cette ligne si l'outil l'ajoute.
 - Avant chaque commit, vérifier l'absence de chemins personnels (`C:\Users\...`), de secrets, et d'informations privées dans les captures, journaux et données de test.
 
 ## 2. Transparence
