@@ -1,0 +1,175 @@
+{
+  "act": 1,
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "stages": [
+    {
+      "id": "riverbank", "zones": ["G1_1"], "level": 1,
+      "name": { "fr": "La Bordure de la rivière", "en": "The Riverbank" },
+      "steps": [
+        { "id": "wounded-man", "text": { "fr": "Parler à l'homme blessé, puis s'équiper d'une arme.", "en": "Talk to the wounded man, then equip a weapon." } },
+        { "id": "miller", "text": { "fr": "Tuer le Meunier boursouflé et rejoindre le campement.", "en": "Kill The Bloated Miller and reach the encampment." } }
+      ]
+    },
+    {
+      "id": "town-arrival", "zones": ["G1_town"], "town": true,
+      "name": { "fr": "Campement de la Clairière", "en": "Clearfell Encampment" },
+      "steps": [
+        { "id": "renly-first", "text": { "fr": "Parler à Renly.", "en": "Talk to Renly." }, "reward": { "fr": "Gemme d'aptitude brute", "en": "Uncut Skill Gem" } }
+      ]
+    },
+    {
+      "id": "clearfell", "zones": ["G1_2"], "level": 2,
+      "name": { "fr": "La Clairière", "en": "Clearfell" },
+      "steps": [
+        { "id": "beira", "permanent": true, "text": { "fr": "Tuer Beira de la Meute pourrie et utiliser la tête de loup qu'elle laisse.", "en": "Kill Beira of the Rotten Pack and use the Head of the Winter Wolf." }, "reward": { "fr": "+10 % à la Résistance au froid", "en": "+10% to Cold Resistance" } },
+        { "id": "campsite", "optional": true, "text": { "fr": "Fouiller la réserve abandonnée du Campement mystérieux.", "en": "Loot the Abandoned Stash at the Mysterious Campsite." }, "reward": { "fr": "Gemme d'aptitude brute", "en": "Uncut Skill Gem" } },
+        { "id": "to-grelwood", "text": { "fr": "Trouver l'entrée de Grelbois.", "en": "Find the entrance to The Grelwood." } }
+      ]
+    },
+    {
+      "id": "mud-burrow", "zones": ["G1_3"], "level": 3, "optional": true,
+      "name": { "fr": "La Tanière boueuse", "en": "Mud Burrow" },
+      "steps": [
+        { "id": "devourer", "optional": true, "text": { "fr": "Tuer le Dévoreur (accès depuis la Clairière).", "en": "Kill The Devourer (entrance in Clearfell)." }, "reward": { "fr": "Gemme de soutien brute et or", "en": "Uncut Support Gem and gold" } }
+      ]
+    },
+    {
+      "id": "grelwood", "zones": ["G1_4"], "level": 4,
+      "name": { "fr": "Grelbois", "en": "The Grelwood" },
+      "steps": [
+        { "id": "tree-found", "text": { "fr": "Trouver Una et l'Arbre des âmes.", "en": "Find Una and the Tree of Souls." } },
+        { "id": "tangle-waypoint", "text": { "fr": "Activer le point de passage près de l'Enchevêtrement sinistre.", "en": "Activate the waypoint near The Grim Tangle." } },
+        { "id": "areagne", "optional": true, "text": { "fr": "Tuer Aréagne dans la Cabane de la sorcière. Combat difficile à bas niveau.", "en": "Kill Areagne in the Witch Hut. A hard fight at low level." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
+        { "id": "brambleghast", "optional": true, "text": { "fr": "Tuer le Phantasmagoronce.", "en": "Kill The Brambleghast." } },
+        { "id": "to-red-vale", "text": { "fr": "Trouver l'entrée de la Vallée rouge.", "en": "Find the entrance to The Red Vale." } }
+      ]
+    },
+    {
+      "id": "red-vale", "zones": ["G1_5"], "level": 5,
+      "name": { "fr": "La Vallée rouge", "en": "The Red Vale" },
+      "steps": [
+        { "id": "obelisks", "text": { "fr": "Activer les 3 obélisques de rouille et ramasser leurs objets de quête.", "en": "Activate the 3 Obelisks of Rust and pick up their quest items." } },
+        { "id": "rust-king", "text": { "fr": "Tuer le Roi de la Rouille, qui apparaît au dernier obélisque.", "en": "Kill The Rust King, who appears at the last obelisk." } }
+      ]
+    },
+    {
+      "id": "town-spikes", "zones": ["G1_town"], "town": true,
+      "name": { "fr": "Campement de la Clairière", "en": "Clearfell Encampment" },
+      "steps": [
+        { "id": "runed-spikes", "text": { "fr": "Parler à Renly pour obtenir les Clous runiques.", "en": "Talk to Renly to get the Runed Spikes." } }
+      ]
+    },
+    {
+      "id": "grelwood-return", "zones": ["G1_4"], "level": 4,
+      "name": { "fr": "Grelbois (retour)", "en": "The Grelwood (return)" },
+      "steps": [
+        { "id": "seals", "text": { "fr": "À l'Arbre des âmes, planter les Clous runiques dans les 3 sceaux.", "en": "At the Tree of Souls, use the Runed Spikes on the 3 Runic Seals." } },
+        { "id": "hooded-one", "text": { "fr": "Libérer l'Encapuchonné et parler à Una.", "en": "Free The Hooded One and talk to Una." } },
+        { "id": "to-tangle", "text": { "fr": "Entrer dans l'Enchevêtrement sinistre.", "en": "Enter The Grim Tangle." } }
+      ]
+    },
+    {
+      "id": "grim-tangle", "zones": ["G1_6"], "level": 6,
+      "name": { "fr": "L'Enchevêtrement sinistre", "en": "The Grim Tangle" },
+      "steps": [
+        { "id": "summon-una", "text": { "fr": "Devant les racines, invoquer Una, puis Farrow.", "en": "At the roots, summon Una, then Farrow." } },
+        { "id": "ervig", "text": { "fr": "Tuer Ervig, le Druide pourri, et rejoindre le cimetière.", "en": "Kill Ervig, the Rotten Druid, and reach the cemetery." } }
+      ]
+    },
+    {
+      "id": "cemetery", "zones": ["G1_7"], "level": 7,
+      "name": { "fr": "Cimetière des Éternels", "en": "Cemetery of the Eternals" },
+      "steps": [
+        { "id": "lachlann-talk", "text": { "fr": "Parler à Lachlann près de la Porte du Souvenir.", "en": "Talk to Lachlann near the Memorial Gate." } },
+        { "id": "find-crypts", "text": { "fr": "Trouver le Mausolée du Préteur et le Tombeau de la Consort, dans n'importe quel ordre.", "en": "Find the Mausoleum of the Praetor and the Tomb of the Consort, in any order." } }
+      ]
+    },
+    {
+      "id": "crypts", "zones": ["G1_8", "G1_9"], "level": 8,
+      "name": { "fr": "Mausolée et Tombeau", "en": "Mausoleum and Tomb" },
+      "steps": [
+        { "id": "draven", "text": { "fr": "Mausolée du Préteur : tuer Draven et prendre son morceau de clé.", "en": "Mausoleum of the Praetor: kill Draven and take his key piece." } },
+        { "id": "asinia", "text": { "fr": "Tombeau de la Consort : tuer Asinia et prendre son morceau de clé.", "en": "Tomb of the Consort: kill Asinia and take her key piece." } }
+      ]
+    },
+    {
+      "id": "cemetery-return", "zones": ["G1_7"], "level": 7,
+      "name": { "fr": "Cimetière des Éternels (retour)", "en": "Cemetery of the Eternals (return)" },
+      "steps": [
+        { "id": "memorial-gate", "text": { "fr": "Ouvrir la Porte du Souvenir et suivre Lachlann.", "en": "Open the Memorial Gate and follow Lachlann." } },
+        { "id": "lachlann-boss", "text": { "fr": "Vaincre Lachlann et ramasser son anneau.", "en": "Defeat Lachlann and pick up his ring." } }
+      ]
+    },
+    {
+      "id": "hunting-grounds", "zones": ["G1_11"], "level": 10,
+      "name": { "fr": "Terrains de chasse", "en": "Hunting Grounds" },
+      "steps": [
+        { "id": "heal-hooded", "text": { "fr": "Prendre le point de passage vers le campement, parler à Una et assister au réveil de l'Encapuchonné.", "en": "Take the waypoint to town, talk to Una and watch The Hooded One's revival." } },
+        { "id": "forge-start", "optional": true, "text": { "fr": "Toujours au campement : parler à Renly pour commencer « Trouver la Forge ».", "en": "Still in town: talk to Renly to start Finding the Forge." } },
+        { "id": "crowbell", "permanent": true, "text": { "fr": "Tuer le Clochebeau et utiliser le Livre de Spécialisation.", "en": "Kill The Crowbell and use the Book of Specialisation." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "small-ritual", "optional": true, "text": { "fr": "Faire le rituel de l'autel : il mène à Freyépine.", "en": "Complete the altar's ritual: it points to Freythorn." } }
+      ]
+    },
+    {
+      "id": "freythorn", "zones": ["G1_12"], "level": 11, "optional": true,
+      "name": { "fr": "Freyépine", "en": "Freythorn" },
+      "steps": [
+        { "id": "altars", "permanent": true, "text": { "fr": "Terminer les 3 petits autels de rituel.", "en": "Complete the 3 small ritual altars." } },
+        { "id": "king-mists", "permanent": true, "text": { "fr": "Au grand autel, tuer le Roi dans les Brumes et utiliser le Crâne florigemme.", "en": "At the large altar, kill The King in the Mists and use the Gembloom Skull." }, "reward": { "fr": "+30 d'Esprit", "en": "+30 to Spirit" } }
+      ]
+    },
+    {
+      "id": "farmlands", "zones": ["G1_13_1"], "level": 12,
+      "name": { "fr": "Terres arables d'Ogham", "en": "Ogham Farmlands" },
+      "steps": [
+        { "id": "lute", "permanent": true, "text": { "fr": "Prendre le luth dans la Cabane d'Una. À lui rendre au prochain passage au campement.", "en": "Take the lute from Una's Hut. Return it on your next town visit." } },
+        { "id": "to-village", "text": { "fr": "Trouver l'entrée du Village d'Ogham.", "en": "Find the entrance to Ogham Village." } }
+      ]
+    },
+    {
+      "id": "village", "zones": ["G1_13_2"], "level": 13,
+      "name": { "fr": "Village d'Ogham", "en": "Ogham Village" },
+      "steps": [
+        { "id": "tools", "optional": true, "text": { "fr": "Prendre les outils dans l'Atelier de Renly.", "en": "Take the Smithing Tools from Renly's Workshop." } },
+        { "id": "smith-chest", "optional": true, "text": { "fr": "Ouvrir le Coffre du forgeron.", "en": "Open the Blacksmith Chest." }, "reward": { "fr": "Orbe d'artificier et rune vierge", "en": "Artificer's Orb and Blank Rune" } },
+        { "id": "executioner", "text": { "fr": "Tuer le Bourreau.", "en": "Kill The Executioner." } },
+        { "id": "leitis-free", "text": { "fr": "Libérer Leitis, puis avancer jusqu'au point de passage.", "en": "Free Leitis, then move on to the waypoint." } }
+      ]
+    },
+    {
+      "id": "town-village", "zones": ["G1_town"], "town": true,
+      "name": { "fr": "Campement de la Clairière", "en": "Clearfell Encampment" },
+      "steps": [
+        { "id": "leitis-talk", "text": { "fr": "Parler à Leitis.", "en": "Talk to Leitis." }, "reward": { "fr": "Gemme d'aptitude brute (niveau 5)", "en": "Uncut Skill Gem (level 5)" } },
+        { "id": "lute-return", "permanent": true, "text": { "fr": "Rendre le luth à Una et utiliser le Livre de Spécialisation.", "en": "Return the lute to Una and use the Book of Specialisation." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "tools-return", "optional": true, "text": { "fr": "Rapporter ses outils à Renly.", "en": "Bring Renly his Smithing Tools." }, "reward": { "fr": "Établi de récupération débloqué", "en": "Salvage Bench unlocked" } },
+        { "id": "finn-charm", "optional": true, "text": { "fr": "Après Freyépine : parler à Finn et choisir un charme.", "en": "After Freythorn: talk to Finn and pick a charm." }, "reward": { "fr": "Un charme au choix", "en": "A charm of your choice" } }
+      ]
+    },
+    {
+      "id": "ramparts", "zones": ["G1_14"], "level": 14,
+      "name": { "fr": "Les Remparts du Manoir", "en": "The Manor Ramparts" },
+      "steps": [
+        { "id": "gallows", "optional": true, "text": { "fr": "Passer aux Potences.", "en": "Visit The Gallows." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
+        { "id": "to-manor", "text": { "fr": "Trouver l'entrée du Manoir d'Ogham.", "en": "Find the entrance to Ogham Manor." } }
+      ]
+    },
+    {
+      "id": "manor", "zones": ["G1_15"], "level": 15,
+      "name": { "fr": "Manoir d'Ogham", "en": "Ogham Manor" },
+      "steps": [
+        { "id": "candlemass", "permanent": true, "text": { "fr": "Premier étage : tuer Moultecierge et utiliser son essence.", "en": "First floor: kill Candlemass and use his Essence." }, "reward": { "fr": "+20 de Vie maximale", "en": "+20 to maximum Life" } },
+        { "id": "geonor", "text": { "fr": "Dernier étage : vaincre le Comte Géonor. Niveau 14 ou 15 conseillé.", "en": "Last floor: defeat Count Geonor. Level 14 or 15 recommended." } }
+      ]
+    },
+    {
+      "id": "town-end", "zones": ["G1_town"], "town": true,
+      "name": { "fr": "Campement de la Clairière", "en": "Clearfell Encampment" },
+      "steps": [
+        { "id": "leftovers", "optional": true, "text": { "fr": "Parler à tout le monde pour ne laisser aucune récompense.", "en": "Talk to everyone so no reward is left behind." } },
+        { "id": "to-act-2", "text": { "fr": "Parler à l'Encapuchonné et suivre la piste de la Bête vers l'acte 2.", "en": "Talk to The Hooded One and follow the Beast's trail to Act 2." } }
+      ]
+    }
+  ]
+}

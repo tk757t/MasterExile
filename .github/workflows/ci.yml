@@ -1,0 +1,25 @@
+name: Vérifications
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+      - run: cargo test --locked
+        working-directory: src-tauri
+      - run: npx -y @tauri-apps/cli@2.13.1 build -- --locked
+      - name: Somme de contrôle
+        shell: pwsh
+        run: |
+          cd src-tauri/target/release/bundle/nsis
+          Get-ChildItem *.exe | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installateur-de-test
+          path: src-tauri/target/release/bundle/nsis/
+          if-no-files-found: error

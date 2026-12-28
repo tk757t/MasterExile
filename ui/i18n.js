@@ -1,0 +1,43 @@
+export const strings = {
+  fr: {
+    guide: 'Guide', route: 'Route', settings: 'Réglages', lock: 'Verrouiller', hide: 'Masquer',
+    act: 'Acte 1', zoneLevel: 'Zone niv. {n}', town: 'Campement', stageOf: 'Étape {a} sur {b}',
+    previous: 'Précédent', next: 'Suivant', optional: 'Facultatif', permanent: 'Bonus permanent',
+    rewards: 'Bonus permanents : {a} sur {b}', lockedHint: 'Clics ignorés. Ctrl+Maj+L pour déverrouiller.',
+    language: 'Langue', theme: 'Thème', slate: 'Ardoise', forest: 'Forêt', contrast: 'Contraste élevé',
+    opacity: 'Opacité du fond', size: 'Taille du texte', showOptional: 'Afficher les objectifs facultatifs',
+    tracking: 'Suivre mes changements de zone',
+    trackingInfo: "MasterExile lit alors les nouvelles lignes du journal du jeu (Client.txt) et n'en retient que l'identifiant de la zone. Rien n'est enregistré ni envoyé.",
+    logPath: 'Emplacement de Client.txt (vide : recherche automatique)',
+    trackingOn: 'Suivi actif.', trackingOff: 'Suivi arrêté.',
+    err_not_found: 'Client.txt est introuvable. Indiquez son emplacement complet.',
+    err_wrong_file: 'Ce fichier doit être le Client.txt de Path of Exile 2.',
+    err_other: "Le suivi n'a pas pu démarrer.", err_app: "Disponible seulement dans l'application installée.",
+    shortcuts: 'Raccourcis', sc_toggle: 'afficher ou masquer', sc_lock: 'verrouiller ou déverrouiller',
+    sc_nav: 'étape précédente ou suivante', reset: 'Recommencer le guide', resetConfirm: 'Effacer ma progression ?',
+    notice: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
+    loadError: "Le guide n'a pas pu être chargé. Réinstallez MasterExile.",
+  },
+  en: {
+    guide: 'Guide', route: 'Route', settings: 'Settings', lock: 'Lock', hide: 'Hide',
+    act: 'Act 1', zoneLevel: 'Area lvl {n}', town: 'Town', stageOf: 'Stage {a} of {b}',
+    previous: 'Previous', next: 'Next', optional: 'Optional', permanent: 'Permanent bonus',
+    rewards: 'Permanent bonuses: {a} of {b}', lockedHint: 'Clicks pass through. Ctrl+Shift+L to unlock.',
+    language: 'Language', theme: 'Theme', slate: 'Slate', forest: 'Forest', contrast: 'High contrast',
+    opacity: 'Background opacity', size: 'Text size', showOptional: 'Show optional objectives',
+    tracking: 'Follow my zone changes',
+    trackingInfo: "MasterExile then reads new lines of the game's log (Client.txt) and keeps only the area ID. Nothing is saved or sent.",
+    logPath: 'Location of Client.txt (empty: search automatically)',
+    trackingOn: 'Following zones.', trackingOff: 'Not following zones.',
+    err_not_found: 'Client.txt was not found. Enter its full location.',
+    err_wrong_file: "This file must be Path of Exile 2's Client.txt.",
+    err_other: 'Zone following could not start.', err_app: 'Only available in the installed app.',
+    shortcuts: 'Shortcuts', sc_toggle: 'show or hide', sc_lock: 'lock or unlock',
+    sc_nav: 'previous or next stage', reset: 'Restart the guide', resetConfirm: 'Erase my progress?',
+    notice: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
+    loadError: 'The guide could not be loaded. Reinstall MasterExile.',
+  },
+};
+
+export const translator = (lang) => (id, vars = {}) =>
+  strings[lang][id].replace(/\{(\w+)\}/g, (_, v) => vars[v]);

@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Le strict nécessaire : recevoir les événements et déplacer la fenêtre.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:window:allow-start-dragging"]
+}
