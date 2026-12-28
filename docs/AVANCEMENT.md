@@ -2,6 +2,21 @@
 
 Mis à jour après chaque lot. Pour reprendre : lire ce fichier, puis continuer à « Prochaine action » sur la branche `dev`.
 
+## Compte rendu, 28 décembre 2026
+
+**Les 18 lots sont écrits. Rien n'a été essayé en jeu ni à la main sous Windows.**
+
+1. **Lots.** 1 à 14 et 16 à 18 finis. 15 : dossier de signature prêt, candidature à faire par le responsable ([SIGNATURE.md](SIGNATURE.md)).
+2. **Installateur.** [Dernière exécution réussie sur `dev`](https://github.com/tk757t/MasterExile/actions/workflows/ci.yml?query=branch%3Adev), puis « installateur-de-test » (compte GitHub nécessaire). Le zip contient l'installateur, la version portable et `SHA256SUMS.txt`. Dans PowerShell, `Get-FileHash` suivi du nom du fichier doit donner la même somme. Il n'est pas signé.
+3. **Testé automatiquement :** logique du guide sur les 117 étapes, analyse d'objets fabriqués, verdicts, filtre, sauvegardes, fichiers abîmés, presse-papiers de Windows, construction de l'installateur. Les écrans ont été vus dans un navigateur, avec un faux système. **Pas testé :** le jeu, les raccourcis en partie, la prise de clavier, plusieurs écrans, le filtre dans le jeu, l'installation.
+4. **Décisions prises :** voir plus bas.
+5. **À vérifier en premier :**
+   - copier un objet avec le jeu **en français** et comparer la fiche ligne par ligne : ce format n'a pas pu être vérifié, et tout le reste en dépend ;
+   - en jeu, verrouiller, masquer, faire Alt+Tab : le jeu doit garder le clavier ;
+   - suivre le guide sur un changement d'acte, et aux Portes d'Halani fermées de l'acte 2.
+
+La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
+
 ## État
 
 | Phase | Lot | État |
@@ -21,15 +36,20 @@ Mis à jour après chaque lot. Pour reprendre : lire ce fichier, puis continuer 
 | 3 | 13. Filtre de loot | fini, jamais chargé dans le jeu |
 | 3 | 14. Confort | fini |
 | 3 | 15. Installateur signé | dossier prêt ; candidature à faire par le responsable |
-| 4 | 16 à 18 | à faire |
+| 4 | 16. Actes 2 à 6 | écrits, chacun vérifié par un deuxième agent |
+| 4 | 17. Encyclopédie | fini, 39 fiches écrites et 83 tirées des autres données |
+| 4 | 18. Accueil de la veille | fini |
 
 ## Prochaine action
 
-Phase 4 : `docs/superpowers/plans/2026-12-28-phase-4-contenu.md`. Un acte par agent, puis un vérificateur.
+1. Essais en jeu par le responsable, avec `docs/TEST-EN-JEU.md`.
+2. Corriger d'abord les formulations françaises dans `ui/item/patterns.js`, à partir de vrais exemples (`docs/METTRE-A-JOUR.md`).
+3. Ajuster les unités et les seuils du verdict.
 
 ## Bloqué
 
-Rien.
+- **Vérifier l'installateur lui-même** : le téléchargement des fichiers construits n'est pas accessible depuis l'environnement des agents. Seule la réussite de la construction est connue.
+- **Épingler l'action SignPath** par son identifiant de commit : à faire avant d'activer la signature.
 
 ## Décisions prises
 
@@ -48,6 +68,8 @@ Rien.
 - Un fichier `.build` ne dit pas quelles statistiques comptent : le joueur confirme celles que ses textes citent.
 - Le filtre de loot n'a aucun son et finit par un bloc `Show` général, pour que rien ne soit caché.
 - La version portable garde ses réglages dans le dossier de l'utilisateur, pas à côté du programme.
+- Dans l'acte 4, les îles sont en ordre libre ; la Baie des Ancres et l'Œil d'Hinekora sont notés facultatifs, avec leurs bonus permanents.
+- Un objectif incertain est affiché « à confirmer en jeu » plutôt que caché : 18 sur 277.
 
 ## À décider par le responsable du projet
 

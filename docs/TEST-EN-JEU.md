@@ -77,3 +77,22 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 
 ### Désinstaller (2 min)
 - [ ] Paramètres de Windows, Applications, MasterExile, Désinstaller. → Le programme et ses raccourcis disparaissent.
+
+## Phase 4 : toute la campagne et les fiches
+
+Le guide compte 117 étapes écrites sans avoir joué. Le plus utile est de signaler **l'endroit exact où il se trompe**.
+
+### À vérifier en premier (5 min)
+- [ ] Acte 2, à la caravane : aller aux Portes d'Halani **fermées**, puis revenir. → Le guide reste sur l'étape de la caravane. S'il saute, dites-le-nous.
+- [ ] Entrer dans un nouvel acte. → Le guide passe à sa première étape et propose le bilan des résistances à la fin du précédent.
+- [ ] Une étape porte « à confirmer en jeu ». → Dites-nous si elle est juste.
+
+### Ordre libre et détours (6 min)
+- [ ] Acte 4 : faire deux îles dans un autre ordre que celui du guide. → Il affiche l'île où vous êtes, et rien n'est annoncé « oublié » entre-temps.
+- [ ] Repasser par Marcheroi entre deux îles. → Le guide ne quitte pas les îles tant qu'il en reste d'obligatoires.
+- [ ] Entrer dans une zone facultative, puis revenir. → Il montre la zone facultative, puis revient aux objectifs restants.
+- [ ] Le guide ne suit pas une zone. → Notez son nom : son identifiant est à corriger.
+
+### Fiches (4 min)
+- [ ] « Fiches », chercher « resist feu », « orbes », « dps ». → Des résultats utiles.
+- [ ] Lire trois fiches sur des choses que vous connaissez. → Elles sont justes et se comprennent sans connaître le jeu.

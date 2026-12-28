@@ -49,7 +49,9 @@ export function toggle(state, stages, stageIndex, stepId) {
   const next = { ...state, done };
   const complete = done[k] && stageIndex === state.stage && stage.steps.every(isDone(stage, next));
   if (!complete) return next;
-  if (!stage.group) return go(next, stages, stageIndex + 1);
+  // Un acte précédent peut être déjà fait : on saute ce qui est entièrement coché.
+  const after = stages.findIndex((s, i) => i > stageIndex && !s.steps.every(isDone(s, next)));
+  if (!stage.group) return go(next, stages, after === -1 ? stageIndex + 1 : after);
   // Dans un groupe : ce qui reste à faire d'abord, puis la suite.
   const left = unfinished(next, stages)[0];
   return go(next, stages, left ? stages.indexOf(left) : stages.findLastIndex(inGroupOf(stage)) + 1);
@@ -59,15 +61,25 @@ export function toggle(state, stages, stageIndex, stepId) {
  * Le joueur entre dans une zone. On n'avance que si c'est certain :
  * - zone jamais vue sur la route : il a forcément progressé ;
  * - zone déjà vue (retour) : seulement si les objectifs requis sont cochés.
- * On ne recule jamais : repasser au campement ne change pas l'étape.
+ * On ne recule que pour une raison précise : une zone facultative laissée de côté, ou l'obligatoire
+ * qu'elle a interrompu. Repasser au campement ne change pas l'étape.
  */
 export function enterZone(state, stages, zoneId) {
   // Dans un groupe (îles de l'acte 4), l'ordre est libre : on suit le joueur dans les deux sens.
   const { group } = stages[state.stage];
   const inGroup = group ? stages.findIndex((s) => s.group === group && s.zones.includes(zoneId)) : -1;
   if (inGroup !== -1) return stages[state.stage].zones.includes(zoneId) ? state : go(state, stages, inGroup);
+  const here = stages[state.stage];
   const first = stages.findIndex((s) => s.zones.includes(zoneId));
-  if (first > state.stage) return go(state, stages, first);
+  if (first > state.stage) {
+    // L'étape affichée envoie elle-même le joueur dans cette zone, avant d'y revenir plus tard.
+    if (here.visits?.includes(zoneId) && nextRequired(state, stages)) return state;
+    const open = stages.findIndex((s) => s.zones.includes(zoneId) && requiredLeft(s, state).length > 0);
+    return go(state, stages, open === -1 ? first : open);
+  }
+  const back = here.zones.includes(zoneId) ? -1 : stages.findLastIndex((s, i) => i < state.stage && s.act === here.act && !s.town
+    && s.zones.includes(zoneId) && (s.optional ? !s.steps.every(isDone(s, state)) : here.optional && requiredLeft(s, state).length > 0));
+  if (back !== -1) return go(state, stages, back);
   const next = nextIndexFor(state, stages, zoneId);
   return next !== -1 && !nextRequired(state, stages) ? go(state, stages, next) : state;
 }
@@ -87,7 +99,10 @@ export function tickNext(state, stages, zone) {
   // On part de l'étape d'origine : toggle a pu déjà avancer.
   const next = nextIndexFor(state, stages, zone);
   const finished = requiredLeft(stages[state.stage], ticked).length === 0;
-  return next !== -1 && finished ? go(ticked, stages, next) : ticked;
+  if (next !== -1 && finished) return go(ticked, stages, next);
+  // Acte terminé, et le suivant existe maintenant : ne pas rester bloqué sur sa dernière étape.
+  const following = stages[state.stage + 1];
+  return !step && finished && following && following.act !== stages[state.stage].act ? go(state, stages, state.stage + 1) : ticked;
 }
 
 /** Le joueur est déjà dans la zone suivante, mais des objectifs obligatoires retiennent le guide. */
@@ -95,6 +110,8 @@ export function blockedBy(state, stages, zone) {
   const stage = stages[state.stage];
   const next = nextIndexFor(state, stages, zone);
   const remaining = requiredLeft(stage, state).length;
+  // L'objectif en cours se fait au campement : y être n'est pas un oubli.
+  if (nextRequired(state, stages)?.inTown) return null;
   if (next === -1 || remaining === 0 || stage.group || stage.zones.includes(zone)) return null;
   return { next: stages[next], remaining };
 }

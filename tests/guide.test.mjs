@@ -229,11 +229,11 @@ test('un groupe d’étapes se parcourt dans n’importe quel ordre', () => {
 test('un groupe : on n’en sort au campement que lorsqu’il est fini, dans tout ordre', () => {
   const step = (id) => ({ id, text: { fr: id, en: id } });
   const route = [
-    { id: 'arrivee', zones: ['P'], steps: [step('a')] },
+    { id: 'arrivee', zones: ['P'], town: true, steps: [step('a')] },
     { id: 'ile1', group: 'iles', zones: ['A'], steps: [step('a')] },
     { id: 'ile2', group: 'iles', zones: ['B'], steps: [step('a')] },
     { id: 'ile3', group: 'iles', zones: ['C'], optional: true, steps: [{ ...step('a'), optional: true }] },
-    { id: 'camp', zones: ['P'], steps: [step('a')] },
+    { id: 'camp', zones: ['P'], town: true, steps: [step('a')] },
   ];
   const id = (s) => route[s.stage].id;
   let s = enterZone(newState(), route, 'C');

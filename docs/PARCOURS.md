@@ -1,5 +1,28 @@
 # Journal de parcours
 
+## Phase 4, terminée
+
+```
+vague 1 : M acte 2 ─ N acte 3 ─ O acte 4 ─ P acte 5 ──────────── réunion
+vague 2 : Q acte 6 ─ R fiches ─ S vérifie 2 et 3 ─ T vérifie 4 et 5 ── réunion
+vague 3 : U vérifie 6 ─ W relit les identifiants ─ V relit la phase ── corrections
+```
+
+| Heure (UTC) | Agent | Lot | Fait | Fichiers | Tests | Résultat | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 03:45 | M | 16. Acte 2 | 25 étapes, ordre libre dans le désert | `act2.json` | 280/280 | fini | `000a272` |
+| 03:50 | N | 16. Acte 3 | 23 étapes | `act3.json` | 280/280 | fini | `3be9a73` |
+| 03:45 | O | 16. Acte 4 | 20 étapes, îles en ordre libre | `act4.json` | 280/280 | fini | `e52c751` |
+| 03:44 | P | 16. Acte 5 | 18 étapes | `act5.json` | 280/280 | fini | `26bc041` |
+| 03:54 | Q | 16. Acte 6 | 10 étapes | `act6.json` | 292/292 | fini | `fc41708` |
+| 04:04 | R | 17. Encyclopédie | 35 fiches ajoutées, sources notées | `cards.json` | 291/291 | fini | `ea8173b` |
+| 04:01 | S | 16. Vérification 2 et 3 | 96 objectifs comparés, 4 corrigés | `act2.json`, `act3.json` | 291/291 | fini | `6bddff2` |
+| 04:00 | T | 16. Vérification 4 et 5 | 38 étapes comparées, route de la fin de l'acte 4 corrigée | `act4.json`, `act5.json` | 291/291 | fini | `9e0c740` |
+| 04:08 | U | 16. Vérification 6 | 10 étapes comparées, 3 textes corrigés | `act6.json` | 292/292 | fini | `d0cfe7c` |
+| 04:08 | W | 16. Identifiants | 47 identifiants relus, aucune différence | `docs/sources/` | 292/292 | fini | `0cf2706` |
+| 04:15 | V, relecteur | Phase 4 | 2 problèmes critiques, 13 importants, 11 mineurs | aucun | Parcours réels simulés | fini | — |
+| 04:30 | Coordinateur | 17 et 18 | Recherche, suivi des détours, corrections, `METTRE-A-JOUR.md` | `guide.js`, `ui/views/` | 295/295 | fini | `git log` |
+
 ## Phase 3, terminée
 
 ```

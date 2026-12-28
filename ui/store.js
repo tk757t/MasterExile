@@ -54,7 +54,8 @@ export const store = {
   itemTab: null, notice: null,
   seen: [],                    // rappels déjà montrés, une seule fois chacun
   missed: [],                  // bonus oubliés à rappeler sur l'étape affichée
-  card: null, cardQuery: '',   // fiche ouverte, recherche en cours
+  card: null, cardQuery: '', openCards: new Set(), // fiche ouverte, recherche en cours, catégories dépliées
+  focusNext: null,             // élément à qui donner le clavier au prochain affichage
   build: null, timer: newTimer(), fileNotice: null,
   pendingBackup: null,         // sauvegarde lue, en attente de confirmation
 };
@@ -82,7 +83,7 @@ export function amount(id, x, signed = false) {
 }
 
 /** Actes terminés et vérifiés, dans l'ordre. Un acte incomplet n'est pas affiché. */
-export const ACTS = [1, 2, 3, 4, 5];
+export const ACTS = [1, 2, 3, 4, 5, 6];
 
 export async function loadData() {
   const get = async (name) => (await fetch(`data/${name}.json`)).json();

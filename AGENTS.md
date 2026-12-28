@@ -113,6 +113,7 @@ Règle propre à MasterExile : ne jamais révéler une information que le jeu ca
 
 - **Tauri 2** : Rust pour le système, HTML/CSS/JavaScript sans framework ni étape de compilation pour l'interface.
 - `ui/data/` : données des guides, statistiques, explications et profils. `ui/guide.js` : logique sans interface, testée. `ui/item/` : analyse et comparaison des objets, testées, selon `docs/CONTRAT-OBJET.md`. `ui/views/` : écrans. `src-tauri/src/log.rs` : lecture du journal. `src-tauri/src/clipboard.rs` : lecture du presse-papiers.
+- Contrats des données et des fonctions : `docs/CONTRAT-*.md`. Corriger une donnée : `docs/METTRE-A-JOUR.md`.
 - Tests : `npm test` et `cargo test` dans `src-tauri`.
 - Les textes des guides sont rédigés pour ce projet. Les noms français sont ceux du jeu. Chaque fichier indique la version du jeu et la date de vérification ; les sources sont dans `docs/SOURCES.md`.
 - Windows d'abord. Les autres systèmes ne sont pas pris en charge pour l'instant.
@@ -123,5 +124,6 @@ Règle propre à MasterExile : ne jamais révéler une information que le jeu ca
 2. **Besoins des joueurs** : résistances, bonus oubliés, gemmes, prochaine étape de craft
 3. **Builds, filtres et distribution** : fichiers `.build` et `.filter`, version portable, installateur signé
 4. **Contenu** : actes suivants, encyclopédie
+5. **Ensuite** : essais en jeu, après-campagne, packs de guides de la communauté
 
 Hors du projet : prix et commerce, connexion au compte GGG, serveur, automatisation.

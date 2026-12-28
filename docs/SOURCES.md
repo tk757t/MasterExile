@@ -10,6 +10,10 @@ Les textes des étapes sont écrits pour MasterExile. Seuls des faits (noms, niv
 | [PathofExile.gg, acte 1 en 1.0](https://pathofexile.gg/path-of-exile-2-act-1-walkthrough/) | Ordre de passage, changements de la version 1.0 |
 | [Documentation développeur de GGG](https://www.pathofexile.com/developer/docs) | Règles sur les outils tiers |
 
+Actes suivants, chacun avec ses sources, ses désaccords et ce qu'un deuxième agent a vérifié : [2](sources/acte2.md), [3](sources/acte3.md), [4](sources/acte4.md), [5](sources/acte5.md), [6](sources/acte6.md).
+
+Fiches : [sources/fiches.md](sources/fiches.md).
+
 ## Texte d'un objet copié
 
 Consultées le 28 décembre 2026. Aucun texte n'est repris : les exemples de test sont fabriqués.

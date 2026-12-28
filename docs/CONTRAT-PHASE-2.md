@@ -40,7 +40,7 @@ Un acte sans bonus n'apparaît pas dans le récapitulatif. Un objectif permanent
     "steps": [ { "fr": "", "en": "" } ], "details": {}, "see": ["resistances"] } ] }
 ```
 
-Obligatoires : `title`, `what`, `when` (quand s'en soucier), `mistake` (l'erreur fréquente), `sources`. Facultatifs : `steps`, `details` (chiffres), `see` (autres fiches), `confirm: true` (à confirmer en jeu). Catégories : `stat`, `currency`, `item`, `mechanic`, `gem`.
+Obligatoires : `title`, `what`, `when` (quand s'en soucier), `mistake` (l'erreur fréquente), `sources`. Facultatifs : `steps`, `details` (chiffres), `see` (autres fiches), `confirm: true` (à confirmer en jeu), `keywords` (mots de recherche absents des textes). Catégories : `stat`, `currency`, `item`, `mechanic`, `gem`.
 
 ## Gemmes : `ui/item/gem.js`, `ui/data/gems.json`
 

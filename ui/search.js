@@ -1,7 +1,9 @@
 // Recherche dans les fiches : fonctions pures. Sans accents ni majuscules, chaque mot doit être trouvé.
 import { normalize } from './item/patterns.js';
 
-const words = (text) => normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// Pluriel ignoré : « orbes » trouve « orbe », « résistances » trouve « résistance ».
+const singular = (word) => (word.length > 3 ? word.replace(/[sx]$/, '') : word);
+const words = (text) => normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(singular);
 
 /**
  * entries : [ { title, text } ] dans la langue affichée.

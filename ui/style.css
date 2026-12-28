@@ -45,6 +45,7 @@ h1:focus { outline: none; }
 .route button { display: flex; width: 100%; gap: .6rem; padding: .3rem .5rem; text-align: left; }
 .route button[aria-current] { background: #ffffff1a; font-weight: 600; box-shadow: inset 3px 0 var(--accent); }
 .route button[data-count]::after { content: attr(data-count); margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.route button small { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; }
 .route .complete { color: var(--muted); }
 
 .form { display: grid; gap: .75rem; padding: .8rem .85rem; }

@@ -16,6 +16,8 @@ Un fichier par acte, `ui/data/actN.json`, au format de `act1.json` :
 - `town: true` pour un campement, sans `level`. `optional: true` sur l'étape si toute la zone est facultative.
 - `group` : même valeur pour des étapes voisines qui se font dans n'importe quel ordre, ou pour une zone et sa zone facultative voisine. Le guide suit alors le joueur dans les deux sens, et ne sort du groupe par le campement que lorsque tout l'obligatoire du groupe est coché.
 - Un objectif fait au campement pendant une île ou une zone reste dans l'étape de cette zone, avec « Au campement : … ».
+- `visits` : zones où l'étape envoie le joueur avant une étape ultérieure de la même zone ; y entrer ne fait pas avancer tant qu'il reste de l'obligatoire.
+- `inTown: true` sur un objectif fait au campement depuis une autre zone : pas de rappel « il reste des objectifs » en y arrivant.
 - Objectifs : obligatoires par défaut ; `optional` ; `permanent` pour ce qui mène à un bonus permanent, avec `reward` seulement sur l'objectif qui le donne. Bonus au choix : un seul objectif, les choix dans `reward`.
 - `confirm: true` sur un objectif : information incertaine, affichée « à confirmer en jeu ».
 - Textes : une action par objectif, 120 caractères au plus, à l'infinitif en français. Rédigés pour ce projet. Noms français officiels ; un nom français introuvable reste en anglais, avec `confirm`.

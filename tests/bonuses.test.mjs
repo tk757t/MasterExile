@@ -20,7 +20,7 @@ test('rappel : rien au départ, ni pour l’étape affichée', () => {
 });
 
 test('rappel : bonus non coché d’une étape passée, avec son étape et son objectif', () => {
-  const [missed, ...rest] = missedBonuses(go(newState(), act1, at('mud-burrow')), act1, []);
+  const [missed, ...rest] = missedBonuses(go(newState(), act1, at('grelwood')), act1, []);
   assert.equal(rest.length, 0);
   assert.equal(missed.key, 'clearfell/beira');
   assert.equal(missed.stage, act1[at('clearfell')]);
@@ -28,7 +28,7 @@ test('rappel : bonus non coché d’une étape passée, avec son étape et son o
 });
 
 test('rappel : un bonus coché ou déjà rappelé ne revient pas', () => {
-  const state = go(newState(), act1, at('freythorn'));
+  const state = toggle(go(newState(), act1, at('farmlands')), act1, at('freythorn'), 'king-mists');
   assert.deepEqual(keys(missedBonuses(state, act1, [])), ['clearfell/beira', 'hunting-grounds/crowbell']);
   assert.deepEqual(keys(missedBonuses(state, act1, ['clearfell/beira'])), ['hunting-grounds/crowbell']);
   const ticked = toggle(state, act1, at('hunting-grounds'), 'crowbell');
@@ -84,4 +84,17 @@ test('les arguments ne sont pas modifiés', () => {
   missedBonuses(state, twoActs, seen);
   bonusRecap(state, twoActs);
   assert.deepEqual([state, twoActs, seen], before);
+});
+
+test('rien n’est « oublié » dans un groupe en cours ni pendant un détour facultatif', () => {
+  const bonus = (id) => ({ id, permanent: true, reward: { fr: 'x', en: 'x' }, text: { fr: 'x', en: 'x' } });
+  const stages = [
+    { id: 'a', zones: [], group: 'g', steps: [bonus('1')] }, { id: 'b', zones: [], group: 'g', steps: [bonus('1')] },
+    { id: 'c', zones: [], steps: [bonus('1')] }, { id: 'd', zones: [], optional: true, steps: [bonus('1')] }, { id: 'e', zones: [], steps: [] },
+  ];
+  const missed = (stage) => missedBonuses({ stage, done: {} }, stages, []).map((x) => x.key);
+  assert.deepEqual(missed(1), []);
+  assert.deepEqual(missed(2), ['a/1', 'b/1']);
+  assert.deepEqual(missed(3), ['a/1', 'b/1']);
+  assert.deepEqual(missed(4), ['a/1', 'b/1', 'c/1', 'd/1']);
 });

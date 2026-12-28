@@ -36,7 +36,7 @@
       ]
     },
     {
-      "id": "caravan-closed-gates", "zones": ["G2_town"], "town": true,
+      "id": "caravan-closed-gates", "visits": ["G2_3"], "zones": ["G2_town"], "town": true,
       "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
       "steps": [
         { "id": "gates-shut", "text": { "fr": "Voyager jusqu'aux Portes d'Halani avec la Carte du Désert : elles sont fermées.", "en": "Travel to The Halani Gates with the Desert Map: they are shut." } },

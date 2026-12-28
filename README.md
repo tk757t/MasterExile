@@ -2,7 +2,7 @@
 
 Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à installer, personnalisable, léger et fluide.
 
-**État : première version de développement.** Le guide de campagne couvre l'acte 1, vérifié pour la version 1.0.1 du jeu. La lecture d'objets marche sur des textes de test ; **rien n'a encore été essayé en jeu**, et le texte exact d'un objet copié en français reste à vérifier.
+**État : première version de développement.** Le guide couvre les six actes de la campagne, écrits pour la version 1.0.1 du jeu à partir de sources publiques, avec les points incertains marqués « à confirmer en jeu ». La lecture d'objets marche sur des textes de test. **Rien n'a encore été essayé en jeu**, et le texte exact d'un objet copié en français reste à vérifier.
 
 | Le guide | Un objet |
 | --- | --- |
@@ -15,8 +15,8 @@ Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à i
 - **Conseille une seule prochaine étape** : garder, améliorer avec tel orbe, démonter ou vendre, avec la raison et le risque.
 - **Fait le bilan de vos résistances** à la fin d'un acte ou quand vous voulez, et rappelle une fois les bonus permanents oubliés.
 - **Lit votre fichier `.build`** pour comparer selon votre build, et fabrique un filtre de loot simple qui ne cache rien.
-- Montre les inconvénients d'une gemme en premier, et des fiches courtes sur le jeu.
-- Affiche les objectifs de chaque zone, dans l'ordre, et signale les 5 bonus permanents de l'acte 1.
+- Montre les inconvénients d'une gemme en premier, et plus de 120 fiches courtes, avec une recherche : statistiques, orbes, types d'objets, mécaniques.
+- Affiche les objectifs de chaque zone, dans l'ordre, et les 30 bonus permanents de la campagne.
 - Avance avec vous si vous activez le suivi de zone.
 - Se personnalise : français ou anglais, trois thèmes, opacité, taille du texte, objectifs facultatifs, position.
 - Laisse passer les clics vers le jeu quand il est verrouillé, et se masque quand vous quittez le jeu.
@@ -82,6 +82,6 @@ npx @tauri-apps/cli@2.13.1 build
 
 ## Contribuer et réutiliser
 
-Les règles sont dans [AGENTS.md](AGENTS.md) et les sources du guide dans [docs/SOURCES.md](docs/SOURCES.md). Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ».
+Les règles sont dans [AGENTS.md](AGENTS.md), la façon de corriger une donnée dans [docs/METTRE-A-JOUR.md](docs/METTRE-A-JOUR.md) et les sources dans [docs/SOURCES.md](docs/SOURCES.md). Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ».
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

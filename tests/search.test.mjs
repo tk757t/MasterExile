@@ -17,3 +17,8 @@ test('recherche : accents, majuscules, début de mot, ordre', () => {
   assert.equal(found('  ').length, 3);
   assert.equal(found('.*(').length, 3);
 });
+
+test('recherche : le pluriel ne change rien', () => {
+  assert.deepEqual(found('orbes'), ['Orbe d’augmentation']);
+  assert.deepEqual(found('résistance'), found('résistances'));
+});

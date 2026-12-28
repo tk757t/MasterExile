@@ -7,7 +7,7 @@ const { cards, sources } = data;
 const ids = cards.map((card) => card.id);
 const CATEGORIES = ['stat', 'currency', 'item', 'mechanic', 'gem'];
 const REQUIRED = ['title', 'what', 'when', 'mistake'];
-const FIELDS = ['id', 'category', 'sources', ...REQUIRED, 'steps', 'details', 'see', 'confirm'];
+const FIELDS = ['id', 'category', 'sources', ...REQUIRED, 'steps', 'details', 'see', 'confirm', 'keywords'];
 
 const checkText = (text, max, where) => {
   assert.deepEqual(Object.keys(text ?? {}).sort(), ['en', 'fr'], `${where} : français et anglais`);

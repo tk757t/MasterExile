@@ -30,12 +30,13 @@ const app = {
     store.view = view;
     render();
   },
-  setProgress(next) {
+  setProgress(next, moved = false) {
     if (next === store.progress) return;
     const before = store.progress.stage;
     store.progress = next;
     if (next.stage !== before) remindBonuses(next.stage > before);
-    if (store.settings.timer) app.setTimer(toAct(store.timer, store.data.stages[next.stage].act, Date.now()));
+    // Consulter une étape d'un autre acte ne change pas le chronomètre ; avancer ou changer de zone, si.
+    if (store.settings.timer && (moved || next.stage === before + 1)) app.setTimer(toAct(store.timer, store.data.stages[next.stage].act, Date.now()));
     updateBlocked();
     save('progress');
     render();
@@ -105,7 +106,7 @@ function updateBlocked() {
 function onZone(zone) {
   store.zone = zone;
   const next = enterZone(store.progress, store.data.stages, zone);
-  if (next !== store.progress) return app.setProgress(next);
+  if (next !== store.progress) return app.setProgress(next, true);
   updateBlocked();
   render();
 }
@@ -168,7 +169,9 @@ const isTyping = (node) => node?.matches?.('input[type="text"], input[type="numb
 
 function draw() {
   const { view, locked } = store;
-  const focused = document.activeElement?.id;
+  const focused = store.focusNext ?? document.activeElement?.id;
+  const wanted = store.focusNext;
+  store.focusNext = null;
   const scroll = panel.querySelector('.scroll')?.scrollTop ?? 0;
   const before = panel.dataset.view;
   const place = view === 'cards' && store.card ? `cards/${store.card}` : null;
@@ -185,7 +188,7 @@ function draw() {
   // Le bouton utilisé peut avoir disparu : le clavier reprend alors au titre du nouvel écran.
   const target = focused ? document.getElementById(focused) ?? panel.querySelector('h1') : null;
   if (target?.tagName === 'H1') target.tabIndex = -1;
-  target?.focus({ preventScroll: true });
+  target?.focus({ preventScroll: !wanted });
   const area = panel.querySelector('.scroll');
   if (before === shown && area) area.scrollTop = scroll;
   else panel.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });

@@ -1,4 +1,4 @@
-import { go, toggle, key, permanentProgress } from '../guide.js';
+import { go, toggle, key, permanentProgress, nextRequired } from '../guide.js';
 import { el, button } from '../dom.js';
 import { store, save, t, tr, shortcut } from '../store.js';
 import { bonusRecap } from '../bonuses.js';
@@ -85,6 +85,7 @@ export function guideView(app) {
         el('span', {}, el('span', { class: 'text' }, tr(s.text)),
           extra && el('small', { class: s.permanent ? 'bonus' : undefined }, extra))));
     })),
+    progress.stage === stages.length - 1 && !nextRequired(progress, stages) && el('p', { class: 'hint' }, t('campaignEnd')),
     locked && el('p', { class: 'note' }, lockHint()),
     el('div', { class: 'nav' },
       button('prev', t('previous'), () => app.setProgress(go(progress, stages, progress.stage - 1)), { disabled: progress.stage === 0 }),
@@ -96,7 +97,9 @@ export function guideView(app) {
 function stageLine(app, s, i) {
   const { progress } = store;
   const done = s.steps.filter((x) => progress.done[key(s, x)]).length;
-  return el('li', {}, button(`stage-${s.id}`, el('span', {}, tr(s.name)), () => {
+  // Un campement revient plusieurs fois : son premier objectif le distingue.
+  const name = el('span', {}, tr(s.name), s.town && el('small', {}, tr(s.steps[0].text)));
+  return el('li', {}, button(`stage-${s.id}`, name, () => {
     store.view = 'guide';
     app.setProgress(go(progress, store.data.stages, i));
     app.render();
@@ -113,6 +116,7 @@ export function routeView(app) {
   const recap = bonusRecap(progress, stages);
   const acts = [...new Set(stages.map((s) => s.act))];
   return [
+    el('div', { class: 'head' }, el('h1', {}, t('routeTitle'))),
     el('div', { class: 'scroll' },
       el('details', { id: 'bonuses', class: 'recap' }, el('summary', {}, t('rewards', { a: p.done, b: p.total })),
         recap.map((group) => [

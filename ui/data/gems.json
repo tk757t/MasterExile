@@ -41,7 +41,7 @@
       "id": "elemental_focus", "source": "poe2db-gems",
       "names": {"fr": "Focalisation élémentaire", "en": "Elemental Focus"},
       "what": {"fr": "L'aptitude fait plus de dégâts de feu, de froid et de foudre.", "en": "The skill deals more fire, cold and lightning damage."},
-      "drawback": {"fr": "Elle ne peut plus embraser, geler ni électriser : aucune altération élémentaire.", "en": "It can no longer ignite, freeze or shock: no elemental ailments at all."},
+      "drawback": {"fr": "Elle ne peut plus embraser, geler ni électrocuter : aucune altération élémentaire.", "en": "It can no longer ignite, freeze or shock: no elemental ailments at all."},
       "mistake": {"fr": "La mettre sur l'aptitude qui vous sert justement à geler ou à embraser les ennemis.", "en": "Putting it on the very skill you use to freeze or ignite enemies."}
     },
     {
@@ -82,7 +82,7 @@
     {
       "id": "elemental_confluence", "source": "poe2db-gems",
       "names": {"fr": "Confluence élémentaire", "en": "Elemental Confluence"},
-      "what": {"fr": "L'attaque fait plus de dégâts élémentaires, et encore plus si la cible est déjà embrasée, gelée ou électrisée.", "en": "The attack deals more elemental damage, and even more if the target is already ignited, frozen or shocked."},
+      "what": {"fr": "L'attaque fait plus de dégâts élémentaires, et encore plus si la cible est déjà embrasée, gelée ou électrocutée.", "en": "The attack deals more elemental damage, and even more if the target is already ignited, frozen or shocked."},
       "drawback": {"fr": "L'attaque ne peut plus causer elle-même ces altérations élémentaires.", "en": "The attack can no longer cause those elemental ailments itself."},
       "mistake": {"fr": "Compter sur cette seule attaque pour embraser ou geler : il faut une autre aptitude pour le faire.", "en": "Relying on this attack alone to ignite or freeze: you need another skill to do that."}
     },

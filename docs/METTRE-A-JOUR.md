@@ -35,10 +35,13 @@ Puis toujours `npm test` en entier.
 
 ## Après une mise à jour du jeu
 
-1. Changer `GAME_VERSION` dans `tests/data.test.mjs`. **Le test échoue et liste tous les fichiers à revérifier** : c'est son rôle.
+1. Sur votre branche, changer `GAME_VERSION` et `RELEASED` dans `tests/data.test.mjs`. **Le test échoue et liste les fichiers à revérifier** : c'est son rôle. N'envoyez ce changement que lorsque la liste est vide.
 2. Lire les notes de version officielles. Pour chaque fichier, corriger ce qui a changé.
 3. Mettre à jour `gameVersion` et `checked` dans un fichier seulement après l'avoir vraiment revérifié.
-4. Un fichier qui ne peut pas être revérifié garde son ancienne version : ne changez pas `GAME_VERSION` tant qu'il en reste, ou dites-le dans `docs/AVANCEMENT.md`.
+4. Un fichier qui ne peut pas être revérifié garde son ancienne version, et `docs/AVANCEMENT.md` le dit.
+5. Le test ne connaît pas la version de `ui/item/patterns.js` ni de `ui/filter.js` : les relire à la main si le texte des objets ou les filtres changent.
+
+**Limite actuelle :** quelques fiches et les noms des orbes s'appuient en partie sur une copie de PoE2DB du 25 octobre 2026, antérieure à la 1.0. Les fichiers de sources disent lesquelles.
 
 ## Avant d'envoyer
 

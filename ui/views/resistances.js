@@ -6,7 +6,9 @@ const NAMES = ['fire', 'cold', 'lightning', 'chaos'];
 const SLOTS_SHOWN = 4;
 const points = (x) => amount('res_fire', x);
 const AFTER = 7; // après la campagne, le malus final
-let chosenAct = null; // sinon, l'acte du guide
+let chosen = null; // { act, guide } : le choix ne vaut que tant que le guide reste dans le même acte
+const guideAct = () => store.data.stages[store.progress.stage].act;
+const actNow = () => (chosen?.guide === guideAct() ? chosen.act : guideAct());
 
 function advice(r) {
   const parts = [t(`state_${r.state}`, { n: r.missing })];
@@ -17,8 +19,8 @@ function advice(r) {
 }
 
 function review() {
-  const { data, player, gear, progress } = store;
-  const act = chosenAct ?? data.stages[progress.stage].act;
+  const { data, player, gear } = store;
+  const act = actNow();
   const result = reviewResistances({ data: data.resistances, player, gear, act });
   const first = result.list.find((r) => r.id === result.first);
   const missing = result.list.filter((r) => r.state === 'unknown').map((r) => statInfo(r.id).label);
@@ -52,8 +54,8 @@ export function resistancesView(app) {
       el('div', { class: 'fields' }, NAMES.map((name) => el('label', { class: 'field' }, t(`player_${name}`),
         el('input', { id: `player-${name}`, type: 'number', min: -200, max: 300, value: store.player.resistances[name] ?? '', oninput: read(name) })))),
       el('label', { class: 'row' }, t('whichAct'),
-        el('select', { id: 'which-act', onchange: (e) => { chosenAct = Number(e.target.value); answer.replaceChildren(...review()); } },
-          [1, 2, 3, 4, 5, 6, AFTER].map((n) => el('option', { value: n, selected: n === (chosenAct ?? store.data.stages[store.progress.stage].act) },
+        el('select', { id: 'which-act', onchange: (e) => { chosen = { act: Number(e.target.value), guide: guideAct() }; answer.replaceChildren(...review()); } },
+          [1, 2, 3, 4, 5, 6, AFTER].map((n) => el('option', { value: n, selected: n === actNow() },
             n === AFTER ? t('afterCampaign') : t('act', { n }))))),
       answer),
     el('div', { class: 'nav' }, button('back', t('backToGuide'), () => app.show('guide')), button('resistance-card', t('learnMore'), () => app.openCard('resistances'))),

@@ -82,7 +82,7 @@ export const strings = {
     cards: 'Fiches',
     cardsTitle: 'Fiches',
     allCards: 'Toutes les fiches',
-    card_what: 'À quoi ça sert',
+    card_what: "C'est quoi ?",
     card_when: "Quand s'en soucier",
     card_mistake: "L'erreur fréquente",
     card_steps: 'Comment faire',
@@ -277,6 +277,9 @@ export const strings = {
     category_gem: "Gemmes",
     anyOrder: "ordre libre",
 
+    routeTitle: "Toute la campagne",
+    campaignEnd: "Vous avez fini la campagne. Le guide s'arrête ici : l'après-campagne n'est pas encore couvert. Les objets, les fiches et le bilan des résistances restent utiles.",
+
     language: 'Langue', theme: 'Thème', slate: 'Ardoise', forest: 'Forêt', contrast: 'Contraste élevé',
     opacity: 'Opacité du fond', size: 'Taille du texte', showOptional: 'Afficher les objectifs facultatifs',
     tracking: 'Suivre mes changements de zone',
@@ -384,7 +387,7 @@ export const strings = {
     cards: 'Cards',
     cardsTitle: 'Cards',
     allCards: 'All cards',
-    card_what: 'What it does',
+    card_what: 'What it is',
     card_when: 'When to care',
     card_mistake: 'The common mistake',
     card_steps: 'How to do it',
@@ -578,6 +581,9 @@ export const strings = {
     category_currency: "Orbs and currency",
     category_gem: "Gems",
     anyOrder: "any order",
+
+    routeTitle: "The whole campaign",
+    campaignEnd: "You finished the campaign. The guide stops here: the endgame is not covered yet. Items, cards and the resistance review are still useful.",
 
     language: 'Language', theme: 'Theme', slate: 'Slate', forest: 'Forest', contrast: 'High contrast',
     opacity: 'Background opacity', size: 'Text size', showOptional: 'Show optional objectives',

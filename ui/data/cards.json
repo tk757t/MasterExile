@@ -93,7 +93,8 @@
       },
       "see": [
         "resistances"
-      ]
+      ],
+      "keywords": "recap"
     },
     {
       "id": "resistances",
@@ -140,7 +141,8 @@
         "death",
         "permanent-bonuses"
       ],
-      "confirm": true
+      "confirm": true,
+      "keywords": "res resist"
     },
     {
       "id": "item-rarity",
@@ -153,8 +155,8 @@
         "en": "Item rarity"
       },
       "what": {
-        "fr": "La couleur du nom indique la rareté : blanc pour normal, bleu pour magique, jaune pour rare, orange pour unique. Elle dit combien de modificateurs l'objet peut avoir.",
-        "en": "The name's colour shows the rarity: white for normal, blue for magic, yellow for rare, orange for unique. It tells how many modifiers the item can have."
+        "fr": "La couleur du nom indique la rareté : blanc pour normal, bleu pour magique, jaune pour rare, orange pour unique. Elle dit combien de modificateurs (lignes d'effet) l'objet peut avoir.",
+        "en": "The name's colour shows the rarity: white for normal, blue for magic, yellow for rare, orange for unique. It tells how many modifiers (effect lines) the item can have."
       },
       "when": {
         "fr": "Quand vous triez votre butin ou choisissez un objet à améliorer.",
@@ -240,7 +242,7 @@
           "en": "Drink right after a big hit: the healing is spread over a few seconds."
         },
         {
-          "fr": "Rechargez vos flacons en tuant des ennemis, à un point de contrôle ou au Puits d'une ville.",
+          "fr": "Rechargez vos flacons en tuant des ennemis, à un point de contrôle ou au puits du campement.",
           "en": "Refill your flasks by killing enemies, at a checkpoint or at a town's Well."
         },
         {
@@ -613,7 +615,8 @@
       "see": [
         "weapon-damage",
         "passive-points"
-      ]
+      ],
+      "keywords": "crit crits critique"
     },
     {
       "id": "persistent-effects",
@@ -752,7 +755,8 @@
       "see": [
         "skill-gems",
         "attributes"
-      ]
+      ],
+      "keywords": "link links lien"
     },
     {
       "id": "attributes",
@@ -833,20 +837,21 @@
           "en": "Use the tree's search with a word such as \"fire\" or \"bow\"."
         },
         {
-          "fr": "Une erreur ? Parlez à l'Encapuchonné : il rend des points contre de l'or.",
-          "en": "A mistake? The Hooded One refunds points for gold."
+          "fr": "Une erreur ? Une fois libéré à l'acte 1, l'Encapuchonné rend des points contre de l'or.",
+          "en": "A mistake? Once freed in Act 1, The Hooded One refunds points for gold."
         }
       ],
       "details": {
-        "fr": "99 points viennent des niveaux et 24 de la campagne. Rendre un point coûte 98 or au niveau 10 et 1 089 au niveau 50.",
-        "en": "99 points come from levels and 24 from the campaign. Refunding a point costs 98 gold at level 10 and 1,089 at level 50."
+        "fr": "99 points viennent des niveaux. La campagne donne 24 points d'ensemble d'armes, qui ne s'y ajoutent pas. Rendre un point coûte 98 or au niveau 10 et 1 089 au niveau 50.",
+        "en": "99 points come from levels. The campaign gives 24 weapon set points, which do not add to them. Refunding a point costs 98 gold at level 10 and 1,089 at level 50."
       },
       "see": [
         "weapon-sets",
         "attributes",
         "jewels",
         "permanent-bonuses"
-      ]
+      ],
+      "keywords": "respec reset"
     },
     {
       "id": "weapon-sets",
@@ -943,7 +948,8 @@
         "trial-sekhemas",
         "trial-chaos",
         "passive-points"
-      ]
+      ],
+      "keywords": "ascension"
     },
     {
       "id": "trial-sekhemas",
@@ -992,7 +998,8 @@
         "ascendancy",
         "trial-chaos",
         "dodge-roll"
-      ]
+      ],
+      "keywords": "sanctum ascension"
     },
     {
       "id": "trial-chaos",
@@ -1040,7 +1047,8 @@
       "see": [
         "ascendancy",
         "trial-sekhemas"
-      ]
+      ],
+      "keywords": "ultimatum ascension"
     },
     {
       "id": "minions",
@@ -1109,7 +1117,7 @@
       },
       "when": {
         "fr": "En arrivant dans une zone, et avant d'entrer chez un boss.",
-        "en": "When you reach an area, and before entering a boss's place."
+        "en": "When you reach an area, and before entering a boss arena."
       },
       "mistake": {
         "fr": "Repartir aussitôt en courant. Après une mort, les monstres de la zone reviennent : avancez comme si elle était neuve.",
@@ -1154,11 +1162,11 @@
         "en": "Gold, vendors and gambling"
       },
       "what": {
-        "fr": "L'or paie les marchands et la reprise de points de talent. Dans chaque ville, un marchand de paris (gambler) vend aussi des objets dont vous ignorez les effets.",
+        "fr": "L'or paie les marchands et la reprise de points de talent. Dans chaque campement, un marchand de paris (gambler) vend aussi des objets dont vous ignorez les effets.",
         "en": "Gold pays for vendors and passive point refunds. In each town, a gambler also sells items whose effects are hidden from you."
       },
       "when": {
-        "fr": "En passant en ville, surtout après un gain de niveau : une partie des objets en vente change.",
+        "fr": "En passant au campement, surtout après un gain de niveau : une partie des objets en vente change.",
         "en": "When you pass through town, especially after gaining a level: some of the items on sale change."
       },
       "mistake": {
@@ -1203,7 +1211,7 @@
         "en": "Two ways to recycle an item: the Salvage Bench for those with a socket or quality, disenchanting for magic, rare and unique ones."
       },
       "when": {
-        "fr": "À chaque retour en ville, avant de vendre ce que vous n'utilisez pas.",
+        "fr": "À chaque retour au campement, avant de vendre ce que vous n'utilisez pas.",
         "en": "On each trip back to town, before selling what you do not use."
       },
       "mistake": {
@@ -1232,7 +1240,8 @@
         "runes-sockets",
         "quality",
         "gold-vendors"
-      ]
+      ],
+      "keywords": "recycle recycler vendre sell"
     },
     {
       "id": "item-level",
@@ -1278,7 +1287,8 @@
         "read-item",
         "item-rarity",
         "armour-bases"
-      ]
+      ],
+      "keywords": "ilvl"
     },
     {
       "id": "identify",
@@ -1306,12 +1316,12 @@
       },
       "steps": [
         {
-          "fr": "Loin de la ville, utilisez un Parchemin de sagesse sur l'objet.",
+          "fr": "Loin du campement, utilisez un Parchemin de sagesse sur l'objet.",
           "en": "Away from town, use a Scroll of Wisdom on the item."
         },
         {
-          "fr": "En ville, parlez à l'Encapuchonné : il identifie vos objets gratuitement.",
-          "en": "In town, talk to The Hooded One to identify your items for free."
+          "fr": "Au campement, une fois l'Encapuchonné libéré (acte 1), parlez-lui : il identifie vos objets gratuitement.",
+          "en": "In town, once The Hooded One is freed (Act 1), talk to him: he identifies your items for free."
         }
       ],
       "see": [
@@ -1458,7 +1468,8 @@
         "critical-hits",
         "quality",
         "weapon-sets"
-      ]
+      ],
+      "keywords": "dps"
     },
     {
       "id": "boots",

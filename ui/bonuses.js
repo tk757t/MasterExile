@@ -8,9 +8,13 @@ const bonusesOf = (progress, stages) => stages.flatMap((stage, index) => stage.s
 
 /** Bonus non cochés des étapes avant l'étape affichée, moins ceux déjà rappelés (`seen` : tableau de clés). */
 export function missedBonuses(progress, stages, seen) {
+  const here = stages[progress.stage];
+  // Dans un groupe, l'ordre est libre ; depuis une zone facultative, on revient finir la précédente : rien n'est oublié.
+  const main = here?.optional ? stages.findLastIndex((s, i) => i < progress.stage && !s.optional) : progress.stage;
+  const stillOpen = (x) => (here?.group && x.stage.group === here.group) || (here?.optional && x.index >= main);
   const reminded = new Set(Array.isArray(seen) ? seen : []);
   return bonusesOf(progress, stages)
-    .filter((x) => x.index < progress.stage && !x.done && !reminded.has(x.key))
+    .filter((x) => x.index < progress.stage && !x.done && !stillOpen(x) && !reminded.has(x.key))
     .map(({ key, stage, step }) => ({ key, stage, step }));
 }
 

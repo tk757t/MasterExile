@@ -40,7 +40,7 @@
       "id": "ziggurat-venom", "zones": ["G3_town"], "town": true,
       "name": { "fr": "Campement de la Ziggourat", "en": "Ziggurat Encampment" },
       "steps": [
-        { "id": "servi-draught", "permanent": true, "text": { "fr": "Donner le Venin corphidien à Servi et choisir un bonus, comme si ce choix était définitif.", "en": "Give the Corpse-snake Venom to Servi and choose a bonus, as if the choice were final." }, "reward": { "fr": "Au choix : 25 % de seuil d'étourdissement, 30 % de seuil d'altération élémentaire ou 25 % de régénération de mana", "en": "A choice: 25% increased Stun Threshold, 30% Elemental Ailment Threshold or 25% Mana Regeneration Rate" } }
+        { "id": "servi-draught", "permanent": true, "text": { "fr": "Donner le Venin corphidien à Servi et choisir un bonus. Bien réfléchir : ce choix est peut-être définitif.", "en": "Give the Corpse-snake Venom to Servi and choose a bonus. Think it over: the choice may be final." }, "reward": { "fr": "Au choix : +25 % de seuil d'étourdissement, +30 % de seuil d'altération élémentaire ou +25 % de régénération de mana", "en": "A choice: 25% increased Stun Threshold, 30% Elemental Ailment Threshold or 25% Mana Regeneration Rate" } }
       ]
     },
     {
@@ -166,7 +166,7 @@
       "id": "aggorat", "zones": ["G3_16"], "level": 44,
       "name": { "fr": "L'Aggorat", "en": "Aggorat" },
       "steps": [
-        { "id": "blood-sacrifice", "permanent": true, "text": { "fr": "Poser le Cœur sacrificiel sur l'autel du sacrifice, puis le frapper avec la dague trouvée sur place.", "en": "Place the Sacrificial Heart on the sacrificial altar, then stab it with the Sacrificial Dagger." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "blood-sacrifice", "permanent": true, "text": { "fr": "Poser le Cœur sacrificiel sur l'autel du sacrifice, puis le frapper avec la dague sacrificielle.", "en": "Place the Sacrificial Heart on the sacrificial altar, then stab it with the Sacrificial Dagger." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
         { "id": "to-black-chambers", "text": { "fr": "Trouver l'entrée des Chambres noires.", "en": "Find the entrance to The Black Chambers." } }
       ]
     },

@@ -13,6 +13,8 @@ const WITHOUT_VERSION = ['stats.json', 'profiles.json'];
 
 /** Version du jeu suivie par MasterExile. La changer ici montre toutes les données à revérifier. */
 const GAME_VERSION = '1.0.1';
+/** Date de sortie de cette version : une vérification plus ancienne ne peut pas la concerner. */
+const RELEASED = '2026-12-23';
 
 test(`données : vérifiées pour la version ${GAME_VERSION} du jeu`, () => {
   const old = [];
@@ -20,6 +22,7 @@ test(`données : vérifiées pour la version ${GAME_VERSION} du jeu`, () => {
     if (WITHOUT_VERSION.includes(name)) continue;
     const { gameVersion, checked } = read(name);
     assert.match(checked ?? '', /^\d{4}-\d{2}-\d{2}$/, `${name} : date de vérification absente`);
+    assert.ok(checked >= RELEASED, `${name} : vérifié le ${checked}, avant la sortie de la ${GAME_VERSION}`);
     if (gameVersion !== GAME_VERSION) old.push(`${name} (${gameVersion})`);
   }
   assert.deepEqual(old, [], `À revérifier pour la version ${GAME_VERSION} : ${old.join(', ')}. Voir docs/METTRE-A-JOUR.md`);
@@ -86,4 +89,23 @@ test('campagne écrite : jouable de bout en bout au clavier, avec les seuls chan
   while (nextRequired(state, stages)) state = tickNext(state, stages, null);
   const forgotten = stages.filter((s) => s.steps.some((x) => isRequired(x) && !state.done[key(s, x)])).map((s) => s.id);
   assert.deepEqual(forgotten, []);
+});
+
+/** Suit une liste de zones ; `tick` coche tout l'obligatoire de l'étape affichée. */
+function travel(from, moves) {
+  const stages = stagesOf(acts);
+  let state = go(newState(), stages, stages.findIndex((s) => s.id === from));
+  for (const move of moves) {
+    if (move !== 'tick') { state = enterZone(state, stages, move); continue; }
+    const { id } = stages[state.stage];
+    while (stages[state.stage].id === id && nextRequired(state, stages)) state = tickNext(state, stages, null);
+  }
+  return stages[state.stage].id;
+}
+
+test('parcours réels : zones facultatives, avant ou après l’obligatoire', () => {
+  assert.equal(travel('matlan-waterways', ['tick', 'G3_town', 'G3_7']), 'azak-bog');
+  assert.equal(travel('jungle-ruins', ['G3_4', 'G3_3']), 'jungle-ruins');
+  assert.equal(travel('kingsmarch-weapon', ['G4_4_1']), 'eye-of-hinekora');
+  assert.equal(travel('caravan-closed-gates', ['G2_3', 'G2_town']), 'caravan-closed-gates');
 });
