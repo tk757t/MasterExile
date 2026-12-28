@@ -126,7 +126,7 @@
       "id": "molten-vault", "group": "cite-acte3", "zones": ["G3_9"], "level": 41, "optional": true,
       "name": { "fr": "La Chambre forte magmatique", "en": "The Molten Vault" },
       "steps": [
-        { "id": "mektul", "optional": true, "text": { "fr": "Actionner les leviers, puis tuer Mektul, le Maître de la forge. Le combat est en temps limité.", "en": "Pull the levers, then kill Mektul, the Forgemaster. The fight is timed." }, "reward": { "fr": "Gemme d'aptitude brute", "en": "Uncut Skill Gem" } },
+        { "id": "mektul", "optional": true, "confirm": true, "text": { "fr": "Actionner les leviers, puis tuer Mektul, le Maître de la forge. Le combat est en temps limité.", "en": "Pull the levers, then kill Mektul, the Forgemaster. The fight is timed." }, "reward": { "fr": "Gemme d'aptitude brute", "en": "Uncut Skill Gem" } },
         { "id": "kamasa-hammer", "optional": true, "text": { "fr": "Prendre le Marteau de Kamasa. À rapporter à Oswald au prochain passage au campement.", "en": "Take the Hammer of Kamasa. Bring it to Oswald on your next town visit." } }
       ]
     },
@@ -142,7 +142,7 @@
       "name": { "fr": "Campement de la Ziggourat", "en": "Ziggurat Encampment" },
       "steps": [
         { "id": "hammer-oswald", "optional": true, "confirm": true, "text": { "fr": "Après la Chambre forte magmatique : donner le Marteau de Kamasa à Oswald.", "en": "After The Molten Vault: give the Hammer of Kamasa to Oswald." }, "reward": { "fr": "Établi de reforgeage débloqué", "en": "Forgemaster's Bench unlocked" } },
-        { "id": "temple-door", "confirm": true, "text": { "fr": "Utiliser l'Idole sur la porte du temple, au campement, et entrer dans le Temple de Kopec.", "en": "Use the Idol on the temple door, in town, and enter the Temple of Kopec." } }
+        { "id": "temple-door", "text": { "fr": "Parler à Alva pour ouvrir la porte du temple avec l'Idole, puis entrer dans le Temple de Kopec.", "en": "Talk to Alva to open the temple door with the Idol, then enter the Temple of Kopec." } }
       ]
     },
     {
@@ -183,7 +183,7 @@
       "name": { "fr": "Campement de la Ziggourat", "en": "Ziggurat Encampment" },
       "steps": [
         { "id": "ziggurat-leftovers", "optional": true, "text": { "fr": "Parler à tout le monde pour ne laisser aucune récompense.", "en": "Talk to everyone so no reward is left behind." } },
-        { "id": "doryani-talk", "text": { "fr": "Parler à Doryani et assister au Cataclysme.", "en": "Talk to Doryani and watch the Cataclysm." } },
+        { "id": "doryani-talk", "confirm": true, "text": { "fr": "Parler à Doryani et assister au Cataclysme.", "en": "Talk to Doryani and watch the Cataclysm." } },
         { "id": "to-act-4", "text": { "fr": "Parler à l'Encapuchonné et à Alva, puis voyager jusqu'à Kingsmarch (acte 4).", "en": "Talk to The Hooded One and Alva, then travel to Kingsmarch (Act 4)." } }
       ]
     }

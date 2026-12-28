@@ -79,7 +79,7 @@
       "id": "mastodon-badlands", "group": "desert", "zones": ["G2_5_1"], "level": 21,
       "name": { "fr": "Terres ravagées des Mastodontes", "en": "Mastodon Badlands" },
       "steps": [
-        { "id": "bone-altar", "optional": true, "text": { "fr": "Fouiller l'Autel d'ossements.", "en": "Search the bone shrine." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
+        { "id": "bone-altar", "optional": true, "confirm": true, "text": { "fr": "Fouiller l'Autel d'ossements.", "en": "Search the Shrine of Bones." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
         { "id": "to-bone-pits", "text": { "fr": "Trouver l'entrée des Fosses à ossements.", "en": "Find the entrance to The Bone Pits." } }
       ]
     },
@@ -94,7 +94,7 @@
       "id": "well-of-souls", "group": "desert", "zones": ["Abyss_Hub"], "level": 22, "optional": true,
       "name": { "fr": "Le Puits des Âmes", "en": "The Well of Souls" },
       "steps": [
-        { "id": "lurking-creature", "optional": true, "confirm": true, "text": { "fr": "Tuer la créature qui rôde près du Puits.", "en": "Kill the creature lurking near the Well." }, "reward": { "fr": "Artisanat du Puits des Âmes débloqué", "en": "Well of Souls crafting unlocked" } }
+        { "id": "lurking-creature", "optional": true, "text": { "fr": "Parler à la créature qui rôde près du Puits, puis interagir avec le Puits. Il n'y a pas de combat contre elle.", "en": "Talk to the creature lurking near the Well, then interact with the Well. You do not fight it." }, "reward": { "fr": "Artisanat du Puits des Âmes débloqué", "en": "Well of Souls crafting unlocked" } }
       ]
     },
     {
@@ -119,7 +119,7 @@
       "id": "lost-city", "group": "desert", "zones": ["G2_4_2"], "level": 22,
       "name": { "fr": "La Cité perdue", "en": "The Lost City" },
       "steps": [
-        { "id": "golden-tomb", "optional": true, "text": { "fr": "Ouvrir le Tombeau doré.", "en": "Open the Golden Tomb." }, "reward": { "fr": "Gemme d'esprit brute", "en": "Uncut Spirit Gem" } },
+        { "id": "golden-tomb", "optional": true, "confirm": true, "text": { "fr": "Ouvrir le Tombeau doré.", "en": "Open the Golden Tomb." }, "reward": { "fr": "Gemme d'esprit brute", "en": "Uncut Spirit Gem" } },
         { "id": "to-shrines", "text": { "fr": "Trouver l'entrée des Sanctuaires enfouis.", "en": "Find the entrance to the Buried Shrines." } }
       ]
     },
@@ -152,7 +152,7 @@
       "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
       "steps": [
         { "id": "ruby-zarka", "text": { "fr": "Apporter le Rubis de flamme à Zarka. Avec les 3 objets, elle refait le Cor Vastiri.", "en": "Bring the Flame Ruby to Zarka. With all 3 items, she remakes the Horn of the Vastiri." }, "reward": { "fr": "Gemme de soutien brute et or", "en": "Uncut Support Gem and gold" } },
-        { "id": "sound-horn", "text": { "fr": "Aux Portes d'Halani, sonner le Cor depuis le toit de la caravane pour chasser la tempête.", "en": "At The Halani Gates, sound the Horn from the caravan's roof to clear the sandstorm." } },
+        { "id": "sound-horn", "confirm": true, "text": { "fr": "Aux Portes d'Halani, sonner le Cor depuis le toit de la caravane pour chasser la tempête.", "en": "At The Halani Gates, sound the Horn from the caravan's roof to clear the sandstorm." } },
         { "id": "to-deshar", "text": { "fr": "Voyager jusqu'à Deshar.", "en": "Travel to Deshar." } }
       ]
     },
@@ -168,7 +168,7 @@
       "id": "path-mourning", "zones": ["G2_9_1"], "level": 29,
       "name": { "fr": "Le Sentier du deuil", "en": "Path of Mourning" },
       "steps": [
-        { "id": "unstable-urns", "optional": true, "text": { "fr": "Fouiller les Vases instables.", "en": "Search the urns." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
+        { "id": "unstable-urns", "optional": true, "text": { "fr": "Fouiller les Vases instables.", "en": "Search the Shifting Vases." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
         { "id": "to-spires", "text": { "fr": "Trouver l'entrée des Cimes de Deshar.", "en": "Find the entrance to The Spires of Deshar." } }
       ]
     },
