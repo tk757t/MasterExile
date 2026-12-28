@@ -54,14 +54,14 @@
       "steps": [
         { "id": "thrax", "permanent": true, "text": { "fr": "Tuer Thrax, le Cyclope de Trarthus (accès depuis le Square des mécènes).", "en": "Kill Thrax, Cyclops of Trarthus (entrance in the Plaza of Patrons)." } },
         { "id": "take-veronica", "permanent": true, "text": { "fr": "Ramasser Véronique après le combat.", "en": "Pick up Veronica after the fight." } },
-        { "id": "veronica-return", "permanent": true, "text": { "fr": "À la Cachette : parler à Cédrus et à Elwynian, puis utiliser le Livre de Spécialisation.", "en": "In The Hideaway: talk to Cedrus and Elwynian, then use the Book of Specialisation." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } }
+        { "id": "veronica-return", "permanent": true, "text": { "fr": "À la Cachette : parler à Cédrus et à Elwynian, prendre le Livre de Spécialisation, puis l'utiliser.", "en": "In The Hideaway: talk to Cedrus and Elwynian, take the Book of Specialisation, then use it." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } }
       ]
     },
     {
       "id": "eternal-pantheon", "zones": ["G5_7"], "level": 56,
       "name": { "fr": "Panthéon éternel", "en": "Eternal Pantheon" },
       "steps": [
-        { "id": "ring-of-statues", "optional": true, "text": { "fr": "Cercle de statues : lever les 8 bâtons. Toucher une statue change aussi ses deux voisines.", "en": "Ring of Statues: raise all 8 staffs. Using a statue also flips its two neighbours." }, "reward": { "fr": "Coffre au centre du cercle", "en": "Chest in the middle of the ring" } },
+        { "id": "ring-of-statues", "optional": true, "text": { "fr": "Cercle de statues : toutes les lever (8). En toucher une change aussi ses deux voisines.", "en": "Ring of Statues: raise all 8. Using a statue also flips its two neighbours." }, "reward": { "fr": "Coffre au centre du cercle", "en": "Chest in the middle of the ring" } },
         { "id": "phanos", "optional": true, "text": { "fr": "Tuer Phanos, Dernier disciple d'Auria.", "en": "Kill Phanos, Last Disciple of Auria." } },
         { "id": "temple-of-innocence", "text": { "fr": "Trouver le Temple d'Innocence, puis invoquer Cédrus et l'Encapuchonné.", "en": "Find the Temple of Innocence, then summon Cedrus and The Hooded One." } },
         { "id": "innocence-talk", "text": { "fr": "Les suivre, parler à Innocence, puis entrer dans les Tombeaux sanctifiés.", "en": "Follow them, talk to Innocence, then enter The Hallowed Tombs." } }
