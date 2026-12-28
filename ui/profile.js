@@ -17,6 +17,7 @@ export function cleanWeights(raw, known) {
 export function restoreProfiles(raw, builtin, known) {
   const custom = (Array.isArray(raw?.custom) ? raw.custom : []).slice(0, CUSTOM_MAX)
     .filter((p) => isObject(p) && /^c\d{1,9}$/.test(p.id) && typeof p.name === 'string')
+    .filter((p, i, list) => list.findIndex((q) => q.id === p.id) === i)
     .map((p) => ({ id: p.id, name: p.name.trim().slice(0, NAME_MAX), weights: cleanWeights(p.weights, known) }));
   const ids = [...builtin, ...custom].map((p) => p.id);
   return { current: ids.includes(raw?.current) ? raw.current : builtin[0].id, custom };
@@ -25,7 +26,13 @@ export function restoreProfiles(raw, builtin, known) {
 export const allProfiles = (profiles, builtin) => [...builtin, ...profiles.custom];
 export const currentProfile = (profiles, builtin) => allProfiles(profiles, builtin).find((p) => p.id === profiles.current);
 
-const freeId = (custom) => `c${Math.max(0, ...custom.map((p) => Number(p.id.slice(1)))) + 1}`;
+/** Premier numéro libre : il reste court, même après l'import d'un numéro très grand. */
+function freeId(custom) {
+  const used = new Set(custom.map((p) => p.id));
+  let n = 1;
+  while (used.has(`c${n}`)) n += 1;
+  return `c${n}`;
+}
 
 /** Ajoute un profil et le choisit. Au-delà de la limite, rien ne change. */
 export function addProfile(profiles, name, weights) {

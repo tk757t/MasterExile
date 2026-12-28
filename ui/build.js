@@ -223,8 +223,8 @@ const NEUTRAL = ['en vie', 'a vie', 'cout en vie', 'cout en mana', 'cout de mana
   'piece armure', 'pieces armure', 'en force', 'a force', 'par force', 'at least', 'au moins', 'du moins'];
 
 const NEGATIONS = words('no not non without never avoid avoiding ignore ignores ignoring skip skipping nor neither instead rather except unlike cannot forget drop stop '
-  + 'lack lacks lacking lose loses losing less lower reduced reduce sacrifice sacrifices too hardly rarely barely regain regains convert converts converted spend spends inoculation useless unnecessary unneeded unimportant dont doesnt wont cant isnt zero 0 '
-  + 'trop convertit convertir sans pas ne ni jamais aucun aucune eviter evite evitez ignorer ignorez inutile inutiles perdre perd perdez oublier oublie oubliez moins lieu plutot sauf hors reduit reduite reduire');
+  + 'lack lacks lacking lose loses losing less lower reduced reduce sacrifice sacrifices too hardly rarely barely regain regains convert converts converted spend spends inoculation worst waste wasted useless unnecessary unneeded unimportant dont doesnt wont cant isnt zero 0 '
+  + 'trop passer passez pire gaspillage convertit convertir sans pas ne ni jamais aucun aucune eviter evite evitez ignorer ignorez inutile inutiles perdre perd perdez oublier oublie oubliez moins lieu plutot sauf hors reduit reduite reduire');
 const ENEMIES = words('enemy enemies monster monsters ennemi ennemis ennemie ennemies monstre monstres penetrate penetrates penetrating penetration penetre penetrer '
   + 'bypass bypasses bypassing exposure break breaks breaking broken brise briser shred');
 const isRefusal = (w) => NEGATIONS.has(w) || ENEMIES.has(w) || w.endsWith("n't") || w.endsWith("'s");
@@ -336,7 +336,8 @@ function readClause(tokens, phrases, longest, french) {
       if (!isDoubtful(phrase, tokens, i, i + size, french)) ids.push(...phrases.get(phrase));
       i += size;
     } else {
-      if (isRefusal(tokens[i]) || (tokens[i] === 'besoin' && tokens[i - 1] === 'plus')) refused = true;
+      if (isRefusal(tokens[i]) || (tokens[i] === 'besoin' && tokens[i - 1] === 'plus')
+        || (tokens[i] === 'low' && tokens[i + 1] === 'priority')) refused = true;
       i++;
     }
   }
@@ -413,7 +414,7 @@ export function adviceFor(build, slots, level) {
   for (const s of listOf(build?.slots)) {
     if (!wanted.includes(s?.slot) || !(s.unique || s.text)) continue;
     if (Number.isFinite(level) && s.levels && (level < s.levels[0] || level > s.levels[1])) continue;
-    if (!advice.some((a) => a.unique === s.unique && a.text === s.text)) advice.push({ unique: s.unique, text: s.text });
+    if (!advice.some((a) => a.unique === s.unique && a.text === s.text)) advice.push({ slot: s.slot, levels: s.levels, unique: s.unique, text: s.text });
   }
   return advice;
 }

@@ -23,7 +23,7 @@ parseBuild(text)  // -> { ok: true, build } ou { ok: false, reason: 'empty' | 'n
 restoreBuild(raw)                     // build relu du stockage, ou null
 buildMentions(build, stats)           // -> [ id de statistique ] cités dans les textes du build, en français ou en anglais
 weightsFor(base, mentions)            // -> poids : ceux du profil de base, avec au moins 4 pour chaque statistique citée
-adviceFor(build, slots, level)        // -> [ { unique, text } ] écrits par l'auteur du build pour ces emplacements et ce niveau
+adviceFor(build, slots, level)        // -> [ { slot, levels, unique, text } ] écrits par l'auteur du build pour ces emplacements et ce niveau
 ```
 
 Champs absents : `null` pour `author`, `ascendancy`, `unique` et `levels`, texte vide pour `description` et `text`. Une statistique qui en regroupe d'autres (`res_all`, `all_attributes`) relève aussi celles qu'elle regroupe. Les textes des passifs et des soutiens ne sont pas gardés.

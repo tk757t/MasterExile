@@ -17,12 +17,15 @@ Mis à jour après chaque lot. Pour reprendre : lire ce fichier, puis continuer 
 | 2 | 9. Fiche de gemme | fini |
 | 2 | 10. Que faire de cet objet | fini |
 | 2 | 11. Comprendre sa mort | fini |
-| 3 | 12 à 15 | à faire |
+| 3 | 12. Builds | fini |
+| 3 | 13. Filtre de loot | fini, jamais chargé dans le jeu |
+| 3 | 14. Confort | fini |
+| 3 | 15. Installateur signé | dossier prêt ; candidature à faire par le responsable |
 | 4 | 16 à 18 | à faire |
 
 ## Prochaine action
 
-Phase 3 : contrats et plan (`docs/superpowers/plans/`), puis les lots 12 à 15.
+Phase 4 : `docs/superpowers/plans/2026-12-28-phase-4-contenu.md`. Un acte par agent, puis un vérificateur.
 
 ## Bloqué
 
@@ -42,6 +45,9 @@ Rien.
 - `tauri-plugin-window-state` est retiré : la position par écran est gérée par `position.rs`. `windows-sys`, déjà utilisée par Tauri, sert à afficher la fenêtre sans prendre le clavier au jeu.
 - Résistances : jamais négatif, viser 30 %, puis 75 % avant la fin de la campagne. Les guides ne sont pas d'accord entre eux.
 - Prochaine étape : dans le doute, toujours « le garder ». Vendre ou démonter seulement si l'objet est jugé moins bon et qu'il n'est pas l'objet porté.
+- Un fichier `.build` ne dit pas quelles statistiques comptent : le joueur confirme celles que ses textes citent.
+- Le filtre de loot n'a aucun son et finit par un bloc `Show` général, pour que rien ne soit caché.
+- La version portable garde ses réglages dans le dossier de l'utilisateur, pas à côté du programme.
 
 ## À décider par le responsable du projet
 

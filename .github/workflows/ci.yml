@@ -4,7 +4,6 @@ on:
   pull_request:
 permissions:
   contents: read
-  actions: read # demandé par SignPath pour vérifier l'origine du fichier
 jobs:
   windows:
     runs-on: windows-latest
@@ -18,12 +17,12 @@ jobs:
         shell: pwsh
         run: |
           $version = (Get-Content src-tauri/tauri.conf.json, src-tauri/Cargo.toml | Select-String '^version = "(.+)"').Matches[0].Groups[1].Value
-          New-Item -ItemType Directory dist, portable | Out-Null
+          New-Item -ItemType Directory dist, portable/MasterExile | Out-Null
           Copy-Item src-tauri/target/release/bundle/nsis/*.exe dist/
-          Copy-Item src-tauri/target/release/masterexile.exe portable/MasterExile.exe
-          Copy-Item LICENSE portable/LICENCE.txt
-          Copy-Item docs/PORTABLE.md portable/LISEZ-MOI.txt
-          Compress-Archive portable/* "dist/MasterExile_${version}_portable.zip"
+          Copy-Item src-tauri/target/release/masterexile.exe portable/MasterExile/MasterExile.exe
+          Copy-Item LICENSE portable/MasterExile/LICENCE.txt
+          Copy-Item docs/PORTABLE.md portable/MasterExile/LISEZ-MOI.txt
+          Compress-Archive portable/MasterExile "dist/MasterExile_${version}_portable.zip"
       - name: Sommes de contrôle
         shell: pwsh
         run: |
@@ -39,7 +38,7 @@ jobs:
       # Signature SignPath : préparée, désactivée tant que le projet n'est pas accepté.
       # Voir docs/SIGNATURE.md. Tout ce qui précède fonctionne sans elle.
       - name: Signer l'installateur
-        if: vars.SIGNPATH_ACTIF == 'oui' && github.ref_type == 'tag'
+        if: vars.SIGNPATH_ACTIF == 'oui' && startsWith(github.ref, 'refs/tags/v')
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -51,18 +50,20 @@ jobs:
           # Chaque signature est approuvée à la main : laisser trois heures.
           wait-for-completion-timeout-in-seconds: 10800
       - name: Vérifier la signature et refaire les sommes
-        if: vars.SIGNPATH_ACTIF == 'oui' && github.ref_type == 'tag'
+        if: vars.SIGNPATH_ACTIF == 'oui' && startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           cd signe
           Get-ChildItem *_portable.zip | ForEach-Object { Expand-Archive $_ ../portable-signe }
-          Get-ChildItem *.exe, ../portable-signe/*.exe | ForEach-Object {
+          $programmes = @(Get-ChildItem *-setup.exe) + @(Get-ChildItem ../portable-signe/MasterExile/MasterExile.exe)
+          if ($programmes.Count -ne 2) { throw "Il faut un installateur et un programme portable, trouvés : $($programmes.Count)" }
+          $programmes | ForEach-Object {
             $signature = Get-AuthenticodeSignature $_
             if ($signature.Status -ne 'Valid') { throw "Signature invalide : $($_.Name) ($($signature.Status))" }
           }
           Get-ChildItem *.exe, *.zip | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
-        if: vars.SIGNPATH_ACTIF == 'oui' && github.ref_type == 'tag'
+        if: vars.SIGNPATH_ACTIF == 'oui' && startsWith(github.ref, 'refs/tags/v')
         with:
           name: installateur-signe
           path: signe/

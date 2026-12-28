@@ -3,36 +3,46 @@ import { addProfile, allProfiles, currentProfile } from '../profile.js';
 import { el, button } from '../dom.js';
 import { store, t, statInfo, profileName, invoke } from '../store.js';
 
+let dialogOpen = false;
+
+/** Une seule fenêtre de Windows à la fois. L'ancien message disparaît dès qu'on en ouvre une autre. */
+async function withDialog(app, run) {
+  if (dialogOpen) return null;
+  dialogOpen = true;
+  store.fileNotice = null;
+  app.render();
+  try { return await run(); } finally { dialogOpen = false; }
+}
+
 /** Ouvre un fichier choisi par le joueur. Rend son texte, ou null ; une erreur devient un message. */
-export async function openFile(app, kind) {
+export const openFile = (app, kind) => withDialog(app, async () => {
   try {
-    return await invoke('open_file', { kind });
+    return (await invoke('open_file', { kind })) ?? null;
   } catch (error) {
     fail(app, ['too_big', 'not_text'].includes(error) ? error : 'other');
     return null;
   }
-}
-export async function saveFile(app, kind, name, text) {
+});
+export const saveFile = (app, kind, name, text) => withDialog(app, async () => {
   try {
-    if (await invoke('save_file', { kind, name, text })) store.fileNotice = { ok: true, text: t('fileSaved') };
+    if (await invoke('save_file', { kind, name, text })) store.fileNotice = { ok: true, id: 'fileSaved' };
   } catch (error) {
-    return fail(app, error === 'exists' ? 'exists' : 'write');
+    fail(app, error === 'exists' ? 'exists' : 'write');
   }
   app.render();
-}
+});
 export function fail(app, reason) {
-  store.fileNotice = { ok: false, text: t(`file_${reason}`) };
+  store.fileNotice = { ok: false, id: `file_${reason}` };
   app.render();
 }
 export const fileNotice = () => store.fileNotice
-  && el('p', { class: store.fileNotice.ok ? 'note' : 'note error', role: 'status' }, store.fileNotice.text);
+  && el('p', { class: store.fileNotice.ok ? 'note' : 'note error', role: 'status' }, t(store.fileNotice.id, store.fileNotice.vars));
 
 let draft = null; // statistiques cochées pour le profil du build
 
 export async function chooseBuild(app) {
-  store.fileNotice = null;
   const text = await openFile(app, 'build');
-  if (text === null || text === undefined) return;
+  if (text === null) return;
   const parsed = parseBuild(text);
   if (!parsed.ok) { fail(app, parsed.reason); return; }
   draft = null;
@@ -40,7 +50,7 @@ export async function chooseBuild(app) {
   app.show('build');
 }
 
-const levels = (range) => (range && !(range[0] <= 1 && range[1] >= 100) ? ` (${t('levels', { a: range[0], b: range[1] })})` : '');
+export const levels = (range) => (range && !(range[0] <= 1 && range[1] >= 100) ? ` (${t('levels', { a: range[0], b: range[1] })})` : '');
 
 /** Le fichier ne dit pas quelles statistiques comptent : le joueur confirme, MasterExile ne devine pas. */
 function priorities(app, build) {
@@ -51,7 +61,7 @@ function priorities(app, build) {
     const base = allProfiles(store.profiles, data.profiles).find((p) => p.id === draft.base);
     const next = addProfile(store.profiles, build.name || t('unnamedBuild'), weightsFor(base.weights, [...draft.stats]));
     if (next === store.profiles) { fail(app, 'too_many'); return; }
-    store.fileNotice = { ok: true, text: t('buildProfileMade', { name: profileName(currentProfile(next, data.profiles)) }) };
+    store.fileNotice = { ok: true, id: 'buildProfileMade', vars: { name: profileName(currentProfile(next, data.profiles)) } };
     app.update('profiles', next);
   };
   return el('div', { class: 'group' }, el('strong', {}, t('buildPriorities')), el('p', {}, t('buildPrioritiesHint')),

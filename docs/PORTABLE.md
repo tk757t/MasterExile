@@ -1,6 +1,6 @@
 # MasterExile, version portable
 
-Extrayez le dossier où vous voulez, puis lancez `MasterExile.exe`. Rien n'est installé.
+Extrayez le zip où vous voulez, ouvrez le dossier `MasterExile`, puis lancez `MasterExile.exe`. Rien n'est installé.
 
 ## Ses limites
 

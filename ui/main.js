@@ -24,6 +24,7 @@ const app = {
   show(view) {
     stopCapture();
     store.fileNotice = null;
+    store.pendingBackup = null;
     // Un texte non reconnu n'est pas gardé en mémoire une fois l'écran quitté.
     if (view !== 'item' && store.item?.error) store.item = null;
     store.view = view;
@@ -50,16 +51,28 @@ const app = {
     if (next === store.timer) return;
     store.timer = next;
     saveTimer();
+    watchTimer();
   },
   async restoreBackup(data) {
     await replaceAll(data);
+    Object.assign(store, { missed: [], blocked: null, item: null, pendingBackup: null });
+    updateBlocked();
+    watchTimer();
     applyLook();
-    store.fileNotice = { ok: true, text: t('backupRestored') };
+    store.fileNotice = { ok: true, id: 'backupRestored' };
     invoke('stop_tracking').catch(() => {});
     setAutoHide(store.settings.autoHide);
     await applyKeys();
   },
 };
+
+let timerWatch = null;
+function watchTimer() {
+  clearInterval(timerWatch);
+  // Rien ne tourne si le chronomètre est arrêté ou désactivé.
+  if (store.settings.timer && store.timer.running) timerWatch = setInterval(saveTimer, 5000);
+}
+window.addEventListener('pagehide', () => { if (store.timer.running) saveTimer(); });
 
 /** Le temps enregistré est toujours en pause : au redémarrage, rien ne tourne tout seul. */
 function saveTimer() { localStorage.setItem('timer', JSON.stringify(pause(store.timer, Date.now()))); }
@@ -218,7 +231,6 @@ async function start() {
   }
   if (!store.settings.welcomed) store.view = 'welcome';
   render();
-  setInterval(() => { if (store.settings.timer && store.timer.running) saveTimer(); }, 30_000);
   if (!tauri) return;
   const { listen } = tauri.event;
   await listen('zone', (e) => onZone(e.payload));

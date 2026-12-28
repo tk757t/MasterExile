@@ -21,7 +21,7 @@ Overlay communautaire, gratuit et open source pour Path of Exile 2 : facile à i
 - Se personnalise : français ou anglais, trois thèmes, opacité, taille du texte, objectifs facultatifs, position.
 - Laisse passer les clics vers le jeu quand il est verrouillé, et se masque quand vous quittez le jeu.
 
-Il affiche des informations, rien de plus : il n'envoie aucune touche ni aucun clic au jeu, ne lit pas sa mémoire et ne modifie pas ses fichiers.
+Il affiche des informations, rien de plus : il n'envoie aucune touche ni aucun clic au jeu, ne lit pas sa mémoire et ne modifie pas ses fichiers. Un filtre de loot est un nouveau fichier, enregistré par vous, là où vous le choisissez.
 
 ## Installation
 
@@ -59,7 +59,7 @@ Tous se changent dans les réglages. L'icône près de l'horloge permet aussi d'
 - **« Enregistrer cet exemple »** écrit le texte de l'objet affiché dans un fichier sur votre ordinateur, seulement quand vous cliquez.
 - **Titre de la fenêtre active.** Pour se masquer hors du jeu, MasterExile regarde deux fois par seconde si la fenêtre active s'appelle « Path of Exile 2 ». Le titre est comparé, puis oublié. Réglage activé par défaut, désactivable. Le code est dans [`native.rs`](src-tauri/src/native.rs).
 - **Position de l'overlay**, gardée pour chaque écran dans un fichier de réglages.
-- **Fichiers.** MasterExile ouvre ou enregistre un build, un profil, un filtre ou une sauvegarde seulement quand vous le demandez, à l'endroit que vous choisissez dans la fenêtre de Windows. Une sauvegarde ne contient pas l'emplacement de `Client.txt`. Le code est dans [`files.rs`](src-tauri/src/files.rs).
+- **Fichiers.** MasterExile ouvre ou enregistre un build, un profil, un filtre ou une sauvegarde seulement quand vous le demandez, à l'endroit que vous choisissez dans la fenêtre de Windows. Une sauvegarde contient vos réglages, votre progression, vos profils, votre build, vos objets portés, votre niveau et vos résistances, mais pas l'emplacement de `Client.txt`. Le code est dans [`files.rs`](src-tauri/src/files.rs).
 - **Suivi de zone, désactivé par défaut.** Si vous l'activez, MasterExile lit les nouvelles lignes du journal du jeu (`Client.txt`) et n'en retient que l'identifiant de la zone. Les messages et les noms de personnages ne sont ni conservés ni envoyés. Le code est dans [`log.rs`](src-tauri/src/log.rs).
 
 ### Connexions réseau

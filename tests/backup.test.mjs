@@ -82,7 +82,8 @@ test('sauvegarde : un fichier ne peut ni rendre logPath ni activer le suivi', ()
 
 test('sauvegarde : une clé absente ou de mauvais type est laissée de côté', () => {
   const data = { settings: [], progress: 3, gear: 'x', profiles: null, player: [], seen: {}, timer: true, build: null };
-  assert.deepEqual(importAll(file('backup', { data })), { ok: true, data: {} });
+  // Rien d'utilisable : refusé, pour ne pas annoncer une restauration qui n'a rien restauré.
+  assert.deepEqual(importAll(file('backup', { data })), { ok: false, reason: 'not_backup' });
   assert.deepEqual(importAll(file('backup', { data: { seen: ['a'], settings: { lang: 3, size: 12, keys: 'x' } } })).data,
     { seen: ['a'], settings: { size: 12, tracking: false } });
   assert.deepEqual(importAll(exportAll({ gear: {}, build: null })), { ok: true, data: { gear: {} } });
@@ -141,7 +142,7 @@ for (const [kind, read, good] of importers) {
 
 test('exporter des données absentes ou abîmées ne fait pas d’exception', () => {
   for (const raw of [undefined, null, 3, {}, []]) {
-    assert.deepEqual(importAll(exportAll(raw)), { ok: true, data: {} });
+    assert.deepEqual(importAll(exportAll(raw)), { ok: false, reason: 'not_backup' });
     assert.deepEqual(importProfile(exportProfile(raw), known), { ok: true, name: '', weights: {} });
   }
 });

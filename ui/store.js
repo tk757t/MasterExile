@@ -20,16 +20,12 @@ export const save = (name) => localStorage.setItem(name, JSON.stringify(store[na
 
 const SAVED = ['settings', 'progress', 'gear', 'profiles', 'player', 'seen', 'timer', 'build'];
 
-/** Remplace tout par une sauvegarde. Chaque valeur repasse par les réparations habituelles. */
+/** Applique une sauvegarde. Ce qu'elle ne contient pas reste ; chaque valeur repasse par les réparations habituelles. */
 export async function replaceAll(data) {
   const { logPath } = store.settings;
-  for (const name of SAVED) {
-    if (name === 'settings') continue;
-    if (name in data) localStorage.setItem(name, JSON.stringify(data[name]));
-    else localStorage.removeItem(name);
-  }
+  for (const name of SAVED) if (name !== 'settings' && name in data) localStorage.setItem(name, JSON.stringify(data[name]));
   // L'emplacement du journal est propre à cet ordinateur ; le suivi se réactive à la main.
-  localStorage.setItem('settings', JSON.stringify({ ...data.settings, logPath, tracking: false, welcomed: true }));
+  localStorage.setItem('settings', JSON.stringify({ ...(data.settings ?? store.settings), logPath, tracking: false, welcomed: true }));
   store.settings = loadSettings();
   await loadData();
 }
@@ -60,6 +56,7 @@ export const store = {
   missed: [],                  // bonus oubliés à rappeler sur l'étape affichée
   card: null,                  // fiche ouverte
   build: null, timer: newTimer(), fileNotice: null,
+  pendingBackup: null,         // sauvegarde lue, en attente de confirmation
 };
 
 export const t = (id, vars) => translator(store.settings.lang)(id, vars);

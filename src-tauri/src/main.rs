@@ -1,8 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 //! MasterExile affiche des informations par-dessus le jeu, rien d'autre :
-//! aucune touche envoyée, aucun accès à la mémoire ou aux fichiers du jeu,
-//! hormis la lecture facultative de son journal (voir `log.rs`).
+//! aucune touche envoyée, aucun accès à la mémoire du jeu, aucune modification de ses fichiers.
+//! Il lit son journal si le joueur l'active (voir `log.rs`), et ouvre ou enregistre un build ou un filtre
+//! seulement là où le joueur le choisit (voir `files.rs`).
 //! Le presse-papiers est lu une fois par appui sur un raccourci (voir `clipboard.rs`).
 
 mod autohide;

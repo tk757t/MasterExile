@@ -66,6 +66,18 @@ fn with_extension(path: PathBuf, extension: &str) -> PathBuf {
     name.into()
 }
 
+/// Écrit à côté, puis remplace : un disque plein ne détruit pas le fichier précédent.
+fn replace(path: &Path, text: &str) -> std::io::Result<()> {
+    let mut name = path.as_os_str().to_owned();
+    name.push(".tmp");
+    let temporary = PathBuf::from(name);
+    let done = std::fs::write(&temporary, text).and_then(|()| std::fs::rename(&temporary, path));
+    if done.is_err() {
+        let _ = std::fs::remove_file(&temporary);
+    }
+    done
+}
+
 #[cfg(windows)]
 fn dialog(window: &WebviewWindow, extension: &str) -> rfd::FileDialog {
     rfd::FileDialog::new()
@@ -109,7 +121,7 @@ pub fn save_file(
     if wanted != path && wanted.exists() {
         return Err("exists");
     }
-    std::fs::write(wanted, text).map(|()| true).map_err(|_| "other")
+    replace(&wanted, &text).map(|()| true).map_err(|_| "other")
 }
 
 #[cfg(test)]
@@ -124,6 +136,19 @@ mod tests {
         assert_eq!(with_extension("a.b".into(), "json"), PathBuf::from("a.b.json"));
         assert_eq!(with_extension("a.JSON".into(), "json"), PathBuf::from("a.JSON"));
         assert_eq!(extension("exe"), None);
+    }
+
+    #[test]
+    fn replaces_a_file_without_leftovers() {
+        let dir = std::env::temp_dir().join(format!("masterexile-save-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("x.json");
+        replace(&path, "un").unwrap();
+        replace(&path, "deux").unwrap();
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "deux");
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+        assert!(replace(&dir.join("absent").join("x.json"), "a").is_err());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

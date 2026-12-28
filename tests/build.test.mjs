@@ -268,12 +268,13 @@ test('poids : ce que le verdict répartit est réparti aussi', () => {
 
 test('conseils : avec et sans niveau', () => {
   const { build } = parse(EXAMPLE);
-  const early = { unique: null, text: 'Attack speed' };
-  const late = { unique: 'Masse inventée', text: '' };
-  assert.deepEqual(adviceFor(build, ['main'], 30), [early]);
-  assert.deepEqual(adviceFor(build, ['main'], 31), [late]);
-  for (const level of [null, undefined, 'x']) assert.deepEqual(adviceFor(build, ['main', 'off'], level), [early, late]);
-  assert.deepEqual(adviceFor(build, ['ring1', 'ring2'], 5), [{ unique: null, text: 'Fire and cold res' }]);
+  const early = 'Attack speed';
+  const late = 'Masse inventée';
+  const texts = (slots, level) => adviceFor(build, slots, level).map((a) => a.unique ?? a.text);
+  assert.deepEqual(texts(['main'], 30), [early]);
+  assert.deepEqual(texts(['main'], 31), [late]);
+  for (const level of [null, undefined, 'x']) assert.deepEqual(texts(['main', 'off'], level), [early, late]);
+  assert.deepEqual(adviceFor(build, ['ring1', 'ring2'], 5).map((a) => [a.slot, a.text]), [['ring2', 'Fire and cold res']]);
   for (const slots of [[], ['helmet'], [null], null, 'main']) assert.deepEqual(adviceFor(build, slots, 5), []);
   assert.deepEqual(adviceFor(null, ['main'], 5), []);
 });
@@ -281,5 +282,12 @@ test('conseils : avec et sans niveau', () => {
 test('conseils : sans doublon ni entrée vide', () => {
   const same = { additional_text: 'Vie' };
   const { build } = parse(minimal({ inventory_slots: [{ inventory_id: 'Ring1', ...same }, { inventory_id: 'Ring2', ...same }, { inventory_id: 'Ring1' }] }));
-  assert.deepEqual(adviceFor(build, ['ring1', 'ring2'], null), [{ unique: null, text: 'Vie' }]);
+  assert.deepEqual(adviceFor(build, ['ring1', 'ring2'], null), [{ slot: 'ring1', levels: null, unique: null, text: 'Vie' }]);
+});
+
+test('relecture : une statistique déconseillée n’est pas citée', () => {
+  for (const text of ['Low priority: mana', 'Mana is the worst stat', 'Mana is a waste', 'Vous pouvez vous passer de vie']) {
+    const { build } = parse(minimal({ inventory_slots: [{ inventory_id: 'Ring1', additional_text: text }] }));
+    assert.deepEqual(buildMentions(build, stats), [], text);
+  }
 });

@@ -50,9 +50,13 @@ La piste retenue est [SignPath Foundation](https://signpath.org), qui signe grat
 | Variable | `SIGNPATH_PROJET` | Le nom court (« slug ») du projet SignPath |
 | Variable | `SIGNPATH_ACTIF` | `oui`, **en dernier** |
 
+7. **Protéger le jeton avant d'activer quoi que ce soit** :
+   - dans `ci.yml`, remplacer `@v3` par l'identifiant complet du commit de cette version de l'action SignPath : une étiquette peut être déplacée par un tiers ;
+   - ranger le secret dans un environnement GitHub limité aux étiquettes `v*`, avec votre approbation.
+
 ## Ce qui se passe ensuite
 
-À chaque étiquette, GitHub construit les fichiers et envoie l'artefact `installateur-de-test` à SignPath. Le responsable approuve à la main. GitHub récupère les fichiers, vérifie la signature et refait les sommes. Un envoi sans étiquette reste non signé.
+À chaque étiquette commençant par `v`, GitHub construit les fichiers et envoie l'artefact `installateur-de-test` à SignPath. Le responsable approuve à la main. GitHub récupère les fichiers, vérifie la signature et refait les sommes. Un envoi sans étiquette reste non signé.
 
 L'étape attend l'approbation pendant trois heures, puis échoue (`wait-for-completion-timeout-in-seconds` dans `ci.yml`).
 
@@ -67,7 +71,7 @@ L'artefact est un zip : la racine de la configuration est donc `zip-file`. **La 
       <authenticode-sign/>
     </pe-file>
     <zip-file path="MasterExile_*_portable.zip">
-      <pe-file path="MasterExile.exe" product-name="MasterExile">
+      <pe-file path="MasterExile/MasterExile.exe" product-name="MasterExile">
         <authenticode-sign/>
       </pe-file>
     </zip-file>

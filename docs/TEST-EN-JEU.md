@@ -7,7 +7,7 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 ## Phase 1 : la base
 
 ### Installer (3 min)
-- [ ] Télécharger `installateur-de-test` depuis la page de l'intégration continue, puis l'extraire. → Un fichier `.exe` et `SHA256SUMS.txt`.
+- [ ] Télécharger `installateur-de-test` depuis la page de l'intégration continue, puis l'extraire. → L'installateur `.exe`, la version portable `.zip` et `SHA256SUMS.txt`.
 - [ ] Dans PowerShell : `Get-FileHash .\MasterExile_*.exe`. → La même suite de caractères que dans `SHA256SUMS.txt` (majuscules et minuscules sont équivalentes).
 - [ ] Lancer l'installateur. → Windows peut afficher « Windows a protégé votre ordinateur », car l'installateur n'est **pas signé**. Si la somme est la bonne : « Informations complémentaires », puis « Exécuter quand même ». Sinon, arrêtez-vous.
 - [ ] Ouvrir MasterExile. → Un écran de bienvenue en trois étapes, qu'on peut passer.
@@ -59,7 +59,7 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 ## Phase 3 : build, filtre, version portable
 
 ### Build (4 min)
-- [ ] « Perso » → « Lire un fichier .build », ouvrir un build du dossier `Documents\My Games\Path of Exile 2\BuildPlanner`. → Son nom, ses conseils et ses aptitudes s'affichent. Le fichier n'est pas modifié.
+- [ ] « Perso » → « Lire un fichier .build », ouvrir un build du dossier `Documents\My Games\Path of Exile 2\BuildPlanner`. → Son nom, ses conseils et ses aptitudes s'affichent. Le fichier n'est pas modifié. Si aucune fenêtre ne s'ouvre au clic, dites-le-nous : MasterExile ne sait pas distinguer cette panne d'une annulation.
 - [ ] Vérifier que les conseils sont rangés au bon emplacement, surtout pour les armes et la main secondaire.
 - [ ] « Créer ce profil et l'utiliser », puis lire un objet. → Le verdict cite ce profil, et le conseil du build s'affiche sous le verdict.
 - [ ] Ouvrir un fichier quelconque renommé en `.build`. → Un message clair, rien d'autre.

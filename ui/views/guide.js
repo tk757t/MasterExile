@@ -52,7 +52,11 @@ function timerRow(app) {
   const set = (next) => { app.setTimer(next); app.render(); };
   return el('div', { class: 'timer' }, el('span', { class: 'sub' }, t('act', { n: act })), time,
     !store.locked && button('timer-run', t(running ? 'timerPause' : 'timerStart'), () => set(running ? pause(store.timer, Date.now()) : start(store.timer, act, Date.now()))),
-    !store.locked && button('timer-reset', t('timerReset'), () => set(resetAct(store.timer, act, Date.now()))));
+    !store.locked && button('timer-reset', t('timerReset'), (e) => {
+      if (e.target.dataset.sure) { set(resetAct(store.timer, act, Date.now())); return; }
+      e.target.dataset.sure = '1';
+      e.target.textContent = t('timerResetSure');
+    }));
 }
 
 export function guideView(app) {

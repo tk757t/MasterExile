@@ -1,6 +1,6 @@
 # Journal de parcours
 
-## Phase 3, en cours
+## Phase 3, terminée
 
 ```
 coordinateur ── contrats ──┬─ I fichiers .build ─┐
@@ -16,6 +16,8 @@ coordinateur ── contrats ──┬─ I fichiers .build ─┐
 | 03:13 | J | 13. Filtre | Filtre qui ne cache rien, vérificateur de syntaxe | `ui/filter.js` | 228/228 | fini | `76e3f69` |
 | 03:13 | K | 15. Signature | Conditions, ce qui manque, politique ; limite NSIS trouvée | `docs/SIGNATURE.md` | — | fini | `0453e23` |
 | 03:13 | L | 12 et 14 | Export et import, chronomètre | `ui/backup.js`, `ui/timer.js` | 243/243 | fini | `7065798` |
+| 03:35 | Relecteur | Phase 3 | 5 points importants ou plus, 14 mineurs | aucun | Interface pilotée, fichiers hostiles | fini | — |
+| 03:50 | Coordinateur | Phase 3 | Points corrigés ; reste l'action SignPath à épingler, écrit dans `SIGNATURE.md` | voir le commit | 280/280 et 17/17 | fini | `git log` |
 
 ## Phase 2, terminée
 

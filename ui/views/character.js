@@ -14,12 +14,12 @@ export const profileSelect = (app) => el('label', { class: 'row' }, t('prioritie
 
 async function openProfile(app) {
   const text = await openFile(app, 'profile');
-  if (text === null || text === undefined) return;
+  if (text === null) return;
   const result = importProfile(text, weightIds());
   if (!result.ok) { fail(app, result.reason); return; }
   const next = addProfile(store.profiles, result.name, result.weights);
   if (next === store.profiles) { fail(app, 'too_many'); return; }
-  store.fileNotice = { ok: true, text: t('profileImported') };
+  store.fileNotice = { ok: true, id: 'profileImported' };
   app.update('profiles', next);
 }
 
@@ -39,7 +39,10 @@ function priorities(app) {
       el('input', { id: 'profile-name', type: 'text', maxlength: 40, value: current.name, onchange: (e) => change(rename(store.profiles, e.target.value)) })),
     !current.hint && button('profile-remove', t('removeProfile'), () => change(removeProfile(profiles, data.profiles)), { class: 'plain-button' }),
     el('div', { class: 'choices' },
-      button('profile-export', t('profileExport'), () => saveFile(app, 'profile', profileName(current), exportProfile({ name: profileName(current), weights: current.weights }))),
+      button('profile-export', t('profileExport'), () => {
+        const p = profile(); // relu ici : le nom a pu changer depuis l'affichage
+        saveFile(app, 'profile', profileName(p), exportProfile({ name: profileName(p), weights: p.weights }));
+      }),
       button('profile-import', t('profileImport'), () => openProfile(app))),
     fileNotice(),
     el('details', { id: 'weights' }, el('summary', {}, t('adjust')),

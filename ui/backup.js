@@ -83,5 +83,7 @@ export function importAll(text) {
   const file = read(text, 'backup');
   if (!file.ok) return file;
   if (!isObject(file.raw.data)) return { ok: false, reason: 'not_backup' };
-  return { ok: true, data: pickSections(file.raw.data) };
+  const data = pickSections(file.raw.data);
+  // Une enveloppe vide ne restaure rien : la refuser plutôt que d'annoncer un succès.
+  return Object.keys(data).length ? { ok: true, data } : { ok: false, reason: 'not_backup' };
 }

@@ -67,3 +67,10 @@ test('raccourcis : affichage et réparation', () => {
   assert.deepEqual(restoreKeys({ item: 'KeyD', lock: 'Control+Alt+F4', check: 7, toggle: 'Control+Rm' }), { ...DEFAULT_KEYS, lock: 'Control+Alt+F4' });
   assert.deepEqual(restoreKeys(DEFAULT_KEYS), DEFAULT_KEYS);
 });
+
+test('profils : un numéro importé très grand ne fait pas perdre les suivants', () => {
+  let p = restoreProfiles({ custom: [{ id: 'c999999999', name: 'a' }, { id: 'c999999999', name: 'double' }] }, builtin, known);
+  assert.equal(p.custom.length, 1);
+  p = addProfile(addProfile(p, 'b', {}), 'c', {});
+  assert.equal(restoreProfiles(p, builtin, known).custom.length, 3);
+});

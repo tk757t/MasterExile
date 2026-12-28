@@ -208,3 +208,20 @@ test('blockedBy : ignore une zone commune à l’étape affichée et à la suiva
   const shared = [{ id: 'a', zones: ['Z'], steps: [step] }, { id: 'b', zones: ['Z'], steps: [step] }];
   assert.equal(blockedBy(newState(), shared, 'Z'), null);
 });
+
+test('un groupe d’étapes se parcourt dans n’importe quel ordre', () => {
+  const step = (id) => ({ id, text: { fr: id, en: id } });
+  const route = [
+    { id: 'port', zones: ['P'], steps: [step('a')] },
+    { id: 'ile1', group: 'iles', zones: ['A', 'A2'], steps: [step('a')] },
+    { id: 'ile2', group: 'iles', zones: ['B'], steps: [step('a')] },
+    { id: 'fin', zones: ['P'], steps: [step('a')] },
+    { id: 'suite', zones: ['C'], steps: [step('a')] },
+  ];
+  const stageAfter = (from, zone) => route[enterZone({ stage: from, done: {} }, route, zone).stage].id;
+  assert.equal(stageAfter(0, 'B'), 'ile2');
+  assert.equal(stageAfter(2, 'A2'), 'ile1', 'retour à une île laissée de côté');
+  assert.equal(stageAfter(1, 'P'), 'ile1', 'passer au port ne termine pas les îles');
+  assert.equal(stageAfter(1, 'C'), 'suite');
+  assert.equal(stageAfter(4, 'A'), 'suite', 'hors du groupe, on ne recule jamais');
+});

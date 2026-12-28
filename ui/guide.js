@@ -47,6 +47,10 @@ export function toggle(state, stages, stageIndex, stepId) {
  * On ne recule jamais : repasser au campement ne change pas l'étape.
  */
 export function enterZone(state, stages, zoneId) {
+  // Dans un groupe (îles de l'acte 4), l'ordre est libre : on suit le joueur dans les deux sens.
+  const { group } = stages[state.stage];
+  const inGroup = group ? stages.findIndex((s) => s.group === group && s.zones.includes(zoneId)) : -1;
+  if (inGroup !== -1) return stages[state.stage].zones.includes(zoneId) ? state : go(state, stages, inGroup);
   const first = stages.findIndex((s) => s.zones.includes(zoneId));
   if (first > state.stage) return go(state, stages, first);
   const next = nextIndexFor(state, stages, zoneId);

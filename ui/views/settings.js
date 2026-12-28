@@ -81,10 +81,11 @@ function refreshScreens(app) {
 
 async function openBackup(app) {
   const text = await openFile(app, 'backup');
-  if (text === null || text === undefined) return;
+  if (text === null) return;
   const result = importAll(text);
-  if (result.ok) await app.restoreBackup(result.data);
-  else fail(app, result.reason);
+  if (!result.ok) { fail(app, result.reason); return; }
+  store.pendingBackup = result.data;
+  app.render();
 }
 
 export function settingsView(app) {
@@ -120,6 +121,9 @@ export function settingsView(app) {
     el('div', { class: 'group' }, el('strong', {}, t('backup')), el('p', {}, t('backupInfo')),
       el('div', { class: 'choices' }, button('backup-save', t('backupSave'), () => saveFile(app, 'backup', t('backupName'), exportAll({ ...store, timer: pause(store.timer, Date.now()) }))),
         button('backup-open', t('backupOpen'), () => openBackup(app))),
+      store.pendingBackup && el('div', { class: 'hint', role: 'status' }, el('p', {}, t('backupConfirm')), el('p', { class: 'choices' },
+        button('backup-apply', t('backupApply'), () => app.restoreBackup(store.pendingBackup)),
+        button('backup-cancel', t('cancel'), () => { store.pendingBackup = null; app.render(); }))),
       fileNotice()),
     button('reset', t('reset'), (e) => {
       if (e.target.dataset.sure) { store.missed = []; app.update('seen', []); store.view = 'guide'; app.setProgress(newState()); app.render(); return; }

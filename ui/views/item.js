@@ -4,6 +4,7 @@ import { nextStep } from '../item/next.js';
 import { explainGem } from '../item/gem.js';
 import { normalize } from '../item/patterns.js';
 import { adviceFor } from '../build.js';
+import { levels } from './build.js';
 import { el, button } from '../dom.js';
 import { store, invoke, t, tr, shortcut, profile, profileName, statInfo, amount, number } from '../store.js';
 
@@ -130,12 +131,17 @@ function emptyView(app) {
   ];
 }
 
+const ADVICE_SHOWN = 3;
+
 /** Ce que l'auteur du build a écrit pour cet emplacement, tel quel. */
 function buildAdvice(slots) {
   const advice = store.build && slots.length ? adviceFor(store.build, slots, store.player.level) : [];
   if (!advice.length) return null;
   return el('section', { class: 'next' }, el('p', {}, el('strong', {}, t('buildSays', { name: store.build.name || t('unnamedBuild') }))),
-    advice.slice(0, 2).map((a) => el('p', { class: 'long' }, [a.unique, a.text].filter(Boolean).join(' — '))));
+    advice.slice(0, ADVICE_SHOWN).map((a) => el('p', { class: 'long' },
+      (slots.length > 1 || levels(a.levels)) && el('span', { class: 'who' }, `${t(`slot_${a.slot}`)}${levels(a.levels)}${t('colon')}`),
+      [a.unique, a.text].filter(Boolean).join(' — '))),
+    advice.length > ADVICE_SHOWN && el('p', { class: 'sub' }, t(store.player.level ? 'moreAdvice' : 'moreAdviceLevel', { n: advice.length - ADVICE_SHOWN })));
 }
 
 const isGem = (item) => item.rarity === 'gem' || ['skill_gem', 'support_gem', 'spirit_gem'].includes(item.itemClass);
