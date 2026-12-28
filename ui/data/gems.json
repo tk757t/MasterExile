@@ -1,0 +1,111 @@
+{
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "sources": {
+    "poe2db-gems": "https://poe2db.tw/us/Support_Gems",
+    "poe2db-gems-fr": "https://poe2db.tw/fr/Support_Gems",
+    "outputlag-supports": "https://outputlag.com/guides/path-of-exile-2-1-0-support-gems/",
+    "guidesfactory-gems": "https://guides-factory.com/guides/poe2-skill-gems-guide"
+  },
+  "rules": {
+    "same_family": {
+      "source": "guidesfactory-gems",
+      "fr": "Une aptitude n'accepte pas deux gemmes de soutien de la même famille. Les versions I et II d'une gemme sont de la même famille.",
+      "en": "A skill cannot hold two support gems of the same family. Versions I and II of a gem belong to the same family."
+    },
+    "attributes": {
+      "source": "guidesfactory-gems",
+      "fr": "S'il vous manque de la Force, de la Dextérité ou de l'Intelligence pour ce soutien, il est désactivé. L'aptitude continue de marcher sans lui.",
+      "en": "If you lack the Strength, Dexterity or Intelligence for this support, it is disabled. The skill keeps working without it."
+    },
+    "cost": {
+      "source": "guidesfactory-gems",
+      "fr": "Les multiplicateurs de coût se cumulent : chaque soutien de ce type rend l'aptitude encore plus chère. Vérifiez que votre mana suit.",
+      "en": "Cost multipliers stack: each support of this kind makes the skill even more expensive. Check that your mana can keep up."
+    },
+    "spirit": {
+      "source": "guidesfactory-gems",
+      "fr": "Un effet permanent réserve de l'Esprit tant qu'il est actif. Lui ajouter des soutiens augmente souvent cette réserve.",
+      "en": "A permanent effect reserves Spirit for as long as it is active. Adding supports to it often raises that amount."
+    }
+  },
+  "gems": [
+    {
+      "id": "controlled_destruction", "source": "poe2db-gems",
+      "names": {"fr": "Destruction maîtrisée", "en": "Controlled Destruction"},
+      "what": {"fr": "Les coups de vos sorts font plus de dégâts.", "en": "Your spells' hits deal more damage."},
+      "drawback": {"fr": "Le sort ne peut plus faire de touche critique.", "en": "The spell can no longer land critical hits."},
+      "mistake": {"fr": "La mettre sur un sort alors que votre équipement augmente vos chances de critique : ces bonus ne servent plus à ce sort.", "en": "Using it on a spell while your gear raises your critical chance: those bonuses no longer help that spell."}
+    },
+    {
+      "id": "elemental_focus", "source": "poe2db-gems",
+      "names": {"fr": "Focalisation élémentaire", "en": "Elemental Focus"},
+      "what": {"fr": "L'aptitude fait plus de dégâts de feu, de froid et de foudre.", "en": "The skill deals more fire, cold and lightning damage."},
+      "drawback": {"fr": "Elle ne peut plus embraser, geler ni électrocuter : aucune altération élémentaire.", "en": "It can no longer ignite, freeze or shock: no elemental ailments at all."},
+      "mistake": {"fr": "La mettre sur l'aptitude qui vous sert justement à geler ou à embraser les ennemis.", "en": "Putting it on the very skill you use to freeze or ignite enemies."}
+    },
+    {
+      "id": "fire_attunement", "source": "poe2db-gems",
+      "names": {"fr": "Harmonie avec le feu", "en": "Fire Attunement"},
+      "what": {"fr": "Ajoute des dégâts de feu à l'aptitude.", "en": "Adds fire damage to the skill."},
+      "drawback": {"fr": "Ses dégâts de froid et de foudre baissent.", "en": "Its cold and lightning damage goes down."},
+      "mistake": {"fr": "La mettre sur une aptitude qui fait surtout des dégâts de froid ou de foudre.", "en": "Using it on a skill that mostly deals cold or lightning damage."}
+    },
+    {
+      "id": "cold_attunement", "source": "poe2db-gems",
+      "names": {"fr": "Harmonie avec le froid", "en": "Cold Attunement"},
+      "what": {"fr": "Ajoute des dégâts de froid à l'aptitude.", "en": "Adds cold damage to the skill."},
+      "drawback": {"fr": "Ses dégâts de feu et de foudre baissent.", "en": "Its fire and lightning damage goes down."},
+      "mistake": {"fr": "La mettre sur une aptitude qui fait surtout des dégâts de feu ou de foudre.", "en": "Using it on a skill that mostly deals fire or lightning damage."}
+    },
+    {
+      "id": "lightning_attunement", "source": "poe2db-gems",
+      "names": {"fr": "Harmonie avec la foudre", "en": "Lightning Attunement"},
+      "what": {"fr": "Ajoute des dégâts de foudre à l'aptitude.", "en": "Adds lightning damage to the skill."},
+      "drawback": {"fr": "Ses dégâts de feu et de froid baissent.", "en": "Its fire and cold damage goes down."},
+      "mistake": {"fr": "La mettre sur une aptitude qui fait surtout des dégâts de feu ou de froid.", "en": "Using it on a skill that mostly deals fire or cold damage."}
+    },
+    {
+      "id": "searing_flame_1", "source": "outputlag-supports",
+      "names": {"fr": "Flamme calcinante I", "en": "Searing Flame I"},
+      "what": {"fr": "Quand l'aptitude embrase un ennemi, la brûlure est 50 % plus forte.", "en": "When the skill ignites an enemy, the burn is 50% stronger."},
+      "drawback": {"fr": "Les coups eux-mêmes font 10 % de dégâts en moins.", "en": "The hits themselves deal 10% less damage."},
+      "mistake": {"fr": "La mettre sur une aptitude qui n'embrase presque jamais : il ne reste que la perte de dégâts.", "en": "Using it on a skill that hardly ever ignites: only the damage loss remains."}
+    },
+    {
+      "id": "brutality_1", "source": "guidesfactory-gems",
+      "names": {"fr": "Brutalité I", "en": "Brutality I"},
+      "what": {"fr": "Ajoute des dégâts physiques égaux à 25 % des dégâts de l'aptitude.", "en": "Adds physical damage equal to 25% of the skill's damage."},
+      "drawback": {"fr": "Ses dégâts de feu, de froid et de foudre sont réduits de moitié.", "en": "Its fire, cold and lightning damage is halved."},
+      "mistake": {"fr": "La mettre sur une aptitude qui fait surtout des dégâts élémentaires.", "en": "Using it on a skill that mostly deals elemental damage."}
+    },
+    {
+      "id": "elemental_confluence", "source": "poe2db-gems",
+      "names": {"fr": "Confluence élémentaire", "en": "Elemental Confluence"},
+      "what": {"fr": "L'attaque fait plus de dégâts élémentaires, et encore plus si la cible est déjà embrasée, gelée ou électrocutée.", "en": "The attack deals more elemental damage, and even more if the target is already ignited, frozen or shocked."},
+      "drawback": {"fr": "L'attaque ne peut plus causer elle-même ces altérations élémentaires.", "en": "The attack can no longer cause those elemental ailments itself."},
+      "mistake": {"fr": "Compter sur cette seule attaque pour embraser ou geler : il faut une autre aptitude pour le faire.", "en": "Relying on this attack alone to ignite or freeze: you need another skill to do that."}
+    },
+    {
+      "id": "multishot_1", "source": "poe2db-gems",
+      "names": {"fr": "Tir multiple I", "en": "Multishot I"},
+      "what": {"fr": "L'aptitude tire des projectiles supplémentaires.", "en": "The skill fires extra projectiles."},
+      "drawback": {"fr": "Elle fait moins de dégâts, et vous attaquez ou lancez le sort moins vite.", "en": "It deals less damage, and you attack or cast more slowly."},
+      "mistake": {"fr": "La garder contre un boss seul : elle sert surtout à toucher des groupes d'ennemis.", "en": "Keeping it against a lone boss: it is mostly for hitting groups of enemies."}
+    },
+    {
+      "id": "concentrated_area", "source": "poe2db-gems",
+      "names": {"fr": "Zone concentrée", "en": "Concentrated Area"},
+      "what": {"fr": "Les dégâts de zone de l'aptitude augmentent.", "en": "The skill's area damage goes up."},
+      "drawback": {"fr": "La zone touchée est plus petite.", "en": "The area it hits is smaller."},
+      "mistake": {"fr": "La mettre sur l'aptitude qui vous sert à nettoyer de grands groupes : elle touchera moins d'ennemis.", "en": "Putting it on the skill you use to clear large groups: it will reach fewer enemies."}
+    },
+    {
+      "id": "deadly_poison_1", "source": "poe2db-gems",
+      "names": {"fr": "Poison mortel I", "en": "Deadly Poison I"},
+      "what": {"fr": "Le poison infligé par l'aptitude est plus puissant.", "en": "The poison inflicted by the skill is stronger."},
+      "drawback": {"fr": "Les coups de l'aptitude font moins de dégâts.", "en": "The skill's hits deal less damage."},
+      "mistake": {"fr": "La mettre sur une aptitude qui n'empoisonne pas : il ne reste que la perte de dégâts.", "en": "Using it on a skill that does not poison: only the damage loss remains."}
+    }
+  ]
+}

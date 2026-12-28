@@ -1,0 +1,189 @@
+{
+  "act": 4,
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "stages": [
+    {
+      "id": "kingsmarch-arrival", "zones": ["G4_town"], "town": true,
+      "name": { "fr": "Marcheroi", "en": "Kingsmarch" },
+      "steps": [
+        { "id": "doryani", "text": { "fr": "Parler à Doryani.", "en": "Talk to Doryani." } },
+        { "id": "tujen", "permanent": true, "confirm": true, "text": { "fr": "Parler à Tujen pour commencer « Les Brumes obscures ».", "en": "Talk to Tujen to start Dark Mists." } },
+        { "id": "charter", "text": { "fr": "Prendre la Charte-partie de navire auprès de Rog.", "en": "Get the Boat Charter from Rog." } },
+        { "id": "set-sail", "text": { "fr": "Embarquer avec Makoru. L'ordre des îles est libre. Avec le suivi de zone, le guide affiche celle où vous êtes.", "en": "Set sail with Makoru. Do the islands in any order. With zone tracking on, the guide shows the one you are on." } }
+      ]
+    },
+    {
+      "id": "isle-of-kin", "group": "iles-acte4", "zones": ["G4_1_1"], "level": 46,
+      "name": { "fr": "L'Île de la Marmaille", "en": "Isle of Kin" },
+      "steps": [
+        { "id": "blind-beast", "optional": true, "confirm": true, "text": { "fr": "Tuer la Bête aveugle. Si elle donne une rune, l'échanger auprès de Dannig ; si c'est une potion, la boire.", "en": "Kill The Blind Beast. If it gives a rune, trade it with Dannig; if it gives a potion, drink it." }, "reward": { "fr": "Gemme d'aptitude brute (niveau 12), et une rune majeure ou +10 % à la Résistance à la foudre", "en": "Uncut Skill Gem (level 12), and a Greater Rune or +10% to Lightning Resistance" } },
+        { "id": "map-piece-kin", "optional": true, "text": { "fr": "Fouiller le marin écorché : un des 4 Morceaux de Carte déchirée.", "en": "Search the flayed sailor: one of the 4 Torn Map Pieces." } },
+        { "id": "to-warrens", "text": { "fr": "Trouver l'entrée des Terriers volcaniques.", "en": "Find the entrance to the Volcanic Warrens." } }
+      ]
+    },
+    {
+      "id": "volcanic-warrens", "group": "iles-acte4", "zones": ["G4_1_2"], "level": 47,
+      "name": { "fr": "Les Terriers volcaniques", "en": "Volcanic Warrens" },
+      "steps": [
+        { "id": "krutog", "text": { "fr": "Tuer Krutog, Seigneur de la Marmaille, et prendre la pièce de l'Arme s'il en laisse une.", "en": "Kill Krutog, Lord of Kin, and take the Weapon Piece if one drops." } },
+        { "id": "matiki-cage", "permanent": true, "confirm": true, "text": { "fr": "Après le boss, si Matiki est en cage ici : ouvrir la cage et lui parler. Cela ouvre l'Œil d'Hinekora.", "en": "After the boss, if Matiki is caged here: open the cage and talk to Matiki. This unlocks the Eye of Hinekora." } }
+      ]
+    },
+    {
+      "id": "kedge-bay", "group": "iles-acte4", "zones": ["G4_2_1"], "level": 46, "optional": true,
+      "name": { "fr": "La Baie des Ancres", "en": "Kedge Bay" },
+      "steps": [
+        { "id": "map-piece-kedge", "optional": true, "text": { "fr": "Ouvrir le coffre du mort : un des 4 Morceaux de Carte déchirée.", "en": "Open the dead man's chest: one of the 4 Torn Map Pieces." } },
+        { "id": "to-journeys-end", "permanent": true, "text": { "fr": "Traverser la baie jusqu'à la Fin du voyage.", "en": "Cross the bay to Journey's End." } }
+      ]
+    },
+    {
+      "id": "journeys-end", "group": "iles-acte4", "zones": ["G4_2_2"], "level": 47, "optional": true,
+      "name": { "fr": "La Fin du voyage", "en": "Journey's End" },
+      "steps": [
+        { "id": "summon-tujen", "permanent": true, "confirm": true, "text": { "fr": "Invoquer Tujen et lui parler.", "en": "Summon Tujen and talk to him." } },
+        { "id": "hartlin", "permanent": true, "text": { "fr": "Tuer le Capitaine Hartlin et prendre ses Lingots de Vérisium.", "en": "Kill Captain Hartlin and take his Verisium Ingots." } },
+        { "id": "spikes", "permanent": true, "text": { "fr": "À Marcheroi, donner les lingots à Dannig pour obtenir les Clous en Vérisium, puis revenir.", "en": "In Kingsmarch, give the ingots to Dannig to get the Verisium Spikes, then come back." } },
+        { "id": "omniphobia", "permanent": true, "text": { "fr": "Libérer Freya Hartlin avec les clous, puis tuer Omniphobie, la Manifestation de la Peur.", "en": "Free Freya Hartlin with the spikes, then kill Omniphobia, Fear Manifest." } },
+        { "id": "misty-tome", "permanent": true, "text": { "fr": "À Marcheroi, parler à Tujen et utiliser le Tome embrumé.", "en": "In Kingsmarch, talk to Tujen and use the Mist-shrouded Tome." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } }
+      ]
+    },
+    {
+      "id": "abandoned-prison", "group": "iles-acte4", "zones": ["G4_5_1"], "level": 46,
+      "name": { "fr": "La Prison abandonnée", "en": "Abandoned Prison" },
+      "steps": [
+        { "id": "chapel-key", "permanent": true, "text": { "fr": "Trouver la Clé de la Chapelle.", "en": "Find the Chapel Key." } },
+        { "id": "goddess", "permanent": true, "text": { "fr": "Dans la chapelle, choisir la bénédiction de la Déesse de la Justice.", "en": "In the Chapel, choose the blessing of the Goddess of Justice." }, "reward": { "fr": "Au choix : 30 % de vie ou 30 % de mana en plus rendus par les flacons", "en": "Choose: 30% increased Life or 30% increased Mana Recovery from Flasks" } },
+        { "id": "to-solitary", "text": { "fr": "Trouver l'entrée du Mitard.", "en": "Find the entrance to Solitary Confinement." } }
+      ]
+    },
+    {
+      "id": "solitary-confinement", "group": "iles-acte4", "zones": ["G4_5_2"], "level": 47,
+      "name": { "fr": "Le Mitard", "en": "Solitary Confinement" },
+      "steps": [
+        { "id": "prisoner", "text": { "fr": "Tuer le Prisonnier. La baliste arrête sa régénération. Prendre la pièce de l'Arme s'il en laisse une.", "en": "Kill The Prisoner. The ballista stops his regeneration. Take the Weapon Piece if one drops." } }
+      ]
+    },
+    {
+      "id": "whakapanu", "group": "iles-acte4", "zones": ["G4_3_1"], "level": 46,
+      "name": { "fr": "L'Île de Whakapanu", "en": "Whakapanu Island" },
+      "steps": [
+        { "id": "great-white", "permanent": true, "text": { "fr": "Tuer le Grand Blanc et ramasser l'Aileron de requin.", "en": "Kill the Great White One and pick up the Shark Fin." } },
+        { "id": "kaimana", "permanent": true, "text": { "fr": "Au quai de Marcheroi, donner l'aileron à Kaimana et choisir un enseignement.", "en": "At the Kingsmarch dock, give the fin to Kaimana and choose a lesson." }, "reward": { "fr": "Au choix : Kaom (+30 % armure, évasion, bouclier d'énergie) ou Rakiata (surtout contre les dégâts élémentaires)", "en": "Choose: Kaom (+30% Armour, Evasion, Energy Shield) or Rakiata (mainly against elemental damage)" } },
+        { "id": "map-piece-whakapanu", "optional": true, "text": { "fr": "Fouiller le pirate pétrifié : un des 4 Morceaux de Carte déchirée.", "en": "Search the petrified pirate: one of the 4 Torn Map Pieces." } },
+        { "id": "to-caverns", "text": { "fr": "Trouver l'entrée des Cavernes chantonnantes.", "en": "Find the entrance to the Singing Caverns." } }
+      ]
+    },
+    {
+      "id": "singing-caverns", "group": "iles-acte4", "zones": ["G4_3_2"], "level": 47,
+      "name": { "fr": "Les Cavernes chantonnantes", "en": "Singing Caverns" },
+      "steps": [
+        { "id": "pearl", "optional": true, "text": { "fr": "Prendre la Perle fredonnante dans la Palourde tentatrice, puis la donner à Rog.", "en": "Take the Humming Pearl from the Beckoning Clam, then give it to Rog." }, "reward": { "fr": "Amulette nacrée", "en": "Pearlescent Amulet" } },
+        { "id": "diamora", "text": { "fr": "Tuer Diamora, la Mélodie de la Mort, et prendre la pièce de l'Arme si elle en laisse une.", "en": "Kill Diamora, Song of Death, and take the Weapon Piece if one drops." } },
+        { "id": "matiki-cage", "permanent": true, "confirm": true, "text": { "fr": "Après le boss, si Matiki est en cage ici : ouvrir la cage et lui parler. Cela ouvre l'Œil d'Hinekora.", "en": "After the boss, if Matiki is caged here: open the cage and talk to Matiki. This unlocks the Eye of Hinekora." } }
+      ]
+    },
+    {
+      "id": "shrike-island", "group": "iles-acte4", "zones": ["G4_7"], "level": 46,
+      "name": { "fr": "L'Île des Pies-grièches", "en": "Shrike Island" },
+      "steps": [
+        { "id": "map-piece-shrike", "optional": true, "text": { "fr": "Fouiller le nid de cadavres : un des 4 Morceaux de Carte déchirée.", "en": "Search the corpse nest: one of the 4 Torn Map Pieces." } },
+        { "id": "scourge", "text": { "fr": "Tuer le Fléau des Cieux et prendre la pièce de l'Arme s'il en laisse une.", "en": "Kill the Scourge of the Skies and take the Weapon Piece if one drops." } }
+      ]
+    },
+    {
+      "id": "eye-of-hinekora", "group": "iles-acte4", "zones": ["G4_4_1"], "level": 46, "optional": true,
+      "name": { "fr": "Œil d'Hinekora", "en": "Eye of Hinekora" },
+      "steps": [
+        { "id": "matiki", "permanent": true, "confirm": true, "text": { "fr": "Pour y accéder : libérer Matiki, en cage aux Cavernes chantonnantes ou aux Terriers volcaniques.", "en": "To get there: free Matiki, caged in the Singing Caverns or the Volcanic Warrens." } },
+        { "id": "mettle", "permanent": true, "text": { "fr": "Réussir les épreuves de Kaom, Maata et Rakiata pour ouvrir le passage.", "en": "Pass the tests of Kaom, Maata and Rakiata to open the way." } },
+        { "id": "navali-rest", "permanent": true, "text": { "fr": "Vers la fin de la zone, se recueillir au Repos de Navali.", "en": "Near the end of the area, pay your respects at Navali's Rest." }, "reward": { "fr": "+5 % de Mana maximal", "en": "5% increased maximum Mana" } },
+        { "id": "to-halls", "permanent": true, "text": { "fr": "Trouver l'entrée des Couloirs des morts.", "en": "Find the entrance to the Halls of the Dead." } }
+      ]
+    },
+    {
+      "id": "halls-of-the-dead", "group": "iles-acte4", "zones": ["G4_4_2"], "level": 47, "optional": true,
+      "name": { "fr": "Les Couloirs des morts", "en": "Halls of the Dead" },
+      "steps": [
+        { "id": "tawhoa", "permanent": true, "text": { "fr": "Réussir l'Épreuve de Tawhoa et choisir un tatouage.", "en": "Pass Tawhoa's Test and choose a tattoo." }, "reward": { "fr": "Au choix : +5 de Dextérité ou +5 % à la Résistance à la foudre", "en": "Choose: +5 to Dexterity or +5% to Lightning Resistance" } },
+        { "id": "tasalio", "permanent": true, "text": { "fr": "Réussir l'Épreuve de Tasalio et choisir un tatouage.", "en": "Pass Tasalio's Test and choose a tattoo." }, "reward": { "fr": "Au choix : +5 d'Intelligence ou +5 % à la Résistance au froid", "en": "Choose: +5 to Intelligence or +5% to Cold Resistance" } },
+        { "id": "ngamahu", "permanent": true, "text": { "fr": "Réussir l'Épreuve de Ngamahu et choisir un tatouage.", "en": "Pass Ngamahu's Test and choose a tattoo." }, "reward": { "fr": "Au choix : +5 de Force ou +5 % à la Résistance au feu", "en": "Choose: +5 to Strength or +5% to Fire Resistance" } },
+        { "id": "yama", "permanent": true, "text": { "fr": "Tuer Yama le Blanc, ramasser sa Pièce d'argent, puis prendre le portail plus loin dans la zone.", "en": "Kill Yama the White, pick up his Silver Coin, then take the portal further into the area." } }
+      ]
+    },
+    {
+      "id": "trial-of-the-ancestors", "group": "iles-acte4", "zones": ["G4_4_3"], "level": 51, "optional": true,
+      "name": { "fr": "L'Épreuve des Ancêtres", "en": "Trial of the Ancestors" },
+      "steps": [
+        { "id": "hinekora-tattoo", "permanent": true, "text": { "fr": "Donner la Pièce d'argent à Navali, puis utiliser le Tatouage d'Hinekora.", "en": "Give the Silver Coin to Navali, then use the Tattoo of Hinekora." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } }
+      ]
+    },
+    {
+      "id": "plunders-point", "group": "iles-acte4", "zones": ["G4_13"], "level": 53, "optional": true,
+      "name": { "fr": "Pointe du pillage", "en": "Plunder's Point" },
+      "steps": [
+        { "id": "map-pieces", "optional": true, "text": { "fr": "Donner les 4 Morceaux de Carte déchirée à Makoru pour ouvrir cette île.", "en": "Give the 4 Torn Map Pieces to Makoru to unlock this island." } },
+        { "id": "plunder", "optional": true, "text": { "fr": "Explorer l'île pour son butin.", "en": "Explore the island for its loot." } }
+      ]
+    },
+    {
+      "id": "kingsmarch-weapon", "zones": ["G4_town"], "town": true,
+      "name": { "fr": "Marcheroi", "en": "Kingsmarch" },
+      "steps": [
+        { "id": "weapon-pieces", "text": { "fr": "Après les îles, parler à l'Encapuchonné : 3 de leurs boss laissent une pièce de l'Arme.", "en": "After the islands, talk to The Hooded One: 3 of their bosses drop a Weapon Piece." } },
+        { "id": "to-arastas", "text": { "fr": "Parler à Makoru et embarquer pour Arastas.", "en": "Talk to Makoru and set sail for Arastas." } }
+      ]
+    },
+    {
+      "id": "arastas", "zones": ["G4_8a", "G4_8b"], "level": 52,
+      "name": { "fr": "Arastas", "en": "Arastas" },
+      "steps": [
+        { "id": "ambush", "text": { "fr": "Parler au missionnaire Lorandis, briser la barrière et survivre à l'embuscade.", "en": "Talk to Missionary Lorandis, break the barrier and survive the ambush." } },
+        { "id": "bells", "optional": true, "text": { "fr": "Faire sonner les cloches dorées de la ville.", "en": "Ring the Golden Bells around the city." }, "reward": { "fr": "Orbes royaux et orbes exaltés", "en": "Regal Orbs and Exalted Orbs" } },
+        { "id": "torvian", "text": { "fr": "Tuer Torvian, la Main du Sauveur, et rejoindre l'Excavation.", "en": "Kill Torvian, Hand of the Saviour, and reach The Excavation." } }
+      ]
+    },
+    {
+      "id": "excavation", "zones": ["G4_10"], "level": 52,
+      "name": { "fr": "L'Excavation", "en": "The Excavation" },
+      "steps": [
+        { "id": "benedictus", "text": { "fr": "Tuer Bénédictus, Premier héraut d'Utopie.", "en": "Kill Benedictus, First Herald of Utopia." } },
+        { "id": "excavated-site", "text": { "fr": "Entrer dans le Site excavé.", "en": "Enter the Excavated Site." } },
+        { "id": "rhodri-weapon", "inTown": true, "confirm": true, "text": { "fr": "À Marcheroi, parler à Rhodri, puis revenir à l'Excavation.", "en": "In Kingsmarch, talk to Rhodri, then return to The Excavation." } },
+        { "id": "weapon", "text": { "fr": "Regarder l'Encapuchonné reforger l'Arme, puis lui parler.", "en": "Watch The Hooded One reforge the Weapon, then talk to him." } }
+      ]
+    },
+    {
+      "id": "kingsmarch-rhodri", "zones": ["G4_town"], "town": true,
+      "name": { "fr": "Marcheroi", "en": "Kingsmarch" },
+      "steps": [
+        { "id": "rhodri", "text": { "fr": "Parler à Rhodri et embarquer pour Ngakanu.", "en": "Talk to Rhodri and set sail for Ngakanu." } }
+      ]
+    },
+    {
+      "id": "ngakanu", "zones": ["G4_11_1a", "G4_11_1b"], "level": 53,
+      "name": { "fr": "Ngakanu", "en": "Ngakanu" },
+      "steps": [
+        { "id": "to-heart", "text": { "fr": "Traverser le village jusqu'au Cœur de la Tribu.", "en": "Fight through the village to the Heart of the Tribe." } }
+      ]
+    },
+    {
+      "id": "heart-of-the-tribe", "zones": ["G4_11_2"], "level": 53,
+      "name": { "fr": "Cœur de la Tribu", "en": "Heart of the Tribe" },
+      "steps": [
+        { "id": "meeting-house", "optional": true, "confirm": true, "text": { "fr": "Avant le boss, améliorer son équipement à la Maison d'assemblée.", "en": "Before the boss, upgrade your gear at the Meeting House." } },
+        { "id": "tavakai", "text": { "fr": "Vaincre Tavakai, le Chef de tribu.", "en": "Defeat Tavakai, the Chieftain." } },
+        { "id": "tavakai-cure", "confirm": true, "text": { "fr": "Regarder l'Encapuchonné soigner Tavakai et Makoru, puis rentrer à Marcheroi.", "en": "Watch The Hooded One cure Tavakai and Makoru, then return to Kingsmarch." } }
+      ]
+    },
+    {
+      "id": "kingsmarch-end", "zones": ["G4_town"], "town": true,
+      "name": { "fr": "Marcheroi", "en": "Kingsmarch" },
+      "steps": [
+        { "id": "leftovers", "optional": true, "text": { "fr": "Parler à tout le monde pour ne laisser aucune récompense.", "en": "Talk to everyone so no reward is left behind." } },
+        { "id": "to-act-5", "text": { "fr": "Parler à l'Encapuchonné, puis embarquer avec Makoru vers l'acte 5.", "en": "Talk to The Hooded One, then set sail with Makoru to Act 5." } }
+      ]
+    }
+  ]
+}

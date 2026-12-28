@@ -76,9 +76,18 @@ impl Tail {
     }
 }
 
+/// `\\serveur\partage` : l'ouvrir ferait contacter une autre machine par Windows.
+fn is_network(path: &str) -> bool {
+    let mut start = path.chars().map(|c| c == '\\' || c == '/');
+    start.next() == Some(true) && start.next() == Some(true)
+}
+
 /// Vérifie l'emplacement donné, ou cherche aux emplacements habituels s'il est vide.
 pub fn locate(path: &str) -> Result<PathBuf, &'static str> {
     let path = path.trim().trim_matches('"');
+    if is_network(path) {
+        return Err("network");
+    }
     if !path.is_empty() {
         let path = Path::new(path);
         if !path.file_name().is_some_and(|n| n.eq_ignore_ascii_case(LOG_NAME)) {
@@ -153,5 +162,13 @@ mod tests {
         assert_eq!(locate(dir.join("passwords.txt").to_str().unwrap()), Err("wrong_file"));
         assert_eq!(locate(dir.join("x").join(LOG_NAME).to_str().unwrap()), Err("not_found"));
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn refuse_un_emplacement_reseau() {
+        for path in [r"\\serveur\partage\Client.txt", "//serveur/partage/Client.txt", r"\\?\UNC\s\p\Client.txt", r"\/s\p\Client.txt"] {
+            assert_eq!(locate(path), Err("network"), "{path}");
+        }
+        assert!(locate(r"C:\absent\Client.txt").is_err_and(|e| e != "network"));
     }
 }

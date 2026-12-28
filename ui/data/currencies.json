@@ -1,0 +1,76 @@
+{
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "sources": {
+    "poe2db-currency": "https://poe2db.tw/fr/Stackable_Currency",
+    "conquest-crafting": "https://conquestcapped.com/guides/fr/path-of-exile-2/crafting/",
+    "mmogah-crafting": "https://www.mmogah.com/fr/news/path-of-exile-2/poe-2-10-crafting-guide-beginner-basics"
+  },
+  "currencies": [
+    {
+      "id": "transmutation", "source": "poe2db-currency",
+      "names": {"fr": "Orbe de transmutation", "en": "Orb of Transmutation"},
+      "does": {"fr": "Rend magique un objet normal et lui donne un effet tiré au hasard.", "en": "Turns a normal item into a magic one and gives it one random effect."}
+    },
+    {
+      "id": "augmentation", "source": "poe2db-currency",
+      "names": {"fr": "Orbe d'augmentation", "en": "Orb of Augmentation"},
+      "does": {"fr": "Ajoute un effet au hasard à un objet magique, s'il lui reste de la place.", "en": "Adds one random effect to a magic item, if it still has room."}
+    },
+    {
+      "id": "regal", "source": "poe2db-currency",
+      "names": {"fr": "Orbe royal", "en": "Regal Orb"},
+      "does": {"fr": "Rend rare un objet magique et lui ajoute un effet au hasard.", "en": "Turns a magic item into a rare one and adds one random effect."}
+    },
+    {
+      "id": "alchemy", "source": "poe2db-currency", "confirm": true,
+      "names": {"fr": "Orbe d'alchimie", "en": "Orb of Alchemy"},
+      "does": {"fr": "Rend rare un objet normal ou magique, avec quatre effets tirés au hasard.", "en": "Turns a normal or magic item into a rare one with four random effects."}
+    },
+    {
+      "id": "exalted", "source": "poe2db-currency",
+      "names": {"fr": "Orbe exalté", "en": "Exalted Orb"},
+      "does": {"fr": "Ajoute un effet au hasard à un objet rare, s'il lui reste de la place.", "en": "Adds one random effect to a rare item, if it still has room."}
+    },
+    {
+      "id": "chaos", "source": "poe2db-currency",
+      "names": {"fr": "Orbe du chaos", "en": "Chaos Orb"},
+      "does": {"fr": "Retire un effet au hasard, puis en ajoute un autre au hasard. Vous pouvez perdre un bon effet.", "en": "Removes one random effect, then adds another random one. You can lose a good effect."}
+    },
+    {
+      "id": "annulment", "source": "poe2db-currency",
+      "names": {"fr": "Orbe d'annulation", "en": "Orb of Annulment"},
+      "does": {"fr": "Retire un effet au hasard. Vous pouvez perdre le meilleur.", "en": "Removes one random effect. You can lose the best one."}
+    },
+    {
+      "id": "divine", "source": "poe2db-currency",
+      "names": {"fr": "Orbe divin", "en": "Divine Orb"},
+      "does": {"fr": "Relance les valeurs chiffrées des effets. Les effets restent les mêmes, leurs nombres peuvent monter ou baisser.", "en": "Rerolls the numbers of the effects. The effects stay the same, but their values can go up or down."}
+    },
+    {
+      "id": "vaal", "source": "poe2db-currency",
+      "names": {"fr": "Orbe vaal", "en": "Vaal Orb"},
+      "does": {"fr": "Corrompt l'objet : le résultat est imprévisible, et l'objet est ensuite verrouillé.", "en": "Corrupts the item: the result is unpredictable, and the item is locked afterwards."}
+    },
+    {
+      "id": "artificer", "source": "poe2db-currency", "confirm": true,
+      "names": {"fr": "Orbe d'artificier", "en": "Artificer's Orb"},
+      "does": {"fr": "Ajoute une châsse à une arme ou à une armure qui peut en recevoir une.", "en": "Adds a socket to a weapon or armour that can take one."}
+    },
+    {
+      "id": "wisdom", "source": "poe2db-currency",
+      "names": {"fr": "Parchemin de sagesse", "en": "Scroll of Wisdom"},
+      "does": {"fr": "Identifie un objet : ses effets cachés deviennent visibles.", "en": "Identifies an item: its hidden effects become visible."}
+    },
+    {
+      "id": "whetstone", "source": "poe2db-currency", "confirm": true,
+      "names": {"fr": "Pierre à aiguiser de forgeron", "en": "Blacksmith's Whetstone"},
+      "does": {"fr": "Améliore la qualité d'une arme martiale.", "en": "Improves the quality of a martial weapon."}
+    },
+    {
+      "id": "scrap", "source": "poe2db-currency", "confirm": true,
+      "names": {"fr": "Ferraille d'armurier", "en": "Armourer's Scrap"},
+      "does": {"fr": "Améliore la qualité d'une armure.", "en": "Improves the quality of a piece of armour."}
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "act": 6,
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "stages": [
+    {
+      "id": "all-that-remains", "zones": ["G6_town"], "town": true,
+      "name": { "fr": "Tout ce qu'il reste", "en": "All That Remains" },
+      "steps": [
+        { "id": "hooded-start", "text": { "fr": "Parler à l'Encapuchonné, puis entrer dans l'Étendue corrompue.", "en": "Talk to The Hooded One, then enter the Corrupted Expanse." } }
+      ]
+    },
+    {
+      "id": "corrupted-expanse", "zones": ["G6_1"], "level": 61,
+      "name": { "fr": "Étendue corrompue", "en": "Corrupted Expanse" },
+      "steps": [
+        { "id": "hooded-expanse", "text": { "fr": "Trouver l'Encapuchonné et lui parler.", "en": "Find The Hooded One and talk to him." } },
+        { "id": "to-dreams", "text": { "fr": "Entrer dans l'un des trois rêves : Asala, Doryani ou Tavakai. L'ordre est libre.", "en": "Enter one of the three dreams: Asala, Doryani or Tavakai. Any order works." } }
+      ]
+    },
+    {
+      "id": "asalas-dream", "group": "reves-acte6", "zones": ["G6_2"], "level": 61,
+      "name": { "fr": "Le Rêve d'Asala", "en": "Asala's Dream" },
+      "steps": [
+        { "id": "asala-hooded", "text": { "fr": "Explorer le rêve et parler à l'Encapuchonné.", "en": "Explore the dream and talk to The Hooded One." } },
+        { "id": "kaladi", "optional": true, "confirm": true, "text": { "fr": "Trouver la rencontre « Serene Interloper » pour libérer Kaladi, la prêtresse.", "en": "Find the “Serene Interloper” encounter to free Kaladi, the priestess." } },
+        { "id": "asala-boss", "text": { "fr": "Vaincre Asala, la Sekhema divine. Elle inflige surtout des dégâts de froid.", "en": "Defeat Asala, the Divine Sekhema. She deals mostly cold damage." } },
+        { "id": "asala-cocoon", "text": { "fr": "Ouvrir le Cocon et parler à Asala.", "en": "Open the Cocoon and talk to Asala." } }
+      ]
+    },
+    {
+      "id": "doryanis-dream", "group": "reves-acte6", "zones": ["G6_3"], "level": 61,
+      "name": { "fr": "Le Rêve de Doryani", "en": "Doryani's Dream" },
+      "steps": [
+        { "id": "doryani-hooded", "text": { "fr": "Explorer le rêve et parler à l'Encapuchonné.", "en": "Explore the dream and talk to The Hooded One." } },
+        { "id": "doryani-boss", "text": { "fr": "Vaincre Doryani, le Prodigium. Il inflige des dégâts de foudre et de feu.", "en": "Defeat Doryani, the Prodigium. He deals lightning and fire damage." } },
+        { "id": "doryani-cocoon", "text": { "fr": "Ouvrir le Cocon et parler à Doryani.", "en": "Open the Cocoon and talk to Doryani." } }
+      ]
+    },
+    {
+      "id": "tavakais-dream", "group": "reves-acte6", "zones": ["G6_4"], "level": 61,
+      "name": { "fr": "Le Rêve de Tavakai", "en": "Tavakai's Dream" },
+      "steps": [
+        { "id": "tavakai-hooded", "text": { "fr": "Explorer le rêve et parler à l'Encapuchonné.", "en": "Explore the dream and talk to The Hooded One." } },
+        { "id": "tavakai-boss", "text": { "fr": "Vaincre Tavakai, le Ngakuramakoi. Il inflige surtout des dégâts physiques.", "en": "Defeat Tavakai, the Ngakuramakoi. He deals mostly physical damage." } },
+        { "id": "tavakai-cocoon", "text": { "fr": "Ouvrir le Cocon et parler à Tavakai.", "en": "Open the Cocoon and talk to Tavakai." } }
+      ]
+    },
+    {
+      "id": "corrupted-expanse-return", "zones": ["G6_1"], "level": 61,
+      "name": { "fr": "Étendue corrompue (retour)", "en": "Corrupted Expanse (return)" },
+      "steps": [
+        { "id": "to-orianas-dream", "text": { "fr": "Les trois rêves finis, parler à l'Encapuchonné, puis entrer dans le Rêve d'Oriana.", "en": "Once all three dreams are done, talk to The Hooded One, then enter Oriana's Dream." } }
+      ]
+    },
+    {
+      "id": "orianas-dream", "zones": ["G6_5"], "level": 63,
+      "name": { "fr": "Le Rêve d'Oriana", "en": "Oriana's Dream" },
+      "steps": [
+        { "id": "find-oriana", "text": { "fr": "Trouver Oriana, lui parler et l'écouter.", "en": "Find Oriana, talk to her and listen to her." } },
+        { "id": "oriana-boss", "text": { "fr": "Vaincre Oriana, la Fracturée.", "en": "Defeat Oriana, the Fractured." } },
+        { "id": "oriana-book", "permanent": true, "text": { "fr": "Ramasser et utiliser le Livre de Spécialisation.", "en": "Pick up and use the Book of Specialisation." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "to-domain", "text": { "fr": "Entrer dans le Domaine de la Bête.", "en": "Enter the Domain of the Beast." } }
+      ]
+    },
+    {
+      "id": "domain-of-the-beast", "zones": ["G6_6_1"], "level": 64,
+      "name": { "fr": "Le Domaine de la Bête", "en": "Domain of the Beast" },
+      "steps": [
+        { "id": "essences", "optional": true, "text": { "fr": "Récupérer les Essences en chemin : elles améliorent l'équipement.", "en": "Collect the Essences on the way: they improve your gear." } },
+        { "id": "to-nexus", "text": { "fr": "Trouver l'entrée du Nexus du Cauchemar. Aucun boss obligatoire ici.", "en": "Find the entrance to the Nexus of Nightmare. No required boss here." } }
+      ]
+    },
+    {
+      "id": "nexus-of-nightmare", "zones": ["G6_6_2"], "level": 64,
+      "name": { "fr": "Le Nexus du Cauchemar", "en": "Nexus of Nightmare" },
+      "steps": [
+        { "id": "the-beast", "text": { "fr": "Vaincre la Bête. Elle a trois formes : feu, froid et foudre s'ajoutent dès la deuxième.", "en": "Defeat The Beast. It has three forms: fire, cold and lightning join in from the second." } },
+        { "id": "doryani-after-beast", "text": { "fr": "Assister à la scène de l'Encapuchonné, puis parler à Doryani.", "en": "Watch the scene with The Hooded One, then talk to Doryani." } },
+        { "id": "to-ziggurat", "text": { "fr": "Rejoindre le Refuge de la Ziggourat avec la Carte du Monde.", "en": "Travel to The Ziggurat Refuge using the World Map." } }
+      ]
+    },
+    {
+      "id": "ziggurat-refuge-end", "zones": ["G_Endgame_Town"], "town": true,
+      "name": { "fr": "Le Refuge de la Ziggourat", "en": "The Ziggurat Refuge" },
+      "steps": [
+        { "id": "doryani-book", "permanent": true, "text": { "fr": "Parler à Doryani, puis utiliser le Livre de Spécialisation qu'il donne.", "en": "Talk to Doryani, then use the Book of Specialisation he gives you." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "campaign-done", "text": { "fr": "Campagne finie : passer aux cartes avec Doryani. MasterExile ne couvre pas encore l'après-campagne.", "en": "Campaign complete: move on to maps with Doryani. MasterExile does not cover the endgame yet." } }
+      ]
+    }
+  ]
+}
