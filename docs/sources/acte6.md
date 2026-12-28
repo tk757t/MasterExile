@@ -1,5 +1,7 @@
 # Sources de l'acte 6
 
+Vérifié par un deuxième agent le 28 décembre 2026, sur des pages web seulement, souvent lues en copie enregistrée et par résumé automatique. Contrôlé : ordre des étapes, boss, lieux, facultatif ou obligatoire, bonus, niveaux, 9 identifiants de zone, noms français des zones et des quêtes, trajet depuis l'acte 5 (la scène après Lumérius mène à Tout ce qu'il reste). Corrigé : « tuer » Serene Interloper n'était écrit nulle part ; Tavakai inflige surtout des dégâts physiques (ConquestCapped, Overgear) ; le second livre vient bien de Doryani, `confirm` retiré. Non contrôlé : rien en jeu, la façon de libérer Kaladi, l'effet exact des Essences.
+
 Les textes de `ui/data/act6.json` sont écrits pour MasterExile. Seuls des faits viennent de ces pages, consultées le 28 décembre 2026, souvent dans une copie enregistrée plus tôt dont la date est indiquée. Seule poexile.com dit s'appuyer sur les fichiers de la 1.0.1, en précisant que sa route n'a pas encore été parcourue en jeu. Rien n'a été vérifié en jeu par MasterExile.
 
 | Source | Date | Utilisée pour |
@@ -43,14 +45,13 @@ poexile.com, ConquestCapped et Overgear disent que les trois rêves se font dans
 
 ## Désaccords entre les sources
 
-- **Second Livre de Spécialisation** : donné par Doryani au Refuge de la Ziggourat selon poexile.com, ConquestCapped et Overgear. La page française de l'acte 6 de PoE2DB rattache les 2 points au Nexus du Cauchemar, et poexile.com signale que des guides le font tomber de la Bête. pathofexile2guide.com cite Doryani, à confirmer. MasterExile suit Doryani.
+- **Second Livre de Spécialisation** : tranché, Doryani le donne au Refuge de la Ziggourat. Les étapes 7 et 9 de la quête suivante du jeu, [Legacy of the Precursors](https://poe2db.tw/fr/Legacy_of_the_Precursors), disent « Prenez le Livre de Spécialisation que vous offre Doryani », puis de l'utiliser. poexile.com, ConquestCapped, Overgear et [allthings.how](https://allthings.how/path-of-exile-2-the-beast/) concordent. Autres versions : la page française de l'acte 6 de PoE2DB rattache les 2 points au Nexus du Cauchemar, timesaver.gg et [gamingcy.com](https://gamingcy.com/blog/poe-2-act-5-act-6-walkthrough) disent de vérifier aussi l'inventaire après la Bête.
 - **Page des récompenses de poexile.com** : elle compte 4 points pour l'acte 6 sans les détailler ; la page de campagne du même site les détaille.
 
 ## À confirmer en jeu
 
-Marqués `confirm` :
-- **Second Livre de Spécialisation** : qui le donne, et où.
-- **Kaladi** : seul Overgear dit que tuer Serene Interloper la libère ; ConquestCapped dit seulement que la libérer est facultatif. Aucun nom français trouvé pour Serene Interloper, gardé en anglais.
+Marqué `confirm` :
+- **Kaladi** : PoE2DB montre « Serene Interloper » comme une rencontre du Rêve d'Asala, dont l'état terminé est « Kaladi, the Water Priestess », libre. ConquestCapped et Overgear confirment qu'elle y est libérée et que c'est facultatif. Aucune source lue ne dit comment, ni qu'il faut tuer quelque chose. Les deux noms restent en anglais sur la page française de PoE2DB.
 
 ## Hors du guide
 
