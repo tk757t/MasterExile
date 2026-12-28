@@ -3,17 +3,21 @@
 //! MasterExile affiche des informations par-dessus le jeu, rien d'autre :
 //! aucune touche envoyée, aucun accès à la mémoire ou aux fichiers du jeu,
 //! hormis la lecture facultative de son journal (voir `log.rs`).
+//! Le presse-papiers est lu une fois par appui sur un raccourci (voir `clipboard.rs`).
 
+mod clipboard;
 mod log;
+mod shortcuts;
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use serde_json::json;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Emitter, LogicalSize, Manager, State, WebviewWindow};
-use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+use tauri_plugin_global_shortcut::ShortcutState;
 use tauri_plugin_window_state::StateFlags;
 
 const POLL: Duration = Duration::from_secs(1);
@@ -90,35 +94,39 @@ fn stop_tracking(state: State<App>) {
     state.tracking.fetch_add(1, Ordering::SeqCst);
 }
 
-fn register_shortcuts(app: &AppHandle) -> tauri::Result<()> {
-    let mods = Some(Modifiers::CONTROL | Modifiers::SHIFT);
-    let show = Shortcut::new(mods, Code::KeyG);
-    let lock = Shortcut::new(mods, Code::KeyL);
-    let previous = Shortcut::new(mods, Code::ArrowLeft);
-    let next = Shortcut::new(mods, Code::ArrowRight);
-    app.plugin(
-        tauri_plugin_global_shortcut::Builder::new()
-            .with_handler(move |app, shortcut, event| {
-                if event.state() != ShortcutState::Pressed {
-                    return;
-                }
-                if *shortcut == show {
-                    toggle_visible(app);
-                } else if *shortcut == lock {
-                    toggle_lock(app);
-                } else {
-                    let _ = app.emit("step", if *shortcut == next { 1 } else { -1 });
-                }
-            })
-            .build(),
-    )?;
-    for shortcut in [show, lock, previous, next] {
-        // Déjà pris par un autre logiciel : l'overlay reste utilisable à la souris et par son icône.
-        if let Err(error) = app.global_shortcut().register(shortcut) {
-            eprintln!("raccourci indisponible : {error}");
+fn on_shortcut(app: &AppHandle, action: &str) {
+    match action {
+        "toggle" => toggle_visible(app),
+        "lock" => toggle_lock(app),
+        "item" => {
+            // Une seule lecture, ici, à la demande du joueur.
+            let payload = match clipboard::read_item() {
+                Ok(text) => json!({ "text": text }),
+                Err(reason) => json!({ "error": reason }),
+            };
+            if let Some(w) = window(app) {
+                let _ = w.show();
+            }
+            let _ = app.emit("item", payload);
         }
+        "previous" => drop(app.emit("step", -1)),
+        "next" => drop(app.emit("step", 1)),
+        "check" => drop(app.emit("check", ())),
+        _ => {}
     }
-    Ok(())
+}
+
+/// Garde l'exemple affiché, sur clic du joueur. Le fichier reste sur son ordinateur.
+#[tauri::command]
+fn save_example(app: AppHandle, text: String) -> Result<String, &'static str> {
+    if text.len() > clipboard::MAX_CHARS * 4 || !clipboard::looks_like_item(&text) {
+        return Err("not_item");
+    }
+    let folder = app.path().app_data_dir().map_err(|_| "other")?.join("exemples");
+    std::fs::create_dir_all(&folder).map_err(|_| "other")?;
+    let time = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    std::fs::write(folder.join(format!("objet-{time}.txt")), text).map_err(|_| "other")?;
+    Ok(folder.display().to_string())
 }
 
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
@@ -149,10 +157,29 @@ fn main() {
             }
         }))
         .plugin(tauri_plugin_window_state::Builder::new().with_state_flags(StateFlags::POSITION).build())
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, shortcut, event| {
+                    if event.state() == ShortcutState::Pressed {
+                        if let Some(action) = shortcuts::action(app, shortcut) {
+                            on_shortcut(app, action);
+                        }
+                    }
+                })
+                .build(),
+        )
         .manage(App::default())
-        .invoke_handler(tauri::generate_handler![set_locked, hide, fit, start_tracking, stop_tracking])
+        .manage(shortcuts::Active::default())
+        .invoke_handler(tauri::generate_handler![
+            set_locked,
+            hide,
+            fit,
+            start_tracking,
+            stop_tracking,
+            save_example,
+            shortcuts::set_shortcuts
+        ])
         .setup(|app| {
-            register_shortcuts(app.handle())?;
             build_tray(app.handle())?;
             Ok(())
         })
