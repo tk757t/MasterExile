@@ -174,7 +174,7 @@
       "id": "black-chambers", "zones": ["G3_17"], "level": 45,
       "name": { "fr": "Les Chambres noires", "en": "The Black Chambers" },
       "steps": [
-        { "id": "doryani-machine", "confirm": true, "text": { "fr": "Vaincre Doryani, Thaumaturge royal, puis sa machine de guerre.", "en": "Defeat Doryani, Royal Thaumaturge, then his war machine." } },
+        { "id": "doryani-machine", "text": { "fr": "Vaincre Doryani, Thaumaturge royal, puis sa machine de guerre.", "en": "Defeat Doryani, Royal Thaumaturge, then his war machine." } },
         { "id": "back-ziggurat", "text": { "fr": "Revenir au campement.", "en": "Return to town." } }
       ]
     },

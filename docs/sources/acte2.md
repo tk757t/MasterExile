@@ -5,7 +5,7 @@ Vérifié par un deuxième agent le 28 décembre 2026 : les 50 objectifs ont ét
 - **Contrôlé** : ordre, boss, lieux, récompenses, bonus, niveaux et noms français des zones et des boss. Sources ajoutées : [PathofExile.gg, acte 2](https://pathofexile.gg/path-of-exile-2-act-2-walkthrough/) (1.0), [Exile Companion, acte 2](https://exilecompanion.com/poe2-campaign-guide/act-2) (décembre 2026), [Overgear](https://overgear.com/guides/poe-2/act-2-walkthrough/) (1.0), [AllThings.How, Puits des Âmes](https://allthings.how/path-of-exile-2-well-of-souls/) (24 décembre 2026).
 - **Corrigé** : au Puits des Âmes, on parle à la créature, on ne la tue pas. Noms anglais « Shrine of Bones » et « Shifting Vases » repris de PoE2DB.
 - **Ajouté en `confirm`** : récompense de l'Autel d'ossements, récompense du Tombeau doré, endroit où sonner le Cor.
-- **Non contrôlé** : les identifiants, sauf `G2_3` (et `G2_3a`, `G2_3s`), `G2_4_3`, `G2_6` et `Abyss_Hub`, relus et exacts. Les autres n'ont pas été relus, faute de lectures disponibles.
+- **Non contrôlé** : les identifiants, sauf `G2_3` (et `G2_3a`, `G2_3s`), `G2_4_3`, `G2_6`, `G2_12`, `Abyss_Intro` et `Abyss_Hub`, relus et exacts. Les autres n'ont pas été relus, faute de lectures disponibles ; la page de `G2_13` a été ouverte sans que la ligne « Id » apparaisse.
 
 Pages consultées le 28 décembre 2026, parfois dans une copie en cache plus ancienne. Les textes sont écrits pour MasterExile. Rien n'a été vérifié en jeu.
 
