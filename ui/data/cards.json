@@ -9,7 +9,35 @@
     "metaroad-defences": "https://metaroad.gg/poe2/walkthroughs/poe2-defences-explained",
     "conquest-crafting": "https://conquestcapped.com/guides/fr/path-of-exile-2/crafting/",
     "poexile-rewards": "https://poexile.com/campaign/rewards/",
-    "conquest-permanent": "https://conquestcapped.com/guides/path-of-exile-2/permanent-stats/"
+    "conquest-permanent": "https://conquestcapped.com/guides/path-of-exile-2/permanent-stats/",
+    "dving-flasks": "https://dving.net/guides/poe-2-charms-flasks-guide",
+    "conquest-beginner": "https://conquestcapped.com/guides/fr/path-of-exile-2/poe-2-beginner-guide/",
+    "factory-defences": "https://guides-factory.com/guides/poe2-defences-guide",
+    "factory-passives": "https://guides-factory.com/guides/poe2-passive-tree-guide",
+    "mobalytics-dodge": "https://mobalytics.gg/poe-2/guides/dodge-roll-mechanic",
+    "factory-beginner": "https://guides-factory.com/guides/poe2-beginner-guide",
+    "poe2db-keywords": "https://poe2db.tw/fr/Keywords",
+    "metaroad-ailments": "https://metaroad.gg/poe2/walkthroughs/poe2-ailments-explained",
+    "poe2db-charms": "https://poe2db.tw/fr/Charms",
+    "metaroad-spirit": "https://metaroad.gg/poe2/walkthroughs/poe2-spirit-and-weapon-sets",
+    "factory-gems": "https://guides-factory.com/guides/poe2-skill-gems-guide",
+    "gamingcy-beginner": "https://gamingcy.com/blog/poe-2-beginner-guide",
+    "factory-currency": "https://guides-factory.com/guides/poe2-currency-guide",
+    "poe2db-currency": "https://poe2db.tw/fr/Stackable_Currency",
+    "rankedboost-ascendancy": "https://rankedboost.com/path-of-exile-2/ascendancy/",
+    "gamesgg-trials": "https://games.gg/path-of-exile-2/guides/path-of-exile-2-ascendancy-trials-all-8-points/",
+    "allthings-ascendancy": "https://allthings.how/path-of-exile-2-ascendancy-points/",
+    "gamesgg-minions": "https://games.gg/path-of-exile-2/guides/path-of-exile-2-best-minion-builds-1-0-tier-list/",
+    "conquest-weapons": "https://conquestcapped.com/guides/path-of-exile-2/best-leveling-weapons/",
+    "leprestore-gold": "https://leprestore.com/guides/poe-2/poe-2-gold-fast-1-0/",
+    "gamesgg-salvage": "https://games.gg/path-of-exile-2/guides/path-of-exile-2-salvage-bench-how-to-salvage-and-disenchant-items/",
+    "conquest-bases": "https://conquestcapped.com/guides/path-of-exile-2/item-bases/",
+    "allthings-mods": "https://allthings.how/path-of-exile-2-item-level-modifier-tiers/",
+    "rankedboost-dps": "https://rankedboost.com/path-of-exile-2/calculator/weapon-dps/",
+    "conquest-leveling": "https://conquestcapped.com/guides/fr/path-of-exile-2/best-leveling-gear/",
+    "gameriv-charms": "https://gameriv.com/path-of-exile-2-unlock-six-charm-slots/",
+    "mobalytics-runes": "https://mobalytics.gg/poe-2/guides/runes-sockets",
+    "allthings-corrupted": "https://allthings.how/path-of-exile-2-corrupted-items/"
   },
   "cards": [
     {
@@ -180,6 +208,1630 @@
       },
       "see": [
         "resistances"
+      ]
+    },
+    {
+      "id": "flasks",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-defences",
+        "dving-flasks",
+        "conquest-beginner"
+      ],
+      "title": {
+        "fr": "Vie, mana et flacons",
+        "en": "Life, mana and flasks"
+      },
+      "what": {
+        "fr": "La vie encaisse les dégâts, le mana paie vos aptitudes. Vous portez deux flacons, un pour chaque réserve. Boire dépense des charges, jamais le flacon.",
+        "en": "Life absorbs damage and mana pays for your skills. You carry two flasks, one for each pool. Drinking spends charges, never the flask."
+      },
+      "when": {
+        "fr": "Dès la première zone, puis chaque fois qu'un flacon d'un niveau supérieur tombe ou apparaît chez un marchand.",
+        "en": "From the first area, then whenever a higher-level flask drops or shows up at a vendor."
+      },
+      "mistake": {
+        "fr": "Appuyer deux fois de suite. La seconde gorgée attend la fin de la première : elle ne soigne pas plus vite et dépense d'autres charges.",
+        "en": "Pressing twice in a row. The second drink waits for the first to end: it does not heal faster and spends more charges."
+      },
+      "steps": [
+        {
+          "fr": "Buvez juste après un gros coup : le soin s'étale sur quelques secondes.",
+          "en": "Drink right after a big hit: the healing is spread over a few seconds."
+        },
+        {
+          "fr": "Rechargez vos flacons en tuant des ennemis, à un point de contrôle ou au Puits d'une ville.",
+          "en": "Refill your flasks by killing enemies, at a checkpoint or at a town's Well."
+        },
+        {
+          "fr": "Remplacez-les pendant la campagne : un flacon du début rend trop peu de vie ensuite.",
+          "en": "Replace them during the campaign: an early flask gives back too little life later."
+        }
+      ],
+      "details": {
+        "fr": "Une gorgée coûte 10 charges sur 60 à 75. Le premier flacon de vie rend 50 de vie en 3 s ; celui du niveau 30 en rend 450 en 4 s.",
+        "en": "A drink costs 10 charges out of 60 to 75. The first life flask restores 50 life over 3 s; the level 30 one restores 450 over 4 s."
+      },
+      "see": [
+        "charms",
+        "checkpoints",
+        "quality"
+      ]
+    },
+    {
+      "id": "energy-shield-use",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-defences",
+        "factory-defences"
+      ],
+      "title": {
+        "fr": "Jouer avec un bouclier d'énergie",
+        "en": "Playing with energy shield"
+      },
+      "what": {
+        "fr": "Ce bouclier encaisse les dégâts avant votre vie. Il se recharge tout seul si vous ne perdez plus de bouclier pendant quelques secondes.",
+        "en": "This shield takes damage before your life. It recharges on its own once you stop losing shield for a few seconds."
+      },
+      "when": {
+        "fr": "Si votre équipement en donne beaucoup, ce qui est courant avec des objets demandant de l'Intelligence.",
+        "en": "If your gear gives a lot of it, which is common with items that require Intelligence."
+      },
+      "mistake": {
+        "fr": "Se croire à l'abri du poison et du saignement. Ils traversent le bouclier et entament directement la vie.",
+        "en": "Feeling safe from poison and bleeding. They go through the shield and hit your life directly."
+      },
+      "steps": [
+        {
+          "fr": "Quand le bouclier est vide, éloignez-vous et évitez les coups le temps qu'il revienne.",
+          "en": "When the shield is empty, step back and avoid hits until it returns."
+        },
+        {
+          "fr": "Gardez aussi de la vie : à zéro, vous mourez.",
+          "en": "Keep some life as well: at zero, you die."
+        }
+      ],
+      "details": {
+        "fr": "La recharge démarre après 4 secondes sans perte, puis rend 12,5 % du bouclier par seconde. Les dégâts de chaos lui retirent deux fois plus de points.",
+        "en": "Recharge starts after 4 seconds without loss, then restores 12.5% of the shield per second. Chaos damage removes twice as much of it."
+      },
+      "see": [
+        "armour-evasion",
+        "damage-over-time",
+        "armour-bases"
+      ]
+    },
+    {
+      "id": "armour-evasion",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-defences",
+        "factory-defences",
+        "factory-passives"
+      ],
+      "title": {
+        "fr": "Armure ou évasion ?",
+        "en": "Armour or evasion?"
+      },
+      "what": {
+        "fr": "L'armure réduit les dégâts physiques des coups reçus. L'évasion donne une chance de ne pas être touché du tout. Ce sont deux façons de survivre.",
+        "en": "Armour reduces physical damage from hits. Evasion gives a chance of not being hit at all. These are two ways to survive."
+      },
+      "when": {
+        "fr": "Quand vous comparez deux pièces d'armure ou choisissez vos talents de défense.",
+        "en": "When you compare two armour pieces or choose defensive passives."
+      },
+      "mistake": {
+        "fr": "Répartir ses points entre toutes les défenses. Chacune reste alors faible. Choisissez-en une principale, celle que votre équipement donne déjà.",
+        "en": "Splitting your points between every defence. Each one then stays weak. Pick a main one, the one your gear already gives."
+      },
+      "steps": [
+        {
+          "fr": "Avec de l'armure, méfiez-vous des coups énormes : elle protège mieux des petits.",
+          "en": "With armour, beware of huge hits: it protects better against small ones."
+        },
+        {
+          "fr": "Avec de l'évasion, gardez assez de vie : un coup qui passe fait tous ses dégâts.",
+          "en": "With evasion, keep enough life: a hit that lands deals its full damage."
+        },
+        {
+          "fr": "Dans les deux cas, montez vos résistances contre le feu, le froid et la foudre.",
+          "en": "Either way, raise your resistances against fire, cold and lightning."
+        }
+      ],
+      "details": {
+        "fr": "L'évasion plafonne à 95 %, la réduction de l'armure à 90 %. L'armure ne réduit pas les dégâts sur la durée.",
+        "en": "Evasion caps at 95%, armour's reduction at 90%. Armour does not reduce damage over time."
+      },
+      "see": [
+        "energy-shield-use",
+        "armour-bases",
+        "resistances"
+      ]
+    },
+    {
+      "id": "dodge-roll",
+      "category": "mechanic",
+      "sources": [
+        "mobalytics-dodge",
+        "factory-defences",
+        "factory-beginner",
+        "factory-mistakes"
+      ],
+      "title": {
+        "fr": "La roulade et le sprint",
+        "en": "Dodge roll and sprint"
+      },
+      "what": {
+        "fr": "La roulade évite les projectiles et les coups directs pendant sa première moitié. Garder la touche enfoncée fait ensuite courir le personnage.",
+        "en": "The dodge roll avoids projectiles and direct strikes during its first half. Holding the key then makes your character sprint."
+      },
+      "when": {
+        "fr": "Face à un ennemi qui prépare un gros coup, surtout un boss. Le sprint sert plutôt à traverser une zone calme.",
+        "en": "Against an enemy winding up a big hit, especially a boss. Sprinting is rather for crossing a quiet area."
+      },
+      "mistake": {
+        "fr": "Courir au milieu des ennemis : un coup reçu pendant le sprint vous jette à terre. Marchez ou roulez dès que le combat approche.",
+        "en": "Sprinting among enemies: a hit taken while sprinting knocks you down. Walk or roll as soon as a fight is near."
+      },
+      "steps": [
+        {
+          "fr": "Attendez que le coup parte, puis roulez : trop tôt, la fin de la roulade ne protège plus.",
+          "en": "Wait for the blow to start, then roll: too early, and the end of the roll no longer protects you."
+        },
+        {
+          "fr": "Contre une attaque de zone ou un sol dangereux, sortez de la zone : la roulade ne l'annule pas.",
+          "en": "Against an area attack or dangerous ground, leave the area: the roll does not cancel it."
+        }
+      ],
+      "details": {
+        "fr": "Par défaut, la roulade parcourt 3,7 mètres, sans coût ni temps de recharge. Le sprint augmente la vitesse de 50 %.",
+        "en": "By default, the roll covers 3.7 metres, with no cost or cooldown. Sprinting increases speed by 50%."
+      },
+      "see": [
+        "stun",
+        "boots",
+        "death"
+      ]
+    },
+    {
+      "id": "stun",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-defences",
+        "factory-defences",
+        "poe2db-keywords"
+      ],
+      "title": {
+        "fr": "L'étourdissement",
+        "en": "Stun"
+      },
+      "what": {
+        "fr": "Un coup assez fort interrompt votre action un court instant. Vos propres coups peuvent faire de même, et remplir une barre qui immobilise l'ennemi plusieurs secondes.",
+        "en": "A strong enough hit briefly interrupts your action. Your own hits can do the same, and fill a bar that locks the enemy for several seconds."
+      },
+      "when": {
+        "fr": "Si vos actions sont souvent coupées en plein combat, ou quand la barre d'un boss est presque pleine.",
+        "en": "If your actions are often cut short in a fight, or when a boss's bar is almost full."
+      },
+      "mistake": {
+        "fr": "Croire que bloquer protège de l'étourdissement. Un coup bloqué ne fait pas de dégâts, mais il peut encore vous étourdir.",
+        "en": "Thinking that blocking protects from stun. A blocked hit deals no damage, but it can still stun you."
+      },
+      "steps": [
+        {
+          "fr": "Augmentez votre vie : votre seuil d'étourdissement de départ lui est égal.",
+          "en": "Raise your life: your base stun threshold is equal to it."
+        },
+        {
+          "fr": "Un Charme de pierre se déclenche seul quand vous êtes étourdi et empêche le suivant un court moment.",
+          "en": "A Stone Charm triggers on its own when you are stunned and prevents another stun for a short time."
+        }
+      ],
+      "details": {
+        "fr": "Un coup égal ou supérieur à votre seuil étourdit à coup sûr. La version longue s'appelle « étourdissement massif ».",
+        "en": "A hit equal to or above your threshold always stuns. The long version is called \"heavy stun\"."
+      },
+      "see": [
+        "dodge-roll",
+        "charms"
+      ]
+    },
+    {
+      "id": "ailments",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-ailments",
+        "metaroad-defences",
+        "poe2db-charms"
+      ],
+      "title": {
+        "fr": "Les altérations",
+        "en": "Ailments"
+      },
+      "what": {
+        "fr": "Certains coups laissent un effet néfaste : brûlure, ralentissement, gel, saignement, poison… On les appelle des altérations. Vous pouvez aussi les infliger.",
+        "en": "Some hits leave a harmful effect: burning, slowing, freezing, bleeding, poison... These are called ailments. You can inflict them too."
+      },
+      "when": {
+        "fr": "Quand votre vie baisse alors que rien ne vous frappe, ou quand votre personnage ne répond plus.",
+        "en": "When your life drops while nothing is hitting you, or when your character stops responding."
+      },
+      "mistake": {
+        "fr": "Penser que des dégâts suffisent à tout infliger. Le saignement et le poison demandent une ligne qui donne une chance de les causer.",
+        "en": "Thinking damage alone inflicts them all. Bleeding and poison need a line that gives a chance to cause them."
+      },
+      "steps": [
+        {
+          "fr": "Repérez le type de dégâts en cause : feu, froid, foudre, physique ou chaos.",
+          "en": "Find the damage type behind it: fire, cold, lightning, physical or chaos."
+        },
+        {
+          "fr": "Équipez un charme contre celle qui vous gêne souvent.",
+          "en": "Equip a charm against the one that often bothers you."
+        },
+        {
+          "fr": "Augmentez votre vie : les altérations de feu, de froid et de foudre prennent alors moins facilement.",
+          "en": "Raise your life: fire, cold and lightning ailments then take hold less easily."
+        }
+      ],
+      "details": {
+        "fr": "Votre seuil d'altération élémentaire vaut la moitié de votre vie maximale par défaut.",
+        "en": "Your elemental ailment threshold is half your maximum life by default."
+      },
+      "see": [
+        "damage-over-time",
+        "chill-freeze-shock",
+        "charms"
+      ]
+    },
+    {
+      "id": "damage-over-time",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-ailments",
+        "metaroad-defences",
+        "poe2db-charms",
+        "mobalytics-dodge"
+      ],
+      "title": {
+        "fr": "Embrasement, saignement et poison",
+        "en": "Ignite, bleeding and poison"
+      },
+      "what": {
+        "fr": "Ces trois altérations retirent de la vie pendant plusieurs secondes après le coup. L'embrasement vient du feu, le saignement du physique, le poison du chaos.",
+        "en": "These three ailments take life away for several seconds after the hit. Ignite comes from fire, bleeding from physical damage, poison from chaos."
+      },
+      "when": {
+        "fr": "Quand vous continuez à perdre de la vie après vous être éloigné du combat.",
+        "en": "When you keep losing life after stepping away from the fight."
+      },
+      "mistake": {
+        "fr": "Faire une roulade pour s'en débarrasser. Elle évite des coups, pas un effet déjà posé sur vous.",
+        "en": "Rolling to get rid of them. A roll avoids hits, not an effect that is already on you."
+      },
+      "steps": [
+        {
+          "fr": "Buvez votre flacon de vie pour compenser la perte.",
+          "en": "Drink your life flask to make up for the loss."
+        },
+        {
+          "fr": "Contre l'embrasement : Charme d'extinction. Saignement : Charme de cicatrisation. Poison : Charme antidote.",
+          "en": "Against ignite: Dousing Charm. Bleeding: Staunching Charm. Poison: Antidote Charm."
+        }
+      ],
+      "details": {
+        "fr": "Durée de base en 1.0 : embrasement 5 s, poison 4 s, saignement 5 s sur vous et 8 s sur les monstres. Saignement et poison ignorent le bouclier d'énergie.",
+        "en": "Base duration in 1.0: ignite 5 s, poison 4 s, bleeding 5 s on you and 8 s on monsters. Bleeding and poison bypass energy shield."
+      },
+      "see": [
+        "ailments",
+        "energy-shield-use",
+        "flasks"
+      ]
+    },
+    {
+      "id": "chill-freeze-shock",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-ailments",
+        "poe2db-keywords",
+        "poe2db-charms"
+      ],
+      "title": {
+        "fr": "Frigorification, gel et électrocution",
+        "en": "Chill, freeze and shock"
+      },
+      "what": {
+        "fr": "Le froid peut ralentir (frigorification), puis immobiliser (gel). La foudre peut électrocuter : la cible subit alors plus de dégâts.",
+        "en": "Cold can slow (chill), then immobilise (freeze). Lightning can shock: the target then takes more damage."
+      },
+      "when": {
+        "fr": "Face à des ennemis de froid ou de foudre, ou si vous utilisez vous-même ces éléments.",
+        "en": "Against cold or lightning enemies, or if you use these elements yourself."
+      },
+      "mistake": {
+        "fr": "Confondre électrocution et foudroiement. L'électrocution augmente les dégâts subis ; le foudroiement bloque les actions et vient d'aptitudes précises.",
+        "en": "Mixing up shock and electrocute. Shock increases damage taken; electrocute stops actions and comes from specific skills."
+      },
+      "steps": [
+        {
+          "fr": "Contre le gel : Charme de dégel. Contre l'électrocution : Charme paratonnerre.",
+          "en": "Against freeze: Thawing Charm. Against shock: Grounding Charm."
+        },
+        {
+          "fr": "Contre un boss, continuez à frapper avec le froid : le gel se prépare coup après coup.",
+          "en": "Against a boss, keep hitting with cold: freeze builds up hit after hit."
+        }
+      ],
+      "details": {
+        "fr": "Frigorification : 30 à 50 % de ralentissement, 2 s sur vous. Gel : 4 s. Électrocution : 20 % de dégâts subis en plus, 4 s sur vous.",
+        "en": "Chill: 30 to 50% slow, 2 s on you. Freeze: 4 s. Shock: 20% increased damage taken, 4 s on you."
+      },
+      "see": [
+        "ailments",
+        "charms",
+        "resistances"
+      ]
+    },
+    {
+      "id": "critical-hits",
+      "category": "mechanic",
+      "sources": [
+        "poe2db-keywords"
+      ],
+      "title": {
+        "fr": "Les touches critiques",
+        "en": "Critical hits"
+      },
+      "what": {
+        "fr": "Une touche critique est un coup qui inflige plus de dégâts. Chaque coup a une chance d'en être une.",
+        "en": "A critical hit is a hit that deals more damage. Each hit has a chance to be one."
+      },
+      "when": {
+        "fr": "Quand vous choisissez une arme ou des talents pour frapper plus fort.",
+        "en": "When you choose a weapon or passives to hit harder."
+      },
+      "mistake": {
+        "fr": "Augmenter les dégâts critiques avec très peu de chances d'en faire. Ce bonus ne sert que lorsque la touche critique arrive.",
+        "en": "Raising critical damage with a very low critical chance. That bonus only helps when a critical hit happens."
+      },
+      "steps": [
+        {
+          "fr": "Regardez d'abord vos chances de touche critique, puis le bonus de dégâts.",
+          "en": "Check your critical hit chance first, then the damage bonus."
+        },
+        {
+          "fr": "Pour une attaque, comparez les chances critiques écrites sur les armes.",
+          "en": "For an attack, compare the critical chance written on the weapons."
+        }
+      ],
+      "details": {
+        "fr": "Bonus par défaut : +100 % de dégâts, soit le double. Les attaques prennent les chances de base de l'arme ; les sorts ont les leurs.",
+        "en": "Default bonus: +100% damage, so double. Attacks use the weapon's base chance; spells have their own."
+      },
+      "see": [
+        "weapon-damage",
+        "passive-points"
+      ]
+    },
+    {
+      "id": "persistent-effects",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-spirit",
+        "factory-gems",
+        "factory-beginner",
+        "poe2db-keywords"
+      ],
+      "title": {
+        "fr": "L'Esprit et les effets permanents",
+        "en": "Spirit and persistent effects"
+      },
+      "what": {
+        "fr": "Un effet permanent, comme une aura ou certaines créatures, reste actif sans dépenser de mana. En échange, il occupe une part de votre Esprit.",
+        "en": "A persistent effect, such as an aura or some minions, stays active without spending mana. In exchange, it takes up part of your Spirit."
+      },
+      "when": {
+        "fr": "Dès votre première Gemme d'esprit brute, puis à chaque gain d'Esprit.",
+        "en": "From your first Uncut Spirit Gem, then with each Spirit gain."
+      },
+      "mistake": {
+        "fr": "Croire que l'Esprit remonte avec le temps. Il est réservé, pas dépensé : pour en libérer, désactivez un effet.",
+        "en": "Thinking Spirit comes back over time. It is reserved, not spent: to free some, turn an effect off."
+      },
+      "steps": [
+        {
+          "fr": "Un effet refuse de s'activer ? Comparez son coût à l'Esprit qui vous reste.",
+          "en": "An effect will not turn on? Compare its cost with the Spirit you have left."
+        },
+        {
+          "fr": "Désactivez un effet moins utile, ou cherchez de l'Esprit sur une amulette, une armure de torse ou un sceptre.",
+          "en": "Turn off a less useful effect, or look for Spirit on an amulet, body armour or sceptre."
+        }
+      ],
+      "details": {
+        "fr": "Vous commencez à 0. La campagne en donne 100 : +30 à l'acte 1, +30 à l'acte 3 et +40 à l'acte 5.",
+        "en": "You start at 0. The campaign gives 100: +30 in Act 1, +30 in Act 3 and +40 in Act 5."
+      },
+      "see": [
+        "permanent-bonuses",
+        "minions",
+        "skill-gems"
+      ]
+    },
+    {
+      "id": "skill-gems",
+      "category": "mechanic",
+      "sources": [
+        "factory-gems",
+        "gamingcy-beginner",
+        "factory-currency",
+        "poe2db-currency"
+      ],
+      "title": {
+        "fr": "Aptitudes et gemmes brutes",
+        "en": "Skills and uncut gems"
+      },
+      "what": {
+        "fr": "Une gemme brute devient l'aptitude de votre choix, dans la limite de son niveau. Il en existe pour les aptitudes, les soutiens et les effets permanents.",
+        "en": "An uncut gem becomes the skill of your choice, within the limit of its level. There are some for skills, supports and persistent effects."
+      },
+      "when": {
+        "fr": "Dès qu'une gemme brute d'un niveau supérieur tombe, ou quand vous voulez essayer une aptitude.",
+        "en": "As soon as a higher-level uncut gem drops, or when you want to try a skill."
+      },
+      "mistake": {
+        "fr": "Attendre que l'aptitude progresse en combattant. Les gemmes ne gagnent pas d'expérience : il faut y dépenser une gemme brute d'un niveau supérieur.",
+        "en": "Waiting for a skill to grow by fighting. Gems gain no experience: you must spend a higher-level uncut gem on them."
+      },
+      "steps": [
+        {
+          "fr": "Faites un clic droit sur la gemme brute, puis choisissez une aptitude.",
+          "en": "Right-click the uncut gem, then choose a skill."
+        },
+        {
+          "fr": "Vérifiez l'arme demandée : une aptitude d'arc demande un arc.",
+          "en": "Check the required weapon: a bow skill needs a bow."
+        },
+        {
+          "fr": "Améliorez d'abord l'aptitude que vous utilisez souvent.",
+          "en": "Upgrade the skill you use often first."
+        }
+      ],
+      "details": {
+        "fr": "Niveau 20 au maximum avec les gemmes brutes. Deux places de soutien au départ ; les Orbes de joaillier mineur, majeur et parfait les portent à 3, 4 et 5.",
+        "en": "Up to level 20 with uncut gems. Two support slots at first; Lesser, Greater and Perfect Jeweller's Orbs bring them to 3, 4 and 5."
+      },
+      "see": [
+        "support-gems",
+        "attributes",
+        "persistent-effects"
+      ]
+    },
+    {
+      "id": "support-gems",
+      "category": "mechanic",
+      "sources": [
+        "factory-gems"
+      ],
+      "title": {
+        "fr": "Les gemmes de soutien",
+        "en": "Support gems"
+      },
+      "what": {
+        "fr": "Une gemme de soutien se place dans une aptitude et la modifie : dégâts, taille, nombre de projectiles… Seule, elle ne fait rien.",
+        "en": "A support gem goes into a skill and changes it: damage, size, number of projectiles... On its own, it does nothing."
+      },
+      "when": {
+        "fr": "Dès qu'une de vos aptitudes a une place de soutien libre.",
+        "en": "As soon as one of your skills has a free support slot."
+      },
+      "mistake": {
+        "fr": "Remplir toutes les places sans lire. Un soutien peut augmenter le coût en mana ou retirer des dégâts. Une place vide, elle, ne coûte rien.",
+        "en": "Filling every slot without reading. A support can raise the mana cost or remove damage. An empty slot costs nothing."
+      },
+      "steps": [
+        {
+          "fr": "Lisez les deux côtés du soutien : ce qu'il donne et ce qu'il retire.",
+          "en": "Read both sides of the support: what it gives and what it takes away."
+        },
+        {
+          "fr": "Regardez le nouveau coût en mana, puis essayez l'aptitude sur quelques ennemis.",
+          "en": "Check the new mana cost, then try the skill on a few enemies."
+        },
+        {
+          "fr": "Si le soutien ne s'active pas, vérifiez vos attributs.",
+          "en": "If the support does not turn on, check your attributes."
+        }
+      ],
+      "details": {
+        "fr": "Chaque tranche de 5 points de Force, de Dextérité ou d'Intelligence permet un soutien de la couleur liée : rouge, vert ou bleu.",
+        "en": "Every 5 points of Strength, Dexterity or Intelligence allow one support of the matching colour: red, green or blue."
+      },
+      "see": [
+        "skill-gems",
+        "attributes"
+      ]
+    },
+    {
+      "id": "attributes",
+      "category": "mechanic",
+      "sources": [
+        "poe2db-keywords",
+        "factory-passives",
+        "factory-gems"
+      ],
+      "title": {
+        "fr": "Force, Dextérité et Intelligence",
+        "en": "Strength, Dexterity and Intelligence"
+      },
+      "what": {
+        "fr": "Ces trois attributs permettent de porter vos objets et d'utiliser vos gemmes. Chacun donne aussi un petit bonus.",
+        "en": "These three attributes let you wear your items and use your gems. Each one also gives a small bonus."
+      },
+      "when": {
+        "fr": "Quand vous ne pouvez pas porter un objet ou utiliser une gemme, ou avant d'améliorer une aptitude : ses besoins montent avec son niveau.",
+        "en": "When you cannot wear an item or use a gem, or before upgrading a skill: its requirements rise with its level."
+      },
+      "mistake": {
+        "fr": "Empiler un attribut pour faire plus de dégâts. Sauf si une ligne le dit, il n'en ajoute pas à vos aptitudes.",
+        "en": "Stacking an attribute to deal more damage. Unless a line says so, it adds none to your skills."
+      },
+      "steps": [
+        {
+          "fr": "Comparez l'attribut demandé à celui de votre fiche de personnage.",
+          "en": "Compare the required attribute with the one on your character panel."
+        },
+        {
+          "fr": "S'il en manque peu, choisissez cet attribut sur un petit nœud de l'arbre, ou cherchez-le sur un objet.",
+          "en": "If you lack only a little, pick that attribute on a small tree node, or look for it on an item."
+        }
+      ],
+      "details": {
+        "fr": "1 de Force : +2 de vie. 1 d'Intelligence : +2 de mana. La Dextérité donne de la précision. Changer l'attribut d'un nœud coûte la moitié d'un remboursement.",
+        "en": "1 Strength: +2 life. 1 Intelligence: +2 mana. Dexterity gives accuracy. Changing a node's attribute costs half a refund."
+      },
+      "see": [
+        "passive-points",
+        "support-gems",
+        "armour-bases"
+      ]
+    },
+    {
+      "id": "passive-points",
+      "category": "mechanic",
+      "sources": [
+        "factory-passives",
+        "factory-mistakes",
+        "factory-beginner",
+        "gamingcy-beginner"
+      ],
+      "title": {
+        "fr": "Les points de talent",
+        "en": "Passive points"
+      },
+      "what": {
+        "fr": "Chaque niveau donne un point à placer dans l'Arbre des Talents. Vous avancez de nœud en nœud, depuis le départ de votre classe.",
+        "en": "Each level gives a point to spend in the Passive Skill Tree. You move from node to node, from your class's starting place."
+      },
+      "when": {
+        "fr": "À chaque niveau gagné, et après les quêtes et boss qui donnent des points.",
+        "en": "At each level gained, and after the quests and bosses that give points."
+      },
+      "mistake": {
+        "fr": "Avancer au hasard et corriger très tard. Reprendre un point coûte de l'or, et ce prix monte avec votre niveau.",
+        "en": "Moving at random and fixing it very late. Taking a point back costs gold, and the price rises with your level."
+      },
+      "steps": [
+        {
+          "fr": "Repérez un gros nœud utile à votre aptitude, puis prenez un chemin court pour l'atteindre.",
+          "en": "Find a large node that helps your skill, then take a short path to reach it."
+        },
+        {
+          "fr": "Utilisez la recherche de l'arbre avec un mot comme « feu » ou « arc ».",
+          "en": "Use the tree's search with a word such as \"fire\" or \"bow\"."
+        },
+        {
+          "fr": "Une erreur ? Parlez à l'Encapuchonné : il rend des points contre de l'or.",
+          "en": "A mistake? The Hooded One refunds points for gold."
+        }
+      ],
+      "details": {
+        "fr": "99 points viennent des niveaux et 24 de la campagne. Rendre un point coûte 98 or au niveau 10 et 1 089 au niveau 50.",
+        "en": "99 points come from levels and 24 from the campaign. Refunding a point costs 98 gold at level 10 and 1,089 at level 50."
+      },
+      "see": [
+        "weapon-sets",
+        "attributes",
+        "jewels",
+        "permanent-bonuses"
+      ]
+    },
+    {
+      "id": "weapon-sets",
+      "category": "mechanic",
+      "sources": [
+        "metaroad-spirit",
+        "factory-passives",
+        "conquest-beginner"
+      ],
+      "title": {
+        "fr": "Les ensembles d'armes",
+        "en": "Weapon sets"
+      },
+      "what": {
+        "fr": "Vous portez deux ensembles d'armes et passez de l'un à l'autre. Certains points de talent peuvent être placés différemment pour chacun.",
+        "en": "You carry two weapon sets and switch between them. Some passive points can be placed differently for each one."
+      },
+      "when": {
+        "fr": "Quand vous utilisez deux types d'armes. Avec une seule arme, vous pouvez laisser cela de côté au début.",
+        "en": "When you use two weapon types. With a single weapon, you can leave this aside at first."
+      },
+      "mistake": {
+        "fr": "Prendre les points d'ensemble d'armes pour des points en plus. Chacun a besoin d'un point de talent normal encore libre.",
+        "en": "Taking weapon set points for extra points. Each one needs a normal passive point that is still free."
+      },
+      "steps": [
+        {
+          "fr": "Placez une seconde arme dans l'autre ensemble.",
+          "en": "Put a second weapon in the other set."
+        },
+        {
+          "fr": "Dans les détails d'une aptitude, choisissez l'ensemble qu'elle doit utiliser.",
+          "en": "In a skill's details, choose the set it should use."
+        },
+        {
+          "fr": "Lancez-la : le personnage change d'arme tout seul si besoin.",
+          "en": "Use it: your character switches weapons on their own if needed."
+        }
+      ],
+      "details": {
+        "fr": "Un Livre de Spécialisation donne 2 de ces points. La campagne en offre jusqu'à 24.",
+        "en": "A Book of Specialisation gives 2 of these points. The campaign offers up to 24."
+      },
+      "see": [
+        "passive-points",
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "ascendancy",
+      "category": "mechanic",
+      "sources": [
+        "poe2db-keywords",
+        "rankedboost-ascendancy",
+        "gamesgg-trials",
+        "allthings-ascendancy",
+        "factory-beginner"
+      ],
+      "title": {
+        "fr": "L'Ascendance",
+        "en": "Ascendancy"
+      },
+      "what": {
+        "fr": "L'Ascendance est une spécialité de votre classe, avec son petit arbre de talents. Vous la choisissez après votre première épreuve réussie.",
+        "en": "Ascendancy is a specialty of your class, with its own small passive tree. You choose it after your first completed trial."
+      },
+      "when": {
+        "fr": "À partir de l'acte 2, avec l'Épreuve des Sekhemas. L'acte 3 ajoute l'Épreuve de Chaos.",
+        "en": "From Act 2, with the Trial of the Sekhemas. Act 3 adds the Trial of Chaos."
+      },
+      "mistake": {
+        "fr": "Repartir sans toucher l'autel à la fin de l'épreuve. C'est lui qui donne les points.",
+        "en": "Leaving without using the altar at the end of the trial. It is what gives you the points."
+      },
+      "steps": [
+        {
+          "fr": "Lisez toutes les Ascendances de votre classe avant de choisir.",
+          "en": "Read every Ascendancy of your class before choosing."
+        },
+        {
+          "fr": "Avant d'entrer, vérifiez que l'épreuve annonce bien des points.",
+          "en": "Before entering, check that the trial does announce points."
+        },
+        {
+          "fr": "L'épreuve est trop dure ? Gagnez quelques niveaux et revenez.",
+          "en": "Is the trial too hard? Gain a few levels and come back."
+        }
+      ],
+      "details": {
+        "fr": "8 points en tout, par groupes de 2. On peut changer d'Ascendance dans la même classe : rendre ses points contre de l'or, puis refaire une épreuve.",
+        "en": "8 points in total, in groups of 2. You can change Ascendancy within the same class: refund your points for gold, then redo a trial."
+      },
+      "see": [
+        "trial-sekhemas",
+        "trial-chaos",
+        "passive-points"
+      ]
+    },
+    {
+      "id": "trial-sekhemas",
+      "category": "mechanic",
+      "confirm": true,
+      "sources": [
+        "gamesgg-trials",
+        "rankedboost-ascendancy",
+        "allthings-ascendancy"
+      ],
+      "title": {
+        "fr": "L'Épreuve des Sekhemas",
+        "en": "Trial of the Sekhemas"
+      },
+      "what": {
+        "fr": "Une suite de salles où une réserve spéciale, l'Honneur (Honour), baisse à chaque coup reçu. À zéro, l'épreuve s'arrête, même si votre vie est pleine.",
+        "en": "A series of rooms where a special pool, Honour, drops with every hit you take. At zero, the trial ends, even if your life is full."
+      },
+      "when": {
+        "fr": "À l'acte 2, après avoir pris la Barya de Balbala. Elle peut attendre que vous soyez plus fort.",
+        "en": "In Act 2, after taking Balbala's Barya. It can wait until you are stronger."
+      },
+      "mistake": {
+        "fr": "Compter sur ses flacons. Ils rendent de la vie, pas de l'Honneur : ici, éviter les coups passe avant tout.",
+        "en": "Relying on your flasks. They restore life, not Honour: here, avoiding hits comes first."
+      },
+      "steps": [
+        {
+          "fr": "Restez à distance quand vous le pouvez et prenez le temps d'esquiver.",
+          "en": "Keep your distance when you can and take the time to dodge."
+        },
+        {
+          "fr": "Lisez l'effet d'une salle avant de la choisir : certains malus durent toute l'épreuve.",
+          "en": "Read a room's effect before choosing it: some penalties last for the whole trial."
+        },
+        {
+          "fr": "Dépensez votre Eau sacrée (Sacred Water) avant le boss de l'étage.",
+          "en": "Spend your Sacred Water before the floor's boss."
+        }
+      ],
+      "details": {
+        "fr": "L'Honneur de départ additionne vie, bouclier d'énergie et protection runique (Runic Ward). Un échec coûte la clé, pas d'expérience.",
+        "en": "Starting Honour adds up life, energy shield and Runic Ward. Failing costs the key, but no experience."
+      },
+      "see": [
+        "ascendancy",
+        "trial-chaos",
+        "dodge-roll"
+      ]
+    },
+    {
+      "id": "trial-chaos",
+      "category": "mechanic",
+      "confirm": true,
+      "sources": [
+        "gamesgg-trials",
+        "rankedboost-ascendancy",
+        "allthings-ascendancy"
+      ],
+      "title": {
+        "fr": "L'Épreuve de Chaos",
+        "en": "Trial of Chaos"
+      },
+      "what": {
+        "fr": "Une suite de combats. Avant chaque salle, vous choisissez un malus parmi trois, et il reste jusqu'à la fin.",
+        "en": "A series of fights. Before each room, you choose one of three penalties, and it stays until the end."
+      },
+      "when": {
+        "fr": "À l'acte 3, après avoir pris l'Ultimatum gravé de Xyclucian, la Chimère.",
+        "en": "In Act 3, after taking the Inscribed Ultimatum from Xyclucian, the Chimera."
+      },
+      "mistake": {
+        "fr": "Choisir un malus sans penser aux suivants. Ils s'additionnent : prenez celui qui gêne peu votre façon de jouer.",
+        "en": "Choosing a penalty without thinking of the next ones. They add up: take one that hardly affects the way you play."
+      },
+      "steps": [
+        {
+          "fr": "Lisez les trois malus et écartez celui qui touche votre défense principale ou vos flacons.",
+          "en": "Read all three penalties and rule out one that affects your main defence or your flasks."
+        },
+        {
+          "fr": "Gardez de la place pour bouger pendant les combats.",
+          "en": "Keep some room to move during the fights."
+        },
+        {
+          "fr": "En cas d'échec à l'acte 3, vous pouvez réessayer.",
+          "en": "If you fail in Act 3, you can try again."
+        }
+      ],
+      "details": {
+        "fr": "L'épreuve de l'acte 3 compte 4 salles. Mourir y met fin. Plus tard, d'autres clés mènent jusqu'à 10 salles.",
+        "en": "The Act 3 trial has 4 rooms. Dying ends it. Later, other keys lead to as many as 10 rooms."
+      },
+      "see": [
+        "ascendancy",
+        "trial-sekhemas"
+      ]
+    },
+    {
+      "id": "minions",
+      "category": "mechanic",
+      "sources": [
+        "poe2db-keywords",
+        "gamesgg-minions",
+        "metaroad-spirit"
+      ],
+      "title": {
+        "fr": "Les créatures",
+        "en": "Minions"
+      },
+      "what": {
+        "fr": "Une créature est un allié que vous invoquez et qui combat à vos côtés. Les créatures permanentes occupent de l'Esprit tant qu'elles sont actives.",
+        "en": "A minion is an ally you summon that fights by your side. Persistent minions take up Spirit while they are active."
+      },
+      "when": {
+        "fr": "Si votre classe ou vos gemmes invoquent des alliés, ou si vous voulez que d'autres attirent les coups.",
+        "en": "If your class or gems summon allies, or if you want others to draw the hits."
+      },
+      "mistake": {
+        "fr": "Tout miser sur un seul gros compagnon. S'il meurt, vous vous battez sans lui jusqu'à son retour. Gardez d'autres créatures ou une attaque.",
+        "en": "Betting everything on one big companion. If it dies, you fight without it until it returns. Keep other minions or an attack."
+      },
+      "steps": [
+        {
+          "fr": "Montez le niveau de la gemme qui les invoque.",
+          "en": "Raise the level of the gem that summons them."
+        },
+        {
+          "fr": "Cherchez sur vos objets de l'Esprit et des lignes qui parlent des créatures.",
+          "en": "Look for Spirit and lines that mention minions on your items."
+        },
+        {
+          "fr": "Restez en retrait et laissez-les recevoir les coups.",
+          "en": "Stay back and let them take the hits."
+        }
+      ],
+      "details": {
+        "fr": "Les créatures récurrentes reviennent après environ 7,5 secondes, un compagnon après 15 secondes.",
+        "en": "Reviving minions come back after about 7.5 seconds, a companion after 15 seconds."
+      },
+      "see": [
+        "persistent-effects",
+        "skill-gems"
+      ]
+    },
+    {
+      "id": "checkpoints",
+      "category": "mechanic",
+      "sources": [
+        "poe2db-keywords",
+        "factory-beginner",
+        "factory-mistakes",
+        "gamingcy-beginner",
+        "conquest-beginner"
+      ],
+      "title": {
+        "fr": "Mort et points de contrôle",
+        "en": "Death and checkpoints"
+      },
+      "what": {
+        "fr": "Un point de contrôle rend la vie et le mana, et remplit flacons et charmes. Si vous mourez, vous repartez du dernier touché.",
+        "en": "A checkpoint restores life and mana, and refills flasks and charms. If you die, you start again from the last one you reached."
+      },
+      "when": {
+        "fr": "En arrivant dans une zone, et avant d'entrer chez un boss.",
+        "en": "When you reach an area, and before entering a boss's place."
+      },
+      "mistake": {
+        "fr": "Repartir aussitôt en courant. Après une mort, les monstres de la zone reviennent : avancez comme si elle était neuve.",
+        "en": "Running straight back. After a death, the area's monsters return: move as if it were new."
+      },
+      "steps": [
+        {
+          "fr": "Approchez-vous de chaque point de contrôle pour l'activer.",
+          "en": "Walk up to each checkpoint to activate it."
+        },
+        {
+          "fr": "Repassez-y pour remplir vos flacons avant un combat difficile.",
+          "en": "Go back to one to refill your flasks before a hard fight."
+        },
+        {
+          "fr": "Vous mourez plusieurs fois ? Lisez le résumé de mort, puis changez quelque chose.",
+          "en": "Dying several times? Read the death summary, then change something."
+        }
+      ],
+      "details": {
+        "fr": "Mourir pendant la campagne ne retire pas d'expérience. Après la campagne, une mort en retire jusqu'à 10 % du niveau en cours.",
+        "en": "Dying during the campaign removes no experience. After the campaign, a death removes up to 10% of the current level's experience."
+      },
+      "see": [
+        "death",
+        "flasks"
+      ]
+    },
+    {
+      "id": "gold-vendors",
+      "category": "mechanic",
+      "confirm": true,
+      "sources": [
+        "factory-beginner",
+        "conquest-beginner",
+        "conquest-weapons",
+        "gamingcy-beginner",
+        "leprestore-gold"
+      ],
+      "title": {
+        "fr": "L'or, les marchands et les paris",
+        "en": "Gold, vendors and gambling"
+      },
+      "what": {
+        "fr": "L'or paie les marchands et la reprise de points de talent. Dans chaque ville, un marchand de paris (gambler) vend aussi des objets dont vous ignorez les effets.",
+        "en": "Gold pays for vendors and passive point refunds. In each town, a gambler also sells items whose effects are hidden from you."
+      },
+      "when": {
+        "fr": "En passant en ville, surtout après un gain de niveau : une partie des objets en vente change.",
+        "en": "When you pass through town, especially after gaining a level: some of the items on sale change."
+      },
+      "mistake": {
+        "fr": "Tout dépenser en paris. Le résultat est au hasard et l'or part vite. Gardez-en pour corriger vos talents.",
+        "en": "Spending it all on gambling. The result is random and gold runs out fast. Keep some to fix your passives."
+      },
+      "steps": [
+        {
+          "fr": "Regardez d'abord les armes et les flacons des marchands.",
+          "en": "Check the vendors' weapons and flasks first."
+        },
+        {
+          "fr": "Identifiez un objet avant de le vendre : il rapporte plus d'or.",
+          "en": "Identify an item before selling it: it brings more gold."
+        }
+      ],
+      "details": {
+        "fr": "L'or se ramasse en passant à côté. Il ne s'échange pas entre joueurs et reste dans la ligue où il a été gagné.",
+        "en": "Gold is picked up by walking near it. It cannot be traded between players and stays in the league where it was earned."
+      },
+      "see": [
+        "passive-points",
+        "salvage-disenchant",
+        "identify"
+      ]
+    },
+    {
+      "id": "salvage-disenchant",
+      "category": "mechanic",
+      "sources": [
+        "gamesgg-salvage",
+        "factory-beginner",
+        "conquest-beginner",
+        "poe2db-currency"
+      ],
+      "title": {
+        "fr": "Démonter et désenchanter",
+        "en": "Salvaging and disenchanting"
+      },
+      "what": {
+        "fr": "Deux façons de recycler un objet : l'Établi de récupération pour ceux qui ont une châsse ou de la qualité, le désenchantement pour les magiques, rares et uniques.",
+        "en": "Two ways to recycle an item: the Salvage Bench for those with a socket or quality, disenchanting for magic, rare and unique ones."
+      },
+      "when": {
+        "fr": "À chaque retour en ville, avant de vendre ce que vous n'utilisez pas.",
+        "en": "On each trip back to town, before selling what you do not use."
+      },
+      "mistake": {
+        "fr": "Vendre un objet normal sans regarder. S'il a une châsse ou de la qualité, l'établi en tire des matériaux utiles.",
+        "en": "Selling a normal item without looking. If it has a socket or quality, the bench turns it into useful materials."
+      },
+      "steps": [
+        {
+          "fr": "Débloquez l'établi à l'acte 1 en rapportant ses outils à Renly.",
+          "en": "Unlock the bench in Act 1 by bringing Renly his Smithing Tools."
+        },
+        {
+          "fr": "Pour désenchanter, parlez à la marchande d'objets magiques, comme Una à l'acte 1.",
+          "en": "To disenchant, talk to the vendor of magical items, such as Una in Act 1."
+        },
+        {
+          "fr": "Vérifiez l'objet avant de valider : il est détruit.",
+          "en": "Check the item before you confirm: it is destroyed."
+        }
+      ],
+      "details": {
+        "fr": "Une châsse donne 1 éclat d'artificier. Un objet magique donne 1 éclat de transmutation, un rare 1 ou 2 éclats royaux. Dix éclats forment un orbe.",
+        "en": "A socket gives 1 Artificer's Shard. A magic item gives 1 Transmutation Shard, a rare one 1 or 2 Regal Shards. Ten shards make an orb."
+      },
+      "see": [
+        "runes-sockets",
+        "quality",
+        "gold-vendors"
+      ]
+    },
+    {
+      "id": "item-level",
+      "category": "mechanic",
+      "sources": [
+        "conquest-weapons",
+        "conquest-crafting",
+        "conquest-bases",
+        "allthings-mods",
+        "factory-currency"
+      ],
+      "title": {
+        "fr": "Niveau de zone et niveau d'objet",
+        "en": "Area level and item level"
+      },
+      "what": {
+        "fr": "Un objet prend le niveau de la zone où il tombe. Ce niveau d'objet fixe la force des modificateurs qu'il peut recevoir.",
+        "en": "An item takes the level of the area where it drops. This item level sets how strong its modifiers can be."
+      },
+      "when": {
+        "fr": "Avant de dépenser des orbes : un objet ancien ne peut pas recevoir les modificateurs des zones plus avancées.",
+        "en": "Before spending orbs: an old item cannot get the modifiers of later areas."
+      },
+      "mistake": {
+        "fr": "Le confondre avec le niveau requis. Le niveau requis dit quand vous pouvez porter l'objet, le niveau d'objet dit ce qu'il peut devenir.",
+        "en": "Mixing it up with the required level. The required level says when you can wear the item, the item level says what it can become."
+      },
+      "steps": [
+        {
+          "fr": "Survolez l'objet et maintenez Alt pour afficher son niveau d'objet.",
+          "en": "Hover over the item and hold Alt to show its item level."
+        },
+        {
+          "fr": "Choisissez un objet trouvé récemment avant de l'améliorer.",
+          "en": "Pick an item found recently before improving it."
+        }
+      ],
+      "details": {
+        "fr": "Les objets des boss ont deux niveaux de plus que la zone. Exemple : 30 % de vitesse sur des bottes demande un niveau d'objet de 65.",
+        "en": "Items from bosses are two levels above the area. Example: 30% movement speed on boots needs item level 65."
+      },
+      "see": [
+        "read-item",
+        "rarity",
+        "armour-bases"
+      ]
+    },
+    {
+      "id": "identify",
+      "category": "mechanic",
+      "sources": [
+        "factory-beginner",
+        "factory-currency",
+        "conquest-beginner"
+      ],
+      "title": {
+        "fr": "Identifier un objet",
+        "en": "Identifying an item"
+      },
+      "what": {
+        "fr": "Un objet magique ou rare peut tomber avec ses effets cachés. L'identifier les révèle.",
+        "en": "A magic or rare item can drop with its effects hidden. Identifying it reveals them."
+      },
+      "when": {
+        "fr": "Quand un objet de votre type d'équipement affiche qu'il n'est pas identifié.",
+        "en": "When an item of a type you use says it is unidentified."
+      },
+      "mistake": {
+        "fr": "Vendre des objets sans les identifier. Vous pouvez passer à côté d'une bonne pièce, et un objet identifié se vend plus cher.",
+        "en": "Selling items without identifying them. You may miss a good piece, and an identified item sells for more."
+      },
+      "steps": [
+        {
+          "fr": "Loin de la ville, utilisez un Parchemin de sagesse sur l'objet.",
+          "en": "Away from town, use a Scroll of Wisdom on the item."
+        },
+        {
+          "fr": "En ville, parlez à l'Encapuchonné : il identifie vos objets gratuitement.",
+          "en": "In town, talk to The Hooded One to identify your items for free."
+        }
+      ],
+      "see": [
+        "read-item",
+        "rarity",
+        "gold-vendors"
+      ]
+    },
+    {
+      "id": "read-item",
+      "category": "item",
+      "sources": [
+        "allthings-mods",
+        "conquest-crafting",
+        "conquest-bases"
+      ],
+      "title": {
+        "fr": "Comment lire un objet",
+        "en": "How to read an item"
+      },
+      "what": {
+        "fr": "En haut, la base et son modificateur implicite, fixe. Dessous, les modificateurs ajoutés, de deux sortes : préfixes et suffixes.",
+        "en": "At the top, the base and its fixed implicit modifier. Below, the added modifiers, of two kinds: prefixes and suffixes."
+      },
+      "when": {
+        "fr": "Quand vous comparez deux objets ou voulez savoir s'il reste de la place pour un effet.",
+        "en": "When you compare two items or want to know whether there is room for another effect."
+      },
+      "mistake": {
+        "fr": "Compter les lignes sans les lire. Trois lignes utiles à votre personnage valent plus que six lignes qui ne le concernent pas.",
+        "en": "Counting lines without reading them. Three lines that help your character are worth more than six that do not concern them."
+      },
+      "steps": [
+        {
+          "fr": "Regardez ce que donne la base : dégâts, armure, évasion ou bouclier d'énergie.",
+          "en": "Look at what the base gives: damage, armour, evasion or energy shield."
+        },
+        {
+          "fr": "Maintenez Alt pour voir si chaque ligne est un préfixe ou un suffixe.",
+          "en": "Hold Alt to see whether each line is a prefix or a suffix."
+        },
+        {
+          "fr": "Cherchez vie, résistances et ce qui renforce votre aptitude principale.",
+          "en": "Look for life, resistances and whatever strengthens your main skill."
+        }
+      ],
+      "details": {
+        "fr": "Un objet magique a 2 modificateurs au plus. Un rare en a 6 au plus : 3 préfixes et 3 suffixes. L'implicite ne compte pas.",
+        "en": "A magic item has up to 2 modifiers. A rare one has up to 6: 3 prefixes and 3 suffixes. The implicit does not count."
+      },
+      "see": [
+        "rarity",
+        "item-level",
+        "armour-bases"
+      ]
+    },
+    {
+      "id": "armour-bases",
+      "category": "item",
+      "sources": [
+        "conquest-bases",
+        "factory-passives",
+        "conquest-weapons"
+      ],
+      "title": {
+        "fr": "Les pièces d'armure et leur défense",
+        "en": "Armour pieces and their defence"
+      },
+      "what": {
+        "fr": "L'attribut demandé annonce la défense : Force pour l'armure, Dextérité pour l'évasion, Intelligence pour le bouclier d'énergie. Deux attributs, deux défenses.",
+        "en": "The required attribute tells the defence: Strength for armour, Dexterity for evasion, Intelligence for energy shield. Two attributes, two defences."
+      },
+      "when": {
+        "fr": "Quand vous choisissez un casque, un torse, des gants, des bottes ou un bouclier.",
+        "en": "When you choose a helmet, body armour, gloves, boots or a shield."
+      },
+      "mistake": {
+        "fr": "Garder longtemps une vieille base parce que ses lignes sont bonnes. Les bases des zones suivantes partent de valeurs plus hautes.",
+        "en": "Keeping an old base for long because its lines are good. Bases from later areas start from higher values."
+      },
+      "steps": [
+        {
+          "fr": "Repérez l'attribut que votre classe monte facilement.",
+          "en": "Find the attribute your class raises easily."
+        },
+        {
+          "fr": "Prenez en priorité les bases qui le demandent : vous pourrez les porter et leurs défenses iront ensemble.",
+          "en": "Favour bases that require it: you can wear them and their defences go together."
+        },
+        {
+          "fr": "À défense proche, choisissez la pièce avec de la vie ou une résistance qui vous manque.",
+          "en": "With similar defences, choose the piece with life or a resistance you lack."
+        }
+      ],
+      "see": [
+        "armour-evasion",
+        "energy-shield-use",
+        "attributes"
+      ]
+    },
+    {
+      "id": "weapon-damage",
+      "category": "item",
+      "sources": [
+        "conquest-weapons",
+        "rankedboost-dps",
+        "poe2db-keywords"
+      ],
+      "title": {
+        "fr": "Armes et dégâts par seconde",
+        "en": "Weapons and damage per second"
+      },
+      "what": {
+        "fr": "Les dégâts par seconde réunissent la force d'un coup et la vitesse d'attaque. Ils servent à comparer deux armes utilisées pour attaquer.",
+        "en": "Damage per second combines how hard a hit is and how fast you attack. It helps compare two weapons used for attacks."
+      },
+      "when": {
+        "fr": "Quand vos ennemis mettent plus de temps à mourir, ou quand une arme d'une base plus récente tombe.",
+        "en": "When enemies take longer to die, or when a weapon of a newer base drops."
+      },
+      "mistake": {
+        "fr": "Utiliser ce chiffre pour un lanceur de sorts. Baguettes, bâtons et focus aident par leurs bonus aux sorts, pas par des dégâts de base.",
+        "en": "Using this number for a spellcaster. Wands, staves and foci help through their spell bonuses, not through base damage."
+      },
+      "steps": [
+        {
+          "fr": "Prenez le milieu des dégâts affichés, puis multipliez par les attaques par seconde.",
+          "en": "Take the middle of the damage shown, then multiply by attacks per second."
+        },
+        {
+          "fr": "Ajoutez les dégâts de feu, de froid, de foudre et de chaos de l'arme.",
+          "en": "Add the weapon's fire, cold, lightning and chaos damage."
+        },
+        {
+          "fr": "Vérifiez que vos aptitudes acceptent ce type d'arme.",
+          "en": "Check that your skills accept this weapon type."
+        }
+      ],
+      "details": {
+        "fr": "Exemple : de 10 à 20 dégâts, soit 15 en moyenne, à 1,5 attaque par seconde, donnent 22,5 dégâts par seconde.",
+        "en": "Example: 10 to 20 damage, so 15 on average, at 1.5 attacks per second, gives 22.5 damage per second."
+      },
+      "see": [
+        "critical-hits",
+        "quality",
+        "weapon-sets"
+      ]
+    },
+    {
+      "id": "boots",
+      "category": "item",
+      "sources": [
+        "conquest-leveling",
+        "conquest-crafting"
+      ],
+      "title": {
+        "fr": "Les bottes et la vitesse",
+        "en": "Boots and speed"
+      },
+      "what": {
+        "fr": "Les bottes peuvent augmenter votre vitesse de déplacement. Marcher plus vite aide à sortir des zones dangereuses et raccourcit les trajets.",
+        "en": "Boots can raise your movement speed. Walking faster helps you leave dangerous areas and shortens the way."
+      },
+      "when": {
+        "fr": "Dès que vos bottes n'ont pas de ligne de vitesse, puis lorsque des bottes plus rapides tombent.",
+        "en": "As soon as your boots have no speed line, then whenever faster boots drop."
+      },
+      "mistake": {
+        "fr": "Regarder la seule valeur d'armure. Sans vitesse, une paire un peu plus solide peut vous faire prendre plus de coups.",
+        "en": "Looking only at the armour value. Without speed, a slightly sturdier pair can make you take more hits."
+      },
+      "steps": [
+        {
+          "fr": "Cherchez d'abord une ligne de vitesse de déplacement.",
+          "en": "Look for a movement speed line first."
+        },
+        {
+          "fr": "Ensuite, cherchez une résistance qui vous manque et de la vie.",
+          "en": "Then look for a resistance you lack and some life."
+        }
+      ],
+      "details": {
+        "fr": "Vitesse possible selon le niveau d'objet : 10 % dès 1, 15 % dès 16, 20 % dès 33, 25 % dès 46, 30 % dès 65 et 35 % dès 82.",
+        "en": "Possible speed by item level: 10% from 1, 15% from 16, 20% from 33, 25% from 46, 30% from 65 and 35% from 82."
+      },
+      "see": [
+        "item-level",
+        "dodge-roll",
+        "resistances"
+      ]
+    },
+    {
+      "id": "jewellery",
+      "category": "item",
+      "sources": [
+        "conquest-leveling",
+        "conquest-bases",
+        "metaroad-spirit",
+        "factory-mistakes"
+      ],
+      "title": {
+        "fr": "Anneaux et amulettes",
+        "en": "Rings and amulets"
+      },
+      "what": {
+        "fr": "Les bijoux ne donnent pas d'armure. Ils servent à combler un manque : résistances, vie, mana, attributs ou Esprit.",
+        "en": "Jewellery gives no armour. It fills a gap: resistances, life, mana, attributes or Spirit."
+      },
+      "when": {
+        "fr": "Quand une résistance devient basse, par exemple en changeant d'acte.",
+        "en": "When a resistance gets low, for example when you change acts."
+      },
+      "mistake": {
+        "fr": "Garder un anneau du début parce qu'il ajoute des dégâts, alors qu'une résistance est passée sous zéro.",
+        "en": "Keeping an early ring because it adds damage while one of your resistances has fallen below zero."
+      },
+      "steps": [
+        {
+          "fr": "Repérez une résistance basse sur votre fiche de personnage.",
+          "en": "Find a low resistance on your character panel."
+        },
+        {
+          "fr": "Cherchez une base qui la donne déjà : anneau de rubis pour le feu, de saphir pour le froid, de topaze pour la foudre.",
+          "en": "Look for a base that already gives it: Ruby Ring for fire, Sapphire for cold, Topaz for lightning."
+        },
+        {
+          "fr": "Gardez quelques anneaux de côté pour les actes suivants.",
+          "en": "Keep a few rings aside for the next acts."
+        }
+      ],
+      "details": {
+        "fr": "Niveau de ces bases : rubis 8, saphir 12, topaze 16. L'Esprit peut apparaître sur une amulette, pas seulement sur un sceptre.",
+        "en": "Level of these bases: Ruby 8, Sapphire 12, Topaz 16. Spirit can appear on an amulet, not only on a sceptre."
+      },
+      "see": [
+        "resistances",
+        "read-item",
+        "persistent-effects"
+      ]
+    },
+    {
+      "id": "charms",
+      "category": "item",
+      "sources": [
+        "poe2db-charms",
+        "dving-flasks",
+        "gameriv-charms",
+        "factory-beginner"
+      ],
+      "title": {
+        "fr": "Les charmes",
+        "en": "Charms"
+      },
+      "what": {
+        "fr": "Un charme se déclenche tout seul quand sa condition est remplie, par exemple si vous êtes gelé. Il vous protège alors quelques secondes.",
+        "en": "A charm triggers on its own when its condition is met, for example if you are frozen. It then protects you for a few seconds."
+      },
+      "when": {
+        "fr": "Dès que votre ceinture offre un emplacement de charme.",
+        "en": "As soon as your belt offers a charm slot."
+      },
+      "mistake": {
+        "fr": "Laisser l'emplacement vide, ou chercher une touche pour l'utiliser. Il suffit de l'équiper et de lui laisser gagner des charges.",
+        "en": "Leaving the slot empty, or looking for a key to use it. Just equip it and let it gain charges."
+      },
+      "steps": [
+        {
+          "fr": "Lisez la condition : « Est utilisé lorsque vous êtes Gelé », par exemple.",
+          "en": "Read the condition: when you become Frozen, for example."
+        },
+        {
+          "fr": "Choisissez selon ce qui vous gêne : gel, saignement, poison, étourdissement…",
+          "en": "Choose according to what bothers you: freeze, bleeding, poison, stun..."
+        },
+        {
+          "fr": "Rechargez-le en tuant des ennemis ou à un point de contrôle.",
+          "en": "Refill it by killing enemies or at a checkpoint."
+        }
+      ],
+      "details": {
+        "fr": "Une ceinture donne 1 ou 2 emplacements. L'acte 2 en ajoute 1 pour toujours. Le maximum est de 6 depuis la 1.0.",
+        "en": "A belt gives 1 or 2 slots. Act 2 adds 1 for good. The maximum is 6 since 1.0."
+      },
+      "see": [
+        "ailments",
+        "stun",
+        "flasks",
+        "permanent-bonuses"
+      ]
+    },
+    {
+      "id": "runes-sockets",
+      "category": "item",
+      "confirm": true,
+      "sources": [
+        "mobalytics-runes",
+        "factory-beginner",
+        "conquest-leveling",
+        "poe2db-currency",
+        "poe2db-keywords"
+      ],
+      "title": {
+        "fr": "Runes et châsses",
+        "en": "Runes and sockets"
+      },
+      "what": {
+        "fr": "Une châsse est un emplacement sur une arme ou une armure. Une rune posée dedans ajoute un bonus fixe, qui dépend du type d'objet.",
+        "en": "A socket is a slot on a weapon or armour piece. A rune placed in it adds a fixed bonus, which depends on the item type."
+      },
+      "when": {
+        "fr": "Quand un objet que vous portez a une châsse vide.",
+        "en": "When an item you wear has an empty socket."
+      },
+      "mistake": {
+        "fr": "Poser une rune rare sur un objet que vous allez vite remplacer. Une autre rune peut prendre sa place, mais la première est alors détruite.",
+        "en": "Putting a rare rune on an item you will soon replace. Another rune can take its place, but the first one is then destroyed."
+      },
+      "steps": [
+        {
+          "fr": "Lisez les effets de la rune : celui d'une arme n'est pas celui d'une armure.",
+          "en": "Read the rune's effects: the one for a weapon is not the one for armour."
+        },
+        {
+          "fr": "Sur une armure, comblez une résistance basse. Sur une arme, ajoutez des dégâts.",
+          "en": "On armour, fill a low resistance. On a weapon, add damage."
+        },
+        {
+          "fr": "Pour ajouter une châsse, utilisez un Orbe d'artificier.",
+          "en": "To add a socket, use an Artificer's Orb."
+        }
+      ],
+      "details": {
+        "fr": "Exemple : une rune glaciale mineure donne +10 % de Résistance au froid sur une armure. Dix éclats d'artificier forment un Orbe d'artificier.",
+        "en": "Example: a Lesser Glacial Rune gives +10% to Cold Resistance on armour. Ten Artificer's Shards make an Artificer's Orb."
+      },
+      "see": [
+        "salvage-disenchant",
+        "resistances",
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "jewels",
+      "category": "item",
+      "sources": [
+        "factory-passives",
+        "conquest-beginner",
+        "conquest-crafting",
+        "poe2db-keywords"
+      ],
+      "title": {
+        "fr": "Les joyaux",
+        "en": "Jewels"
+      },
+      "what": {
+        "fr": "Un joyau ne se porte pas : il se place dans une châsse de l'Arbre des Talents. Ses lignes s'ajoutent alors à votre personnage.",
+        "en": "A jewel is not worn: it goes into a socket in the Passive Skill Tree. Its lines are then added to your character."
+      },
+      "when": {
+        "fr": "Quand votre chemin dans l'arbre passe près d'une châsse de joyau.",
+        "en": "When your path in the tree goes near a jewel socket."
+      },
+      "mistake": {
+        "fr": "Faire un long détour pour une châsse sans avoir de joyau utile. Chaque point du trajet manque alors ailleurs.",
+        "en": "Taking a long detour to a socket without a useful jewel. Each point spent on the way is then missing elsewhere."
+      },
+      "steps": [
+        {
+          "fr": "Mettez de côté les joyaux dont les lignes aident votre aptitude ou votre défense.",
+          "en": "Set aside jewels whose lines help your skill or defence."
+        },
+        {
+          "fr": "Prenez la châsse dans l'arbre avec un point de talent.",
+          "en": "Take the socket in the tree with a passive point."
+        },
+        {
+          "fr": "Placez le joyau dedans.",
+          "en": "Put the jewel in it."
+        }
+      ],
+      "details": {
+        "fr": "L'arbre compte 63 châsses de joyau en 1.0, placées derrière de gros nœuds. Un joyau rare a 4 modificateurs au plus.",
+        "en": "The tree has 63 jewel sockets in 1.0, placed behind large nodes. A rare jewel has up to 4 modifiers."
+      },
+      "see": [
+        "passive-points",
+        "rarity"
+      ]
+    },
+    {
+      "id": "corrupted",
+      "category": "item",
+      "sources": [
+        "allthings-corrupted",
+        "poe2db-keywords",
+        "factory-currency"
+      ],
+      "title": {
+        "fr": "L'objet corrompu",
+        "en": "Corrupted items"
+      },
+      "what": {
+        "fr": "Un objet corrompu ne peut plus être modifié par les orbes habituels. Vous pouvez le porter normalement : la corruption ne vous pénalise pas.",
+        "en": "A corrupted item can no longer be changed with the usual orbs. You can wear it normally: corruption does not penalise you."
+      },
+      "when": {
+        "fr": "Quand « Corrompu » est écrit sur un objet, ou avant d'utiliser un Orbe vaal.",
+        "en": "When an item says \"Corrupted\", or before using a Vaal Orb."
+      },
+      "mistake": {
+        "fr": "Utiliser un Orbe vaal sur votre arme avant de l'avoir terminée. Le résultat est imprévisible, et on ne revient pas en arrière.",
+        "en": "Using a Vaal Orb on your weapon before it is finished. The result is unpredictable, and there is no way back."
+      },
+      "steps": [
+        {
+          "fr": "Objet trouvé déjà corrompu : jugez-le tel qu'il est, il ne s'améliorera presque plus.",
+          "en": "Item found already corrupted: judge it as it is, it will hardly improve any more."
+        },
+        {
+          "fr": "Orbe vaal : gardez-le pour un objet dont la perte ne vous gênerait pas.",
+          "en": "Vaal Orb: keep it for an item you would not mind losing."
+        }
+      ],
+      "see": [
+        "rarity",
+        "uniques",
+        "quality"
+      ]
+    },
+    {
+      "id": "uniques",
+      "category": "item",
+      "sources": [
+        "conquest-beginner",
+        "conquest-crafting",
+        "factory-currency"
+      ],
+      "title": {
+        "fr": "L'objet unique",
+        "en": "Unique items"
+      },
+      "what": {
+        "fr": "Un objet unique porte un nom orange et des effets propres, toujours les mêmes. Certains changent la façon de jouer.",
+        "en": "A unique item has an orange name and effects of its own, always the same ones. Some change the way you play."
+      },
+      "when": {
+        "fr": "Quand un objet au nom orange tombe, ou quand son effet touche une aptitude que vous utilisez.",
+        "en": "When an item with an orange name drops, or when its effect concerns a skill you use."
+      },
+      "mistake": {
+        "fr": "Le porter parce qu'il est unique. S'il ne va pas avec votre personnage, un objet rare bien choisi vous aidera davantage.",
+        "en": "Wearing it because it is unique. If it does not suit your character, a well-chosen rare item will help you more."
+      },
+      "steps": [
+        {
+          "fr": "Lisez chaque ligne, y compris les inconvénients.",
+          "en": "Read every line, including the drawbacks."
+        },
+        {
+          "fr": "Vérifiez ce que vous perdez : vie et résistances de l'objet actuel.",
+          "en": "Check what you lose: the life and resistances of your current item."
+        },
+        {
+          "fr": "Il ne vous sert pas ? Rangez-le dans le coffre pour un autre personnage.",
+          "en": "No use for it? Keep it in the stash for another character."
+        }
+      ],
+      "see": [
+        "rarity",
+        "read-item",
+        "corrupted"
+      ]
+    },
+    {
+      "id": "quality",
+      "category": "item",
+      "sources": [
+        "poe2db-keywords",
+        "poe2db-currency",
+        "factory-currency",
+        "gamesgg-salvage"
+      ],
+      "title": {
+        "fr": "La qualité",
+        "en": "Quality"
+      },
+      "what": {
+        "fr": "La qualité est un pourcentage qui améliore l'objet : les dégâts d'une arme, la défense d'une armure ou le soin d'un flacon.",
+        "en": "Quality is a percentage that improves the item: a weapon's damage, an armour piece's defence or a flask's recovery."
+      },
+      "when": {
+        "fr": "Quand vous pensez garder un objet un moment, en commençant par l'arme si vous attaquez.",
+        "en": "When you expect to keep an item for a while, starting with the weapon if you attack."
+      },
+      "mistake": {
+        "fr": "Vendre un objet qui a de la qualité. Démonté à l'Établi de récupération, il rend de quoi en améliorer un autre.",
+        "en": "Selling an item that has quality. Salvaged at the Salvage Bench, it gives materials to improve another one."
+      },
+      "steps": [
+        {
+          "fr": "Arme martiale : Pierre à aiguiser de forgeron. Armure : Ferraille d'armurier.",
+          "en": "Martial weapon: Blacksmith's Whetstone. Armour: Armourer's Scrap."
+        },
+        {
+          "fr": "Baguette, bâton ou sceptre : Gravelet de l'arcaniste. Flacon : Bulle de souffleur de verre.",
+          "en": "Wand, staff or sceptre: Arcanist's Etcher. Flask: Glassblower's Bauble."
+        },
+        {
+          "fr": "Gemme d'aptitude : Prisme de lapidaire.",
+          "en": "Skill gem: Gemcutter's Prism."
+        }
+      ],
+      "details": {
+        "fr": "Maximum habituel : 20 %. Chaque point donne 1 % de dégâts physiques à une arme martiale, 1 % de défense à une armure, 1 % de soin à un flacon.",
+        "en": "Usual maximum: 20%. Each point gives 1% physical damage to a martial weapon, 1% defence to armour, 1% recovery to a flask."
+      },
+      "see": [
+        "salvage-disenchant",
+        "weapon-damage",
+        "flasks"
       ]
     }
   ]
