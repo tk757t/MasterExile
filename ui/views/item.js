@@ -1,0 +1,135 @@
+import { slotsFor, wear } from '../item/gear.js';
+import { judge } from '../item/verdict.js';
+import { el, button } from '../dom.js';
+import { store, invoke, t, tr, shortcut, profile, profileName, statInfo, amount, number } from '../store.js';
+
+const SIGNS = { better: '▲', equal: '＝', worse: '▼', unknown: '?' };
+const SMALL = 1.5; // en dessous d'un point et demi, l'écart est dit « un peu »
+
+export const itemTitle = (item) => item.name || item.base || item.classText;
+
+function header(item) {
+  const facts = [item.name && item.base, item.classText, item.rarity && t(`rarity_${item.rarity}`),
+    item.requires.level && t('levelNeeded', { n: item.requires.level })];
+  return el('div', { class: 'head' },
+    el('h1', { class: item.rarity ? `rarity-${item.rarity}` : undefined }, itemTitle(item)),
+    el('p', { class: 'sub' }, facts.filter(Boolean).join(' · ')));
+}
+
+const doubt = (u) => t(`doubt_${u.code}`, { raw: u.raw, slot: u.slot && t(`slot_${u.slot}`) });
+
+/** Un seul message par motif ; les lignes non comprises sont regroupées. */
+function doubts(unknown) {
+  const byCode = new Map();
+  for (const u of unknown) if (!byCode.has(u.code)) byCode.set(u.code, u);
+  return [...byCode.values()].map((u) => el('li', {}, doubt(u)));
+}
+
+function verdictBlock(result) {
+  const { verdict, reasons, unknown, warnings } = result;
+  const lines = reasons.map((r) => el('li', { class: r.impact > 0 ? 'plus' : 'minus' },
+    el('span', { class: 'sign', 'aria-hidden': 'true' }, r.impact > 0 ? '+' : '−'),
+    el('span', {}, `${statInfo(r.id).label}${t('colon')}${amount(r.id, r.delta, true)}`,
+      Math.abs(r.impact) < SMALL && el('small', {}, ` (${t('aLittle')})`))));
+  return el('section', { class: `verdict ${verdict}`, role: 'status' },
+    el('p', { class: 'answer' }, el('span', { class: 'sign', 'aria-hidden': 'true' }, SIGNS[verdict]),
+      el('strong', {}, t(`verdict_${verdict}`))),
+    verdict !== 'unknown' && el('p', { class: 'sub' }, t('estimate', { profile: profileName(profile()), slot: t(`slot_${result.slot}`) })),
+    lines.length > 0 && el('ul', { class: 'reasons' }, lines),
+    unknown.length > 0 && el('ul', { class: 'doubts' }, doubts(unknown)),
+    warnings.map((w) => el('p', { class: 'warning' }, t(`need_${w.code}`, w))));
+}
+
+const explanation = (id) => {
+  const text = store.data.explain[id];
+  return text && [el('p', {}, tr(text.what)), el('p', { class: 'who' }, tr(text.who))];
+};
+
+function why(result) {
+  if (!result.reasons.length) return [el('p', { class: 'sub' }, t('noReasons'))];
+  return result.reasons.map((r) => el('div', { class: 'fact' },
+    el('h2', {}, statInfo(r.id).label), explanation(r.id) ?? el('p', {}, t(`about_${r.id}`))));
+}
+
+function sheet(item) {
+  const properties = item.properties.map((p) => el('li', {}, p.raw));
+  return [
+    ...item.lines.map((line) => el('div', { class: line.known ? 'fact' : 'fact unknown' },
+      el('h2', {}, line.raw.trim()),
+      line.known
+        ? line.stats.map((s) => explanation(s.id))
+        : el('p', {}, t('notUnderstood')))),
+    properties.length > 0 && el('div', { class: 'fact' }, el('h2', {}, t('properties')), el('ul', { class: 'plain' }, properties)),
+    item.notes.length > 0 && el('div', { class: 'fact' }, el('h2', {}, t('otherText')), item.notes.map((n) => el('p', {}, n))),
+  ];
+}
+
+function detailsTable(result) {
+  if (!result.details.length) return el('p', { class: 'sub' }, t('noDetails'));
+  const cell = (text) => el('td', {}, text);
+  return el('table', {},
+    el('caption', {}, t('comparedWith', { slot: t(`slot_${result.slot}`) })),
+    el('thead', {}, el('tr', {}, ['d_stat', 'd_before', 'd_after', 'd_delta', 'd_weight', 'd_impact'].map((k) => el('th', { scope: 'col' }, t(k))))),
+    el('tbody', {}, result.details.map((d) => el('tr', {},
+      el('th', { scope: 'row' }, statInfo(d.id).label, d.capped && el('small', {}, ` ${t('capped')}`)),
+      cell(amount(d.id, d.before)), cell(amount(d.id, d.after)), cell(amount(d.id, d.delta, true)),
+      cell(String(d.weight)), cell(`${d.impact > 0 ? '+' : d.impact < 0 ? '−' : ''}${number(Math.abs(d.impact))}`)))));
+}
+
+function details(result) {
+  return [detailsTable(result), ...(result.others ?? []).map((o) => (o.details.length
+    ? [el('p', { class: 'sub' }, `${t(`slot_${o.slot}`)}${t('colon')}${t(`verdict_${o.verdict}`)}`), detailsTable(o)]
+    : el('p', { class: 'sub' }, t('otherNotWorn', { slot: t(`slot_${o.slot}`) })))), el('p', { class: 'sub' }, t('detailsNote'))].flat();
+}
+
+async function saveExample(app) {
+  try {
+    store.notice = t('exampleSaved', { path: await invoke('save_example', { text: store.item.text }) });
+  } catch {
+    store.notice = t('exampleFailed');
+  }
+  app.render();
+}
+
+const footer = (app, extra = []) => [
+  store.notice && el('p', { class: 'note selectable', role: 'status' }, store.notice),
+  el('div', { class: 'actions' }, extra, store.item?.text && button('save-example', t('saveExample'), () => saveExample(app), { title: t('saveExampleHint') })),
+];
+
+function emptyView(app) {
+  const { item } = store;
+  return [
+    el('div', { class: 'head' }, el('h1', {}, t(item ? `item_${item.error}` : 'itemTitle'))),
+    el('p', { class: 'note' }, item?.error === 'unreadable' ? t('unreadableHelp') : t('itemHelp', { keys: shortcut('item') })),
+    footer(app),
+  ];
+}
+
+export function itemView(app) {
+  const item = store.item?.item;
+  if (!item) return emptyView(app).flat();
+  const slots = slotsFor(item);
+  const result = judge({ item, gear: store.gear, profile: profile(), player: store.player });
+  const comparable = slots.length > 0;
+  const tabs = comparable ? ['why', 'sheet', 'details'] : ['sheet'];
+  const tab = store.itemTab ?? (comparable && result.verdict !== 'unknown' ? 'why' : 'sheet');
+  const body = { why: () => why(result), sheet: () => sheet(item), details: () => details(result) }[tab]();
+  const wearIn = (slot) => {
+    store.notice = t('nowWorn', { slot: t(`slot_${slot}`) });
+    app.update('gear', wear(store.gear, slot, item));
+  };
+  return [
+    header(item),
+    comparable && verdictBlock(result),
+    // Verrouillé : le verdict suffit s'il est connu ; sinon la fiche aide à décider.
+    (!store.locked || tab === 'sheet') && [
+      tabs.length > 1 && el('div', { class: 'tabs' }, tabs.map((x) => button(`item-${x}`, t(`tab_${x}`),
+        () => { store.itemTab = x; app.render(); }, { 'aria-pressed': String(tab === x) }))),
+      el('div', { class: 'scroll facts' }, body),
+    ],
+    store.locked
+      ? el('p', { class: 'note' }, t('itemLockedHint', { item: shortcut('item'), lock: shortcut('lock') }))
+      : footer(app, slots.map((slot) => button(`wear-${slot}`,
+        slots.length > 1 ? t('wearIn', { slot: t(`slot_${slot}`) }) : t('wear'), () => wearIn(slot), { class: 'primary' }))),
+  ].flat(2);
+}

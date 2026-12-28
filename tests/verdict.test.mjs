@@ -265,3 +265,10 @@ test('profils : textes, priorités valides, survie et vitesse partout', () => {
     assert.equal(run(helmet(line('life', 80)), { helmet: helmet() }, { profile: p }).verdict, 'better');
   }
 });
+
+test('une rareté illisible empêche de juger', () => {
+  const ring = (rarity) => ({ rarity, itemClass: 'ring', identified: true, requires: {}, properties: [], lines: [], notes: [] });
+  const profile = { weights: { life: 5 } };
+  const r = judge({ item: ring(null), gear: { ring1: ring('rare') }, profile });
+  assert.ok(r.unknown.some((u) => u.code === 'unknown_rarity'));
+});

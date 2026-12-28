@@ -1,0 +1,84 @@
+import { newState } from '../guide.js';
+import { el, button } from '../dom.js';
+import { store, t, shortcut } from '../store.js';
+import { fromEvent } from '../keys.js';
+
+const ACTIONS = ['item', 'check', 'toggle', 'lock', 'previous', 'next'];
+
+let capturing = null; // action dont on attend la nouvelle combinaison
+
+function capture(app, action) {
+  capturing = action;
+  // Les raccourcis actuels sont coupés, sinon ils agiraient au lieu d'être lus.
+  app.applyKeys({});
+  const stop = () => {
+    window.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('blur', stop);
+    capturing = null;
+    app.applyKeys();
+  };
+  const onKey = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const keys = e.key === 'Escape' ? 'stop' : fromEvent(e);
+    if (!keys) return;
+    if (keys !== 'stop' && keys !== 'invalid') app.set('keys', { ...store.settings.keys, [action]: keys });
+    store.keyNotice = keys === 'invalid' ? action : null;
+    stop();
+  };
+  window.addEventListener('keydown', onKey, true);
+  window.addEventListener('blur', stop);
+}
+
+export function shortcutList(app) {
+  return el('ul', { class: 'keys' }, ACTIONS.map((action) => {
+    const error = store.keyNotice === action ? 'invalid' : store.keyErrors[action];
+    return el('li', {}, el('span', {}, t(`sc_${action}`)),
+      button(`key-${action}`, capturing === action ? t('pressKeys') : shortcut(action), () => capture(app, action), { title: t('changeKeys') }),
+      error && el('p', { class: 'error', role: 'status' }, t(`key_${error}`)));
+  }));
+}
+
+export const languageSelect = (app) => el('label', { class: 'row' }, t('language'),
+  el('select', { id: 'set-lang', onchange: (e) => { app.set('lang', e.target.value); app.render(); } },
+    [['fr', 'Français'], ['en', 'English']].map(([value, label]) => el('option', { value, selected: store.settings.lang === value }, label))));
+
+export function trackingFields(app) {
+  const { settings, trackingError } = store;
+  return [
+    el('label', { class: 'check' },
+      el('input', { id: 'set-tracking', type: 'checkbox', checked: settings.tracking, onchange: (e) => app.setTracking(e.target.checked) }),
+      t('tracking')),
+    el('p', {}, t('trackingInfo')),
+    el('label', { class: 'field' }, t('logPath'),
+      el('input', {
+        id: 'set-path', type: 'text', spellcheck: 'false', value: settings.logPath,
+        onchange: (e) => { app.set('logPath', e.target.value.trim()); if (settings.tracking || trackingError) app.setTracking(true); },
+      })),
+    el('p', { class: trackingError ? 'error' : undefined, role: 'status' },
+      trackingError ? t(`err_${trackingError}`) : t(settings.tracking ? 'trackingOn' : 'trackingOff')),
+  ];
+}
+
+export function settingsView(app) {
+  const { settings } = store;
+  const range = (name, min, max) => el('label', { class: 'row' }, t(name),
+    el('input', { id: `set-${name}`, type: 'range', min, max, step: 1, value: settings[name], oninput: (e) => app.set(name, Number(e.target.value)) }));
+  return [el('div', { class: 'scroll' }, el('div', { class: 'form' },
+    languageSelect(app),
+    el('label', { class: 'row' }, t('theme'),
+      el('select', { id: 'set-theme', onchange: (e) => app.set('theme', e.target.value) },
+        ['slate', 'forest', 'contrast'].map((x) => el('option', { value: x, selected: settings.theme === x }, t(x))))),
+    range('opacity', 30, 100), range('size', 11, 20),
+    el('label', { class: 'check' },
+      el('input', { id: 'set-optional', type: 'checkbox', checked: settings.showOptional, onchange: (e) => app.set('showOptional', e.target.checked) }),
+      t('showOptional')),
+    el('div', { class: 'group' }, trackingFields(app)),
+    el('div', { class: 'group' }, el('strong', {}, t('shortcuts')), el('p', {}, t('shortcutsHint')), shortcutList(app)),
+    button('reset', t('reset'), (e) => {
+      if (e.target.dataset.sure) { store.view = 'guide'; app.setProgress(newState()); app.render(); return; }
+      e.target.dataset.sure = '1';
+      e.target.textContent = t('resetConfirm');
+    }, { class: 'plain-button' }),
+    el('p', { class: 'sub' }, t('notice'))))];
+}

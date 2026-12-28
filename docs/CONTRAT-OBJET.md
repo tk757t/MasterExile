@@ -38,12 +38,12 @@ Fonction pure, sans exception quel que soit le texte. L'objet :
 
 Règles :
 
-- **Rien ne disparaît.** Toute ligne du texte se retrouve dans l'en-tête, une propriété, `lines` ou `notes`. Une ligne d'effet non reconnue reste dans `lines` avec `known: false`. Une ligne conditionnelle (« si… », « tant que… ») n'est pas reconnue comme son équivalent sans condition.
+- **Rien ne disparaît.** Toute ligne du texte se retrouve dans l'en-tête, une propriété, `lines` ou `notes`, ou est entièrement traduite en champ (qualité, niveau, prérequis, corrompu). Une ligne d'effet non reconnue reste dans `lines` avec `known: false`. Une ligne conditionnelle (« si… », « tant que… ») n'est pas reconnue comme son équivalent sans condition.
 - `kind` : `implicit`, `explicit`, `rune`, `enchant`. Les suffixes `(implicit)`, `(rune)`, `(crafted)`, `(desecrated)`, `(fractured)`, `(augmented)`… sont retirés avant la reconnaissance, mais `raw` garde la ligne d'origine.
 - Copie détaillée du jeu : un en-tête `{ Prefix Modifier "…" (Tier: 4) — Mana }` donne le `kind` et n'est pas une ligne d'effet. `+77(65-79)` vaut 77.
 - « Ajoute A à B dégâts » : `value` est la moyenne de A et B, et `range: [A, B]`.
-- Une ligne qui donne deux statistiques a deux entrées dans `stats`. Une réduction a une valeur négative.
-- `local: true` quand l'effet est déjà compté dans les propriétés de l'objet. Armes : `add_*`, `phys_inc`, `attack_speed`, `crit_chance_add`, `crit_chance_inc` (mais pas `accuracy`). Armures et boucliers : `armour`, `armour_inc`, `evasion`, `evasion_inc`, `energy_shield`, `energy_shield_inc`, `block`. Une ligne qui précise « aux Attaques » / « to Attacks » n'est jamais locale.
+- Une ligne qui donne deux statistiques a deux entrées dans `stats`. Une réduction a une valeur négative, sauf `less_requirements` : « 35 % de Réduction » vaut +35, car la statistique désigne déjà une réduction.
+- `local: true` quand l'effet est déjà compté dans les propriétés de l'objet. Armes : `add_*`, `phys_inc`, `attack_speed`, `crit_chance_add`, `crit_chance_inc` (mais pas `accuracy`). Armures et boucliers : `armour`, `armour_inc`, `evasion`, `evasion_inc`, `energy_shield`, `energy_shield_inc`, `block`. Sceptres : `spirit`. Une ligne qui précise « aux Attaques » / « to Attacks » n'est jamais locale.
 - Tolérance d'écriture : espaces insécables, espace avant `:` et `%`, accents et majuscules, apostrophes courbes, virgule décimale, fins de ligne Windows.
 - Gemmes, monnaies et classes non équipables : analysées sans erreur ; leurs textes vont dans `notes` s'ils ne sont pas des effets reconnus.
 
@@ -85,12 +85,12 @@ judge({ item, gear, profile, player })
 ```
 
 - `reasons` : `[{ id, delta, impact }]`, trois au plus, triées par importance ; `impact` positif = avantage du nouvel objet.
-- `unknown` : `[{ code, … }]`, vide sauf si le verdict est `unknown`. Codes : `not_equipment`, `not_worn` (avec `slot`), `unique`, `worn_unique`, `unknown_line` (avec `raw`), `worn_unknown_line` (avec `raw`), `unidentified`, `weapon_type`, `hands`, `no_priorities`.
+- `unknown` : `[{ code, … }]`, vide sauf si le verdict est `unknown`. Codes : `not_equipment`, `not_worn` (avec `slot`), `unique`, `worn_unique`, `unknown_line` (avec `raw`), `worn_unknown_line` (avec `raw`), `unidentified`, `unknown_rarity`, `weapon_type`, `hands`, `no_priorities`.
 - `warnings` : `[{ code: 'level' | 'str' | 'dex' | 'int', need, have }]`, seulement si le joueur a donné la valeur.
-- `details` : `[{ id, before, after, delta, weight, impact }]`, toutes les statistiques des deux objets.
+- `details` : `[{ id, before, after, delta, weight, impact }]`, toutes les statistiques des deux objets, et `ward` (affiché, jamais compté). `capped: true` si une partie du gain dépasse 75 %.
 - `others` : pour un anneau, le résultat de l'autre emplacement, sans son propre `others`.
 - Aux statistiques s'ajoutent `dps_phys` et `dps_elemental` (dégâts par seconde de l'arme, calculés depuis ses propriétés). Les lignes `local` ne sont jamais comptées une deuxième fois. `res_all` est réparti sur `res_fire`, `res_cold`, `res_lightning` ; `all_attributes` sur `str`, `dex`, `int`.
-- `resistances` est ce que montre la fiche de personnage, objet actuel porté. Une résistance qui dépasse 75 % ne vaut rien de plus.
+- `resistances` est ce que montre la fiche de personnage, objet actuel porté. Une résistance qui dépasse 75 % ne vaut rien de plus. Les dégâts de chaos d'une arme comptent comme `add_chaos`.
 
 ## Exemples
 

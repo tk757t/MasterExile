@@ -46,7 +46,7 @@ const AS_STAT = {
 // Une ligne locale n'est ignorée que si la propriété qui la contient déjà est bien présente.
 const ALREADY_IN = {
   armour: ['armour'], armour_inc: ['armour'], evasion: ['evasion'], evasion_inc: ['evasion'],
-  energy_shield: ['energy_shield'], energy_shield_inc: ['energy_shield'], block: ['block'],
+  energy_shield: ['energy_shield'], energy_shield_inc: ['energy_shield'], block: ['block'], spirit: ['spirit'],
   add_phys: ['phys_damage'], phys_inc: ['phys_damage'],
   add_fire: ['fire_damage', 'elemental_damage'], add_cold: ['cold_damage', 'elemental_damage'],
   add_lightning: ['lightning_damage', 'elemental_damage'], add_chaos: ['chaos_damage'],
@@ -182,6 +182,8 @@ function judgeSlot(slot, { item, gear, profile, player }) {
 
   const isUnidentified = (x) => x?.identified === false;
   if (isUnidentified(item) || isUnidentified(worn)) unknown.push({ code: 'unidentified' });
+  // Rareté illisible : l'objet pourrait être un unique à effet spécial.
+  if (item.rarity === null) unknown.push({ code: 'unknown_rarity' });
   if (item.rarity === 'unique') unknown.push({ code: 'unique' });
   if (worn?.rarity === 'unique') unknown.push({ code: 'worn_unique' });
 

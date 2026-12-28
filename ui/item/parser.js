@@ -153,6 +153,8 @@ function headerKind(norm) {
 
 function isLocal(item, stats, option) {
   if (option === 'global') return false;
+  // L'esprit d'un sceptre est une propriété de l'objet ; ailleurs, c'est un bonus à part.
+  if (item.itemClass === 'sceptre' && stats.every((s) => s.id === 'spirit')) return true;
   const ids = WEAPONS.has(item.itemClass) ? WEAPON_STATS : ARMOURS.has(item.itemClass) ? ARMOUR_STATS : null;
   return Boolean(ids) && stats.every((s) => ids.has(s.id));
 }

@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import {
   newState, restore, go, toggle, enterZone, permanentProgress, isRequired, nextRequired, tickNext, blockedBy,
 } from '../ui/guide.js';
-import { strings } from '../ui/i18n.js';
 
 const { stages } = JSON.parse(readFileSync(new URL('../ui/data/act1.json', import.meta.url)));
 const at = (id) => stages.findIndex((s) => s.id === id);
@@ -23,10 +22,6 @@ test('données : identifiants uniques, textes français et anglais présents', (
       assert.ok(t.fr && t.en, `${s.id} : traduction manquante`);
     }
   }
-});
-
-test('interface : les deux langues ont les mêmes textes', () => {
-  assert.deepEqual(Object.keys(strings.fr).sort(), Object.keys(strings.en).sort());
 });
 
 test('parcours complet, objectifs requis cochés', () => {

@@ -1,175 +1,124 @@
-import { newState, restore, go, toggle, enterZone, permanentProgress, key } from './guide.js';
-import { translator } from './i18n.js';
+import { go, enterZone, tickNext, blockedBy } from './guide.js';
+import { parseItem } from './item/parser.js';
+import { store, save, tauri, invoke, t, loadData } from './store.js';
+import { el, button, icon, ICONS } from './dom.js';
+import { guideView, routeView } from './views/guide.js';
+import { itemView } from './views/item.js';
+import { characterView } from './views/character.js';
+import { settingsView } from './views/settings.js';
+import { welcomeView } from './views/welcome.js';
 
-const tauri = window.__TAURI__;
-const invoke = (cmd, args) => (tauri ? tauri.core.invoke(cmd, args) : Promise.reject('app'));
 const panel = document.getElementById('panel');
+const VIEWS = { guide: guideView, route: routeView, item: itemView, character: characterView, settings: settingsView, welcome: welcomeView };
+const TABS = ['guide', 'item', 'character', 'settings'];
 
-const DEFAULTS = {
-  lang: navigator.language.startsWith('fr') ? 'fr' : 'en',
-  theme: 'slate', opacity: 88, size: 14, showOptional: true, tracking: false, logPath: '',
+/** Ce que les écrans peuvent demander. */
+const app = {
+  render,
+  show(view) { store.view = view; render(); },
+  setProgress(next) {
+    if (next === store.progress) return;
+    store.progress = next;
+    updateBlocked();
+    save('progress');
+    render();
+  },
+  update(name, value) { store[name] = value; save(name); render(); },
+  set(name, value) { store.settings[name] = value; save('settings'); applyLook(); },
+  setTracking, applyKeys,
 };
 
-// Réglages et progression restent dans le stockage local de l'application.
-const load = (name) => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
-const save = (name, value) => localStorage.setItem(name, JSON.stringify(value));
-
-function loadSettings() {
-  const raw = load('settings') ?? {};
-  const s = { ...DEFAULTS };
-  for (const k of Object.keys(DEFAULTS)) if (typeof raw[k] === typeof DEFAULTS[k]) s[k] = raw[k];
-  if (!['fr', 'en'].includes(s.lang)) s.lang = DEFAULTS.lang;
-  return s;
+function applyLook() {
+  const { lang, theme, opacity, size } = store.settings;
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dataset.theme = theme;
+  root.style.setProperty('--alpha', opacity / 100);
+  root.style.setProperty('--size', `${size}px`);
 }
 
-const settings = loadSettings();
-let stages = [];
-let state = newState();
-let view = 'guide';
-let locked = false;
-let trackingError = '';
-let t = translator(settings.lang);
-
-/** Crée un élément. Les textes passent toujours par textContent, jamais par du HTML. */
-function el(tag, props = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
-    else if (k in node && typeof v === 'boolean') node[k] = v;
-    else if (v !== undefined && v !== false) node.setAttribute(k, v);
-  }
-  node.append(...children.filter((c) => c != null && c !== false));
-  return node;
+/** Le rappel reste affiché tant que le joueur n'a pas coché ou n'est pas revenu dans la zone de l'étape. */
+function updateBlocked() {
+  const { progress, zone, data: { stages } } = store;
+  const stage = stages[progress.stage];
+  const blocked = blockedBy(progress, stages, zone);
+  if (blocked) store.blocked = { stage: stage.id, ...blocked };
+  else if (store.blocked?.stage !== stage.id || stage.zones.includes(zone)) store.blocked = null;
 }
-const button = (id, label, onclick, props = {}) => el('button', { id, type: 'button', onclick, ...props }, label);
 
-function setState(next) {
-  if (next === state) return;
-  state = next;
-  save('progress', state);
+function onZone(zone) {
+  store.zone = zone;
+  const next = enterZone(store.progress, store.data.stages, zone);
+  if (next !== store.progress) return app.setProgress(next);
+  updateBlocked();
   render();
 }
-function set(name, value) {
-  settings[name] = value;
-  save('settings', settings);
-  applyLook();
+
+function onCheck() {
+  store.view = 'guide';
+  const next = tickNext(store.progress, store.data.stages, store.zone);
+  if (next === store.progress) render();
+  else app.setProgress(next);
 }
-function applyLook() {
-  const root = document.documentElement;
-  root.lang = settings.lang;
-  root.dataset.theme = settings.theme;
-  root.style.setProperty('--alpha', settings.opacity / 100);
-  root.style.setProperty('--size', `${settings.size}px`);
+
+/** Un appui : l'objet copié s'affiche. Un second appui sur le même objet revient au guide. */
+function onItem({ text, error }) {
+  if (store.view === 'welcome') return;
+  if (store.view === 'item' && store.item && (error ? store.item.error === error : store.item.text === text)) {
+    app.show('guide');
+    return;
+  }
+  const parsed = error ? { ok: false, reason: error } : parseItem(text);
+  // Le texte est gardé en mémoire le temps de l'affichage, pour « Enregistrer cet exemple ».
+  store.item = parsed.ok ? { text, item: parsed.item } : { text, error: parsed.reason === 'not_item' && text ? 'unreadable' : parsed.reason };
+  store.itemTab = null;
+  store.notice = null;
+  app.show('item');
 }
 
 function bar() {
-  const tab = (name) => button(`tab-${name}`, t(name), () => { view = name; render(); }, { 'aria-pressed': String(view === name) });
+  const tab = (name) => button(`tab-${name}`, t(name), () => app.show(name), { 'aria-pressed': String(store.view === name) });
+  const tool = (name, onclick) => button(name, icon(ICONS[name]), onclick, { title: t(name), 'aria-label': t(name) });
   return el('div', { class: 'bar', 'data-tauri-drag-region': '' },
-    tab('guide'), tab('route'), tab('settings'),
+    store.view === 'welcome' ? el('strong', { 'data-tauri-drag-region': '' }, 'MasterExile') : TABS.map(tab),
     el('div', { class: 'grow', 'data-tauri-drag-region': '' }),
-    button('lock', t('lock'), () => invoke('set_locked', { locked: true }).catch(() => {})),
-    button('hide', t('hide'), () => invoke('hide').catch(() => {})));
-}
-
-function guideView() {
-  const stage = stages[state.stage];
-  const info = stage.town ? t('town') : t('zoneLevel', { n: stage.level });
-  const steps = stage.steps.filter((s) => settings.showOptional || !s.optional);
-  return [
-    el('div', { class: 'head' },
-      el('h1', {}, stage.name[settings.lang]),
-      el('p', { class: 'sub' }, `${t('act')} · ${info}${stage.optional ? ` · ${t('optional')}` : ''}`)),
-    el('ul', { class: 'steps' }, ...steps.map((s) => {
-      const tag = s.permanent ? t('permanent') : s.optional ? t('optional') : '';
-      const extra = [tag, s.reward?.[settings.lang]].filter(Boolean).join(settings.lang === 'fr' ? ' : ' : ': ');
-      return el('li', {}, el('label', { class: 'step' },
-        el('input', {
-          id: `step-${s.id}`, type: 'checkbox', checked: Boolean(state.done[key(stage, s)]),
-          onchange: () => setState(toggle(state, stages, state.stage, s.id)),
-        }),
-        el('span', {}, el('span', { class: 'text' }, s.text[settings.lang]),
-          extra && el('small', { class: s.permanent ? 'bonus' : undefined }, extra))));
-    })),
-    locked && el('p', { class: 'note' }, t('lockedHint')),
-    el('div', { class: 'nav' },
-      button('prev', t('previous'), () => setState(go(state, stages, state.stage - 1)), { disabled: state.stage === 0 }),
-      el('span', { class: 'sub' }, t('stageOf', { a: state.stage + 1, b: stages.length })),
-      button('next', t('next'), () => setState(go(state, stages, state.stage + 1)), { disabled: state.stage === stages.length - 1 })),
-  ];
-}
-
-function routeView() {
-  const p = permanentProgress(state, stages);
-  return [
-    el('div', { class: 'head' }, el('p', { class: 'sub' }, t('rewards', { a: p.done, b: p.total }))),
-    el('div', { class: 'scroll' }, el('ol', { class: 'route' }, ...stages.map((s, i) => {
-      const done = s.steps.filter((x) => state.done[key(s, x)]).length;
-      return el('li', {}, button(`stage-${s.id}`, el('span', {}, s.name[settings.lang]), () => {
-        view = 'guide';
-        state = go(state, stages, i);
-        save('progress', state);
-        render();
-      }, { 'data-count': `${done}/${s.steps.length}`, class: done === s.steps.length ? 'complete' : undefined, 'aria-current': i === state.stage ? 'step' : undefined }));
-    }))),
-  ];
-}
-
-function settingsView() {
-  const select = (name, options) => el('label', { class: 'row' }, t(name === 'lang' ? 'language' : name),
-    el('select', { id: `set-${name}`, onchange: (e) => { set(name, e.target.value); t = translator(settings.lang); render(); } },
-      ...options.map(([value, label]) => el('option', { value, selected: settings[name] === value }, label))));
-  const range = (name, min, max, step) => el('label', { class: 'row' }, t(name),
-    el('input', { id: `set-${name}`, type: 'range', min, max, step, value: settings[name], oninput: (e) => set(name, Number(e.target.value)) }));
-  const status = trackingError ? t(`err_${trackingError}`) : t(settings.tracking ? 'trackingOn' : 'trackingOff');
-  const keys = [['Ctrl+Shift+G', 'sc_toggle'], ['Ctrl+Shift+L', 'sc_lock'], ['Ctrl+Shift+← →', 'sc_nav']];
-  return [el('div', { class: 'scroll' }, el('div', { class: 'form' },
-    select('lang', [['fr', 'Français'], ['en', 'English']]),
-    select('theme', ['slate', 'forest', 'contrast'].map((x) => [x, t(x)])),
-    range('opacity', 30, 100, 1), range('size', 11, 20, 1),
-    el('label', { class: 'check' },
-      el('input', { id: 'set-optional', type: 'checkbox', checked: settings.showOptional, onchange: (e) => set('showOptional', e.target.checked) }),
-      t('showOptional')),
-    el('div', { class: 'group' },
-      el('label', { class: 'check' },
-        el('input', { id: 'set-tracking', type: 'checkbox', checked: settings.tracking, onchange: (e) => setTracking(e.target.checked) }),
-        t('tracking')),
-      el('p', {}, t('trackingInfo')),
-      el('label', { class: 'field' }, t('logPath'),
-        el('input', { id: 'set-path', type: 'text', spellcheck: 'false', value: settings.logPath,
-          onchange: (e) => { set('logPath', e.target.value.trim()); if (settings.tracking || trackingError) setTracking(true); } })),
-      el('p', { class: trackingError ? 'error' : undefined, role: 'status' }, status)),
-    el('div', { class: 'group' }, el('strong', {}, t('shortcuts')),
-      el('dl', { class: 'keys' }, ...keys.flatMap(([k, d]) => [el('dt', {}, k), el('dd', {}, t(d))]))),
-    button('reset', t('reset'), (e) => {
-      if (e.target.dataset.sure) { view = 'guide'; setState(newState()); return; }
-      e.target.dataset.sure = '1';
-      e.target.textContent = t('resetConfirm');
-    }, { class: 'reset' }),
-    el('p', { class: 'sub' }, t('notice'))))];
+    store.view !== 'welcome' && tool('lock', () => invoke('set_locked', { locked: true }).catch(() => {})),
+    tool('hide', () => invoke('hide').catch(() => {})));
 }
 
 function render() {
+  const { view, locked } = store;
   const focused = document.activeElement?.id;
   const scroll = panel.querySelector('.scroll')?.scrollTop ?? 0;
   const before = panel.dataset.view;
-  panel.dataset.view = view;
+  const open = new Set([...panel.querySelectorAll('details[open]')].map((d) => d.id));
+  // Verrouillé, seuls le guide et l'objet se lisent sans souris.
+  const shown = locked && !['guide', 'item', 'welcome'].includes(view) ? 'guide' : view;
+  panel.dataset.view = shown;
   panel.classList.toggle('locked', locked);
-  const body = locked || view === 'guide' ? guideView() : view === 'route' ? routeView() : settingsView();
-  panel.replaceChildren(bar(), ...body.filter(Boolean));
+  panel.replaceChildren(bar(), ...VIEWS[shown](app).flat(Infinity).filter(Boolean));
+  if (before === shown) for (const d of panel.querySelectorAll('details')) if (open.has(d.id)) d.open = true;
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
-  if (before === view && panel.querySelector('.scroll')) panel.querySelector('.scroll').scrollTop = scroll;
+  const area = panel.querySelector('.scroll');
+  if (before === shown && area) area.scrollTop = scroll;
   else panel.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });
 }
 
 async function setTracking(on) {
-  trackingError = '';
+  store.trackingError = '';
   try {
-    await (on ? invoke('start_tracking', { path: settings.logPath }) : invoke('stop_tracking'));
+    await (on ? invoke('start_tracking', { path: store.settings.logPath }) : invoke('stop_tracking'));
   } catch (error) {
-    trackingError = ['not_found', 'wrong_file', 'app'].includes(error) ? error : 'other';
+    store.trackingError = ['not_found', 'wrong_file', 'app'].includes(error) ? error : 'other';
     if (on) invoke('stop_tracking').catch(() => {});
   }
-  set('tracking', on && !trackingError);
+  app.set('tracking', on && !store.trackingError);
+  render();
+}
+
+/** Active les raccourcis choisis. Sans argument : ceux des réglages. */
+async function applyKeys(keys = store.settings.keys) {
+  store.keyErrors = await invoke('set_shortcuts', { keys }).catch(() => ({}));
   render();
 }
 
@@ -182,19 +131,22 @@ async function start() {
     }).observe(panel);
   }
   try {
-    stages = (await (await fetch('data/act1.json')).json()).stages;
+    await loadData();
   } catch {
     panel.append(el('p', { class: 'note' }, t('loadError')));
     return;
   }
-  state = restore(load('progress'), stages);
+  if (!store.settings.welcomed) store.view = 'welcome';
   render();
   if (!tauri) return;
   const { listen } = tauri.event;
-  await listen('zone', (e) => setState(enterZone(state, stages, e.payload)));
-  await listen('step', (e) => setState(go(state, stages, state.stage + e.payload)));
-  await listen('locked', (e) => { locked = e.payload; render(); });
-  if (settings.tracking) setTracking(true);
+  await listen('zone', (e) => onZone(e.payload));
+  await listen('step', (e) => { store.view = 'guide'; app.setProgress(go(store.progress, store.data.stages, store.progress.stage + e.payload)); });
+  await listen('check', onCheck);
+  await listen('item', (e) => onItem(e.payload));
+  await listen('locked', (e) => { store.locked = e.payload; render(); });
+  await applyKeys();
+  if (store.settings.tracking) setTracking(true);
 }
 
 start();
