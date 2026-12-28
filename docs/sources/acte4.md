@@ -1,5 +1,10 @@
 # Sources de l'acte 4
 
+**Vérifié par un deuxième agent le 28 décembre 2026.**
+- **Contrôlé** : ordre, boss, niveaux, bonus permanents, caractère facultatif, noms français des zones et des quêtes. Identifiants relus : Isle of Kin, Volcanic Warrens, Kedge Bay, Whakapanu Island, Singing Caverns, Trial of the Ancestors, Abandoned Prison, Shrike Island et Arastas.
+- **Corrigé** : Charte-partie prise auprès de Rog avant Makoru ; étape de campement ajoutée après les îles ; passage par Marcheroi avant la scène de l'Arme ; Matiki signalé aux deux endroits possibles ; Pièce d'argent confirmée ; récompense de la Bête aveugle présentée avec ses deux versions.
+- **Pas contrôlé** : les autres identifiants (Kingsmarch, Journey's End, Eye of Hinekora, Halls of the Dead, Solitary Confinement, The Excavation, Ngakanu, Heart of the Tribe, Plunder's Point), repris de l'auteur ; les noms français de Krutog, de Diamora, du Fléau des Cieux et du Prisonnier ; la Perle fredonnante au-delà de PoE2DB ; la Maison d'assemblée. Le wiki poe2wiki.net refuse la lecture automatique. Rien n'a été vu en jeu.
+
 Les textes de `ui/data/act4.json` sont écrits pour MasterExile. Seuls des faits viennent de ces pages, consultées le 28 décembre 2026 (jeu en 1.0.1). Elles ont souvent été lues dans une copie enregistrée en décembre 2026. Rien n'a été vérifié en jeu.
 
 | Source | Version | Ce qu'elle appuie |
@@ -37,19 +42,23 @@ L'Enseignement de Rakiata donne : 15 % de l'armure contre les dégâts élément
 ## Désaccords et choix
 
 - **Ordre des îles.** poexile, ConquestCapped et Overgear donnent le même, repris ici. games.gg commence par Whakapanu.
-- **Îles nécessaires.** Selon Overgear, trois des quatre boss (Krutog, le Prisonnier, Diamora, le Fléau des Cieux) portent une pièce de l'Arme et le quatrième garde Matiki : il faut faire les quatre. poexile demande trois pièces sur quatre boss, mais note la Prison comme facultative. Ici, ces quatre îles sont obligatoires.
+- **Îles nécessaires.** Selon Overgear, trois des quatre boss (Krutog, le Prisonnier, Diamora, le Fléau des Cieux) portent une pièce de l'Arme et le quatrième garde Matiki : il faut faire les quatre. poexile demande trois pièces sur quatre boss, mais note la Prison comme facultative. PoE2DB classe à part les quêtes de la Prison et de Whakapanu comme facultatives, mais « The Search » compte trois pièces parmi ces quatre boss. Ici, ces quatre îles sont obligatoires : on ne sait pas d'avance laquelle garde Matiki. Qui part pour Arastas avec trois pièces n'est pas bloqué, le guide suit.
 - **Baie des Ancres et Fin du voyage.** Facultatives pour l'histoire selon Overgear ; ConquestCapped compte Hartlin parmi les boss obligatoires. Ici : facultatives, avec un bonus permanent.
 - **Œil d'Hinekora et suite.** Facultatifs selon poexile, Overgear et PoE2DB ; ConquestCapped compte Yama parmi les boss obligatoires. Ici : facultatifs, avec des bonus permanents.
-- **Où est Matiki.** Terriers volcaniques (poexile, PoE2DB), Cavernes chantonnantes (ConquestCapped, games.gg), ou variable selon la ligue (Overgear). Le guide ne nomme pas l'île.
-- **Bête aveugle.** Rune vierge majeure selon poexile et ConquestCapped ; Potion de Sulfite (+10 % à la Résistance à la foudre, permanent) selon Overgear et PoE2DB. Les listes de bonus 1.0 de poexile, ConquestCapped et Mobalytics ne citent pas la potion : elle n'est pas comptée comme bonus permanent.
-- **Pièce d'argent.** Remise à Navali dans l'Épreuve des Ancêtres selon poexile et ConquestCapped ; la description de l'objet sur PoE2DB dit « dans Les Couloirs des Morts ».
+- **Où est Matiki.** Terriers volcaniques (poexile, PoE2DB), Cavernes chantonnantes (ConquestCapped, games.gg), ou variable selon la ligue (Overgear). games.gg précise que la cage a changé de place. Le guide nomme les deux endroits, à confirmer.
+- **Bête aveugle.** Rune vierge majeure selon poexile et ConquestCapped ; Potion de Sulfite (+10 % à la Résistance à la foudre, permanent) selon Overgear et PoE2DB. Les listes de bonus 1.0 de poexile, ConquestCapped et Mobalytics ne citent pas la potion : elle n'est pas comptée comme bonus permanent. Deux sources contre deux : le guide cite les deux récompenses.
+- **Pièce d'argent.** Remise à Navali dans l'Épreuve des Ancêtres selon poexile et ConquestCapped ; la [quête sur PoE2DB](https://poe2db.tw/us/Trial_of_the_Ancestors) dit la même chose. Seule la description de l'objet dit « dans Les Couloirs des Morts », où se trouve le portail. Tranché.
 - **Déesse de la Justice.** Prison abandonnée selon ConquestCapped, Overgear, games.gg, Mobalytics, PoE2DB et la page campagne de poexile ; Mitard selon sa page des récompenses.
 - **Aileron de requin.** Donné à Kaimana au quai de Marcheroi selon ConquestCapped et Overgear ; à Ngakanu selon games.gg.
-- **Après Bénédictus.** poexile et PoE2DB placent la scène de l'Arme avant le retour à Marcheroi. Overgear fait passer par Marcheroi, puis revenir à l'Excavation.
+- **Après Bénédictus.** [PoE2DB](https://poe2db.tw/us/The_Search) (étapes 42 à 49) et Overgear donnent : Site excavé, Marcheroi (Rhodri), retour à l'Excavation pour la scène de l'Arme, Marcheroi (Rhodri), Ngakanu. poexile ne cite pas ce détour. Le guide suit les deux premiers.
+- **Début des « Brumes obscures ».** La [quête sur PoE2DB](https://poe2db.tw/us/Dark_Mists) fait invoquer Tujen à la Fin du voyage, sans passage par Tujen à Marcheroi au départ. Les deux sont dans le guide, à confirmer.
+- **Après Tavakai.** PoE2DB décrit la guérison de Tavakai et Makoru par l'Encapuchonné, seule source trouvée.
 - **Cloches d'Arastas.** 3 orbes royaux et 3 orbes exaltés (ConquestCapped, Mobalytics) ; selon l'heure du jour d'après poexile. Aucun nombre n'est écrit.
 
 ## À confirmer en jeu
 
-Marqués `confirm` : la récompense de la Bête aveugle, l'emplacement de Matiki, l'endroit où donner la Pièce d'argent, la scène de l'Arme.
+Marqués `confirm` : la récompense de la Bête aveugle, l'emplacement de Matiki, le début des « Brumes obscures », le détour par Marcheroi avant la scène de l'Arme, la Maison d'assemblée, la scène après Tavakai.
 
-Aussi à vérifier : le caractère facultatif de la Baie des Ancres et de l'Œil d'Hinekora ; les noms du marin écorché, du coffre du mort, du pirate pétrifié, du nid de cadavres et des cloches dorées, traduits ici faute de nom français trouvé.
+La Baie des Ancres et l'Œil d'Hinekora sont bien facultatifs : la quête principale de PoE2DB ne les cite pas, et Overgear le dit aussi.
+
+Aussi à vérifier : les noms du marin écorché, du coffre du mort, du pirate pétrifié, du nid de cadavres et des cloches dorées, traduits ici faute de nom français trouvé.

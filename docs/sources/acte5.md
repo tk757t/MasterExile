@@ -1,5 +1,10 @@
 # Sources de l'acte 5
 
+**Vérifié par un deuxième agent le 28 décembre 2026.**
+- **Contrôlé** : ordre des 18 zones, niveaux, boss, bonus permanents, caractère facultatif, noms français des zones, quêtes et boss. Identifiants relus : Oriath Harbour, Plaza of Patrons, Eternal Pantheon, The Hallowed Tombs et Blighted Crypt.
+- **Corrigé** : prise du Livre de Spécialisation après Thrax ajoutée ; règle du cercle de statues reformulée. Tranché : accès à l'Antre du plaisir dès les Domaines déchus, Phanos et Caelus facultatifs, nom « Fiole mystérieuse ».
+- **Pas contrôlé** : les 13 autres identifiants, repris de l'auteur ; le nom français d'Urséa et la clé de l'Amiral en français ; le trajet exact vers l'acte 6. Rien n'a été vu en jeu.
+
 Les textes de `ui/data/act5.json` sont écrits pour MasterExile. Seuls des faits viennent de ces pages, consultées le 28 décembre 2026. Certaines ont été lues dans une copie enregistrée plus tôt, dont la date est indiquée. Elles décrivent la version 1.0 ; seule poexile.com dit s'appuyer sur les fichiers de la 1.0.1. Rien n'a été vérifié en jeu.
 
 | Source | Date | Utilisée pour |
@@ -33,9 +38,9 @@ ConquestCapped, Overgear et KeenGamer donnent les quatre, et le total de poexile
 
 ## À confirmer en jeu
 
-- **Fiole mystérieuse** : ce nom vient de la page de quête ; la page de l'objet garde le nom anglais. La quête cite aussi un « Don du Grand fondu », dont le rôle n'est pas expliqué.
-- **Livre de Spécialisation de la Grande arène** : la quête cite Cédrus et Elwynian, sans dire si un seul suffit. Le guide dit de parler aux deux.
-- **Passage à l'acte 6** : les sources décrivent la scène de fin, pas le trajet exact vers « All That Remains ».
+- **Fiole mystérieuse** : nom lu sur la page de quête et sur celle de l'acte 5 ; seule la page de l'objet garde le nom anglais. La quête cite aussi un « Don du Grand fondu », dont le rôle n'est pas expliqué.
+- **Livre de Spécialisation de la Grande arène** : la quête cite Cédrus et Elwynian, sans dire si un seul suffit. La quête sur PoE2DB prévoit de le prendre auprès de l'un ou de l'autre, et ConquestCapped aussi. Le guide dit de parler aux deux.
+- **Passage à l'acte 6** : les sources décrivent la scène de fin, pas le trajet exact vers « All That Remains ». Selon [timesaver.gg](https://timesaver.gg/blog/poe2-act-5-act-6-walkthrough-zone-order) (18 décembre 2026), ce campement est relié à la Place du Sauveur.
 
 ## Hors de la route
 
