@@ -3,7 +3,8 @@
 **Vérifié par un deuxième agent le 28 décembre 2026.**
 - **Contrôlé** : ordre des 18 zones, niveaux, boss, bonus permanents, caractère facultatif, noms français des zones, quêtes et boss. Identifiants relus : Oriath Harbour, Plaza of Patrons, Eternal Pantheon, The Hallowed Tombs et Blighted Crypt.
 - **Corrigé** : prise du Livre de Spécialisation après Thrax ajoutée ; règle du cercle de statues reformulée. Tranché : accès à l'Antre du plaisir dès les Domaines déchus, Phanos et Caelus facultatifs, nom « Fiole mystérieuse ».
-- **Pas contrôlé** : les 13 autres identifiants, repris de l'auteur ; le nom français d'Urséa et la clé de l'Amiral en français ; le trajet exact vers l'acte 6. Rien n'a été vu en jeu.
+- **Identifiants** : seconde relecture terminée le 28 décembre 2026, sur la page PoE2DB de chaque zone. Les 13 qui manquaient sont relus : `G5_town`, `G5_2`, `G5_3_1`, `G5_4`, `G5_6` et `G5_9` à `G5_16`. Identifiants, actes et niveaux sont identiques à ceux du guide, sans correction ; un campement n'a pas de niveau dans le guide. Pages lues par un outil qui résume, souvent dans une copie en cache de décembre 2026. Restants : aucun.
+- **Pas contrôlé** : le nom français d'Urséa et la clé de l'Amiral en français ; le trajet exact vers l'acte 6. Rien n'a été vu en jeu.
 
 Les textes de `ui/data/act5.json` sont écrits pour MasterExile. Seuls des faits viennent de ces pages, consultées le 28 décembre 2026. Certaines ont été lues dans une copie enregistrée plus tôt, dont la date est indiquée. Elles décrivent la version 1.0 ; seule poexile.com dit s'appuyer sur les fichiers de la 1.0.1. Rien n'a été vérifié en jeu.
 
