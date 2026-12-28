@@ -32,6 +32,8 @@ const EQUAL_POINTS = 3;
 const EQUAL_SHARE = 0.1;
 const NEGLIGIBLE_SHARE = 0.03; // sur deux gros objets, 3 % d'écart ne se sent pas, même en points
 const RESISTANCE_CAP = 75;
+// CHOIX DU PROJET, pas un fait du jeu : un point de résistance gagné ou perdu sous 0 compte double.
+const NEGATIVE_FACTOR = 2;
 
 const SPLIT = {
   res_all: ['res_fire', 'res_cold', 'res_lightning'],
@@ -111,11 +113,18 @@ function measure(item) {
   return { totals, unclear, reload };
 }
 
-/** Gain utile d'une résistance : ce qui dépasse 75 % ne vaut rien. Sans valeur donnée, écart brut. */
-function usefulDelta(id, delta, player) {
+/** Points gagnés ou perdus sous une limite, en partant de la résistance du joueur. */
+const deltaBelow = (limit, have, delta) => Math.min(limit, have + delta) - Math.min(limit, have);
+
+/**
+ * Écart utile d'une résistance : ce qui dépasse 75 % ne vaut rien. Sans valeur donnée, écart brut.
+ * `counted` ajoute le poids des points sous 0, à la perte comme au gain : inverser un échange inverse son impact.
+ */
+function resistanceDelta(id, delta, player) {
   const have = id.startsWith('res_') ? own(own(player, 'resistances'), id.slice(4)) : undefined;
-  if (!Number.isFinite(have)) return delta;
-  return Math.min(RESISTANCE_CAP, have + delta) - Math.min(RESISTANCE_CAP, have);
+  if (!Number.isFinite(have)) return { useful: delta, counted: delta };
+  const useful = deltaBelow(RESISTANCE_CAP, have, delta);
+  return { useful, counted: useful + (NEGATIVE_FACTOR - 1) * deltaBelow(0, have, delta) };
 }
 
 /** Une résistance maximale ne sert que si la résistance touche déjà sa limite. L'élément n'étant pas connu, il faut les trois. */
@@ -141,8 +150,8 @@ function compare(before, after, profile, player) {
     // `ward` n'a pas d'unité : affiché, jamais compté.
     const unit = (UNITS[id] ?? Infinity) * (id.startsWith('dps_') ? bestDps : 1);
     const idle = id === 'max_res' && !atCap(player);
-    const useful = idle ? 0 : usefulDelta(id, a - b, player);
-    const impact = (useful / unit) * weight;
+    const { useful, counted } = resistanceDelta(id, a - b, player);
+    const impact = idle ? 0 : (counted / unit) * weight;
     score += impact;
     importance += ((Math.abs(a) + Math.abs(b)) / unit) * weight;
     details.push({
