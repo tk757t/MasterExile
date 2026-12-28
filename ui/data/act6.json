@@ -23,7 +23,7 @@
       "name": { "fr": "Le Rêve d'Asala", "en": "Asala's Dream" },
       "steps": [
         { "id": "asala-hooded", "text": { "fr": "Explorer le rêve et parler à l'Encapuchonné.", "en": "Explore the dream and talk to The Hooded One." } },
-        { "id": "kaladi", "optional": true, "confirm": true, "text": { "fr": "Tuer Serene Interloper pour libérer Kaladi.", "en": "Kill the Serene Interloper to free Kaladi." } },
+        { "id": "kaladi", "optional": true, "confirm": true, "text": { "fr": "Trouver la rencontre « Serene Interloper » pour libérer Kaladi, la prêtresse.", "en": "Find the “Serene Interloper” encounter to free Kaladi, the priestess." } },
         { "id": "asala-boss", "text": { "fr": "Vaincre Asala, la Sekhema divine. Elle inflige surtout des dégâts de froid.", "en": "Defeat Asala, the Divine Sekhema. She deals mostly cold damage." } },
         { "id": "asala-cocoon", "text": { "fr": "Ouvrir le Cocon et parler à Asala.", "en": "Open the Cocoon and talk to Asala." } }
       ]
@@ -42,7 +42,7 @@
       "name": { "fr": "Le Rêve de Tavakai", "en": "Tavakai's Dream" },
       "steps": [
         { "id": "tavakai-hooded", "text": { "fr": "Explorer le rêve et parler à l'Encapuchonné.", "en": "Explore the dream and talk to The Hooded One." } },
-        { "id": "tavakai-boss", "text": { "fr": "Vaincre Tavakai, le Ngakuramakoi. Il frappe surtout au corps à corps.", "en": "Defeat Tavakai, the Ngakuramakoi. He mostly fights in melee." } },
+        { "id": "tavakai-boss", "text": { "fr": "Vaincre Tavakai, le Ngakuramakoi. Il inflige surtout des dégâts physiques.", "en": "Defeat Tavakai, the Ngakuramakoi. He deals mostly physical damage." } },
         { "id": "tavakai-cocoon", "text": { "fr": "Ouvrir le Cocon et parler à Tavakai.", "en": "Open the Cocoon and talk to Tavakai." } }
       ]
     },
@@ -84,7 +84,7 @@
       "id": "ziggurat-refuge-end", "zones": ["G_Endgame_Town"], "town": true,
       "name": { "fr": "Le Refuge de la Ziggourat", "en": "The Ziggurat Refuge" },
       "steps": [
-        { "id": "doryani-book", "permanent": true, "confirm": true, "text": { "fr": "Parler à Doryani, puis utiliser le Livre de Spécialisation qu'il donne.", "en": "Talk to Doryani, then use the Book of Specialisation he gives you." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "doryani-book", "permanent": true, "text": { "fr": "Parler à Doryani, puis utiliser le Livre de Spécialisation qu'il donne.", "en": "Talk to Doryani, then use the Book of Specialisation he gives you." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
         { "id": "campaign-done", "text": { "fr": "Campagne finie : passer aux cartes avec Doryani. MasterExile ne couvre pas encore l'après-campagne.", "en": "Campaign complete: move on to maps with Doryani. MasterExile does not cover the endgame yet." } }
       ]
     }
