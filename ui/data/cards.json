@@ -1,0 +1,71 @@
+{
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "sources": {
+    "gameriv-death": "https://gameriv.com/path-of-exile-2-death-recap-guide/",
+    "mobalytics-death": "https://mobalytics.gg/poe-2/guides/death-summary",
+    "gamerguru-death": "https://gamerguru.net/pc-games/path-of-exile-2-death-recap",
+    "factory-mistakes": "https://guides-factory.com/guides/poe2-beginner-mistakes",
+    "metaroad-defences": "https://metaroad.gg/poe2/walkthroughs/poe2-defences-explained",
+    "conquest-crafting": "https://conquestcapped.com/guides/fr/path-of-exile-2/crafting/",
+    "poexile-rewards": "https://poexile.com/campaign/rewards/",
+    "conquest-permanent": "https://conquestcapped.com/guides/path-of-exile-2/permanent-stats/"
+  },
+  "cards": [
+    {
+      "id": "death", "category": "mechanic", "confirm": true,
+      "sources": ["gameriv-death", "mobalytics-death", "gamerguru-death"],
+      "title": { "fr": "Comprendre sa mort", "en": "Understanding your death" },
+      "what": { "fr": "L'écran de mort propose un résumé : les dégâts reçus, leur type, la part évitée par vos défenses et les monstres responsables.", "en": "The death screen offers a summary: the damage you took, its type, the share your defences prevented and the monsters responsible." },
+      "when": { "fr": "Quand vous mourez sans comprendre pourquoi, ou plusieurs fois au même endroit.", "en": "When you die without knowing why, or several times in the same place." },
+      "mistake": { "fr": "Ressusciter tout de suite. Ouvrez le résumé avant : rien ne confirme qu'on puisse le rouvrir ensuite.", "en": "Resurrecting right away. Open the summary first: nothing confirms that you can open it again afterwards." },
+      "steps": [
+        { "fr": "Avant de ressusciter, cliquez sur la petite icône de graphique en barres, à côté des boutons de résurrection.", "en": "Before you resurrect, click the small bar chart icon next to the resurrect buttons." },
+        { "fr": "Cherchez le type de dégâts le plus élevé et la part que vos défenses ont évitée.", "en": "Look for the highest damage type and the share your defences prevented." },
+        { "fr": "Feu, froid ou foudre, et peu de dégâts évités : regardez cette résistance.", "en": "Fire, cold or lightning, with little of it prevented: check that resistance." },
+        { "fr": "Dégâts physiques : regardez votre armure, votre vie, votre blocage ou votre évasion.", "en": "Physical damage: check your armour, life, block or evasion." },
+        { "fr": "Beaucoup de coups en très peu de temps : revoyez votre placement, pour ne pas rester entouré.", "en": "Many hits in a very short time: work on your positioning, so you do not stay surrounded." }
+      ],
+      "details": { "fr": "Le résumé montre aussi la durée, le nombre de coups et les effets actifs. En anglais, l'icône s'appelle « Show Death Summary » ; son nom français reste à confirmer.", "en": "The summary also shows the time span, the number of hits and the active effects. The icon's tooltip reads \"Show Death Summary\"." },
+      "see": ["resistances"]
+    },
+    {
+      "id": "resistances", "category": "stat",
+      "sources": ["factory-mistakes", "metaroad-defences"],
+      "title": { "fr": "Les résistances", "en": "Resistances" },
+      "what": { "fr": "Chaque résistance réduit les dégâts de son type : feu, froid, foudre ou chaos. À 40 % de résistance au feu, vous recevez 40 % de dégâts de feu en moins.", "en": "Each resistance reduces damage of its type: fire, cold, lightning or chaos. With 40% fire resistance, you take 40% less fire damage." },
+      "when": { "fr": "À chaque changement d'acte : vos résistances au feu, au froid et à la foudre baissent alors de 10 points.", "en": "Each time you reach a new act: your fire, cold and lightning resistances then drop by 10 points." },
+      "mistake": { "fr": "Laisser une résistance passer sous zéro. Vous recevez alors plus de dégâts de ce type que sans aucune résistance.", "en": "Letting a resistance fall below zero. You then take more damage of that type than with no resistance at all." },
+      "steps": [
+        { "fr": "Ouvrez votre fiche de personnage et regardez le feu, le froid et la foudre.", "en": "Open your character panel and check fire, cold and lightning." },
+        { "fr": "Commencez par la plus basse. Cherchez-la sur les anneaux, l'amulette, la ceinture et les bottes.", "en": "Start with the lowest one. Look for it on rings, amulets, belts and boots." },
+        { "fr": "Occupez-vous du chaos ensuite : il est à part et plus rare sur les objets.", "en": "Deal with chaos afterwards: it is separate and harder to find on gear." }
+      ],
+      "details": { "fr": "Maximum par défaut : 75 %. Malus : 0 à l'acte 1, -10 à l'acte 2, -20 à l'acte 3, et ainsi de suite jusqu'à -60 après la campagne.", "en": "Default maximum: 75%. Penalty: 0 in Act 1, -10 in Act 2, -20 in Act 3, and so on down to -60 after the campaign." },
+      "see": ["death", "permanent-bonuses"]
+    },
+    {
+      "id": "rarity", "category": "item",
+      "sources": ["conquest-crafting"],
+      "title": { "fr": "La rareté des objets", "en": "Item rarity" },
+      "what": { "fr": "La couleur du nom indique la rareté : blanc pour normal, bleu pour magique, jaune pour rare, orange pour unique. Elle dit combien de modificateurs l'objet peut avoir.", "en": "The name's colour shows the rarity: white for normal, blue for magic, yellow for rare, orange for unique. It tells how many modifiers the item can have." },
+      "when": { "fr": "Quand vous triez votre butin ou choisissez un objet à améliorer.", "en": "When you sort your loot or choose an item to improve." },
+      "mistake": { "fr": "Choisir un objet pour sa seule couleur. Un objet rare dont les modificateurs ne vous servent pas peut être moins utile qu'un objet magique bien choisi.", "en": "Picking an item for its colour alone. A rare item whose modifiers do not help you can be less useful than a well-chosen magic one." },
+      "details": { "fr": "Normal : 0 modificateur. Magique : 2 au plus. Rare : 6 au plus (4 pour un joyau). Unique : modificateurs fixes. Le modificateur implicite de la base ne compte pas.", "en": "Normal: 0 modifiers. Magic: up to 2. Rare: up to 6 (4 for a jewel). Unique: fixed modifiers. The base item's implicit modifier does not count." }
+    },
+    {
+      "id": "permanent-bonuses", "category": "mechanic",
+      "sources": ["poexile-rewards", "conquest-permanent"],
+      "title": { "fr": "Les bonus permanents", "en": "Permanent bonuses" },
+      "what": { "fr": "Certains boss et certaines quêtes de la campagne améliorent votre personnage pour toujours : résistances, vie, Esprit ou points de talent.", "en": "Some campaign bosses and quests improve your character for good: resistances, life, Spirit or passive points." },
+      "when": { "fr": "Pendant toute la campagne, surtout avant de quitter un acte.", "en": "Throughout the campaign, especially before you leave an act." },
+      "mistake": { "fr": "Croire que l'histoire les donne d'office. Elle peut se terminer sans eux, et rien ne vous oblige à les prendre.", "en": "Thinking the story hands them to you. It can be finished without them, and nothing forces you to get them." },
+      "steps": [
+        { "fr": "Si la récompense est un objet, comme un crâne ou un livre, utilisez-le pour recevoir le bonus.", "en": "If the reward is an item, such as a skull or a book, use it to receive the bonus." },
+        { "fr": "Un oubli ? Reprenez un point de passage vers la zone et terminez le combat ou la quête.", "en": "Missed one? Take a waypoint back to the area and finish the fight or quest." }
+      ],
+      "details": { "fr": "Exemples de l'acte 1 : +10 % à la Résistance au froid (Beira), +30 d'Esprit (Roi dans les Brumes), +20 de Vie maximale (Moultecierge).", "en": "Examples from Act 1: +10% to Cold Resistance (Beira), +30 to Spirit (The King in the Mists), +20 to maximum Life (Candlemass)." },
+      "see": ["resistances"]
+    }
+  ]
+}
