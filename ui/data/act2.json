@@ -1,0 +1,207 @@
+{
+  "act": 2,
+  "gameVersion": "1.0.1",
+  "checked": "2026-12-28",
+  "stages": [
+    {
+      "id": "vastiri-outskirts", "zones": ["G2_1"], "level": 16,
+      "name": { "fr": "Abords de la Vastiri", "en": "Vastiri Outskirts" },
+      "steps": [
+        { "id": "rathbreaker", "text": { "fr": "Défendre la caravane contre les hyènes et tuer Brise-muraille.", "en": "Defend the caravan from the hyenas and kill Rathbreaker." } },
+        { "id": "board-caravan", "text": { "fr": "Parler à Zarka, puis monter dans la caravane.", "en": "Talk to Zarka, then board the caravan." }, "reward": { "fr": "Gemme d'aptitude brute (niveau 5) et or", "en": "Uncut Skill Gem (level 5) and gold" } }
+      ]
+    },
+    {
+      "id": "caravan-arrival", "zones": ["G2_town"], "town": true,
+      "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
+      "steps": [
+        { "id": "desert-map", "text": { "fr": "Parler à l'Encapuchonné, puis à Sekhema Asala pour débloquer la Carte du Désert.", "en": "Talk to The Hooded One, then to Sekhema Asala to unlock the Desert Map." } },
+        { "id": "to-quarry", "text": { "fr": "Sur la Carte du Désert, choisir la Carrière de Mawdun.", "en": "On the Desert Map, choose Mawdun Quarry." } }
+      ]
+    },
+    {
+      "id": "mawdun-quarry", "zones": ["G2_10_1"], "level": 17,
+      "name": { "fr": "Carrière de Mawdun", "en": "Mawdun Quarry" },
+      "steps": [
+        { "id": "war-cache", "optional": true, "text": { "fr": "Ouvrir la Cache de guerre faridun.", "en": "Open the Faridun War Cache." }, "reward": { "fr": "Orbe d'artificier", "en": "Artificer's Orb" } },
+        { "id": "to-mine", "text": { "fr": "Trouver l'entrée de la Mine de Mawdun.", "en": "Find the entrance to Mawdun Mine." } }
+      ]
+    },
+    {
+      "id": "mawdun-mine", "zones": ["G2_10_2"], "level": 18,
+      "name": { "fr": "Mine de Mawdun", "en": "Mawdun Mine" },
+      "steps": [
+        { "id": "rudja", "text": { "fr": "Tuer Rudja, l'Ingénieur de la terreur. La résistance au feu aide beaucoup.", "en": "Kill Rudja, the Dread Engineer. Fire resistance helps a lot." } },
+        { "id": "free-risu", "text": { "fr": "Libérer Risu de sa cage, puis revenir à la caravane.", "en": "Free Risu from her cage, then return to the caravan." } }
+      ]
+    },
+    {
+      "id": "caravan-closed-gates", "zones": ["G2_town"], "town": true,
+      "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
+      "steps": [
+        { "id": "gates-shut", "text": { "fr": "Voyager jusqu'aux Portes d'Halani avec la Carte du Désert : elles sont fermées.", "en": "Travel to The Halani Gates with the Desert Map: they are shut." } },
+        { "id": "risu-asala", "text": { "fr": "Parler à Risu et à Asala, puis voyager jusqu'au Passage de la traîtresse.", "en": "Talk to Risu and Asala, then travel to Traitor's Passage." } }
+      ]
+    },
+    {
+      "id": "traitors-passage", "zones": ["G2_2"], "level": 19,
+      "name": { "fr": "Le Passage de la traîtresse", "en": "Traitor's Passage" },
+      "steps": [
+        { "id": "balbala", "permanent": true, "text": { "fr": "Tuer Balbala, la traîtresse, et prendre sa Barya : elle ouvre l'Épreuve des Sekhemas.", "en": "Kill Balbala, the Traitor, and take her Barya: it opens the Trial of the Sekhemas." } },
+        { "id": "bell-chest", "optional": true, "text": { "fr": "Ouvrir le Coffre cloche.", "en": "Open the Bell Chest." }, "reward": { "fr": "Gemme d'aptitude brute", "en": "Uncut Skill Gem" } },
+        { "id": "to-halani", "text": { "fr": "Trouver la sortie vers les Portes d'Halani.", "en": "Find the exit to The Halani Gates." } }
+      ]
+    },
+    {
+      "id": "trial-sekhemas", "zones": ["G2_13"], "level": 22, "optional": true,
+      "name": { "fr": "L'Épreuve des Sekhemas", "en": "Trial of the Sekhemas" },
+      "steps": [
+        { "id": "first-ascendancy", "permanent": true, "text": { "fr": "Réussir l'épreuve avec la Barya de Balbala. Important, mais possible plus tard, une fois plus fort.", "en": "Complete the trial with Balbala's Barya. Important, but it can wait until you are stronger." }, "reward": { "fr": "2 premiers Points d'Ascendance", "en": "First 2 Ascendancy Points" } }
+      ]
+    },
+    {
+      "id": "halani-gates", "zones": ["G2_3"], "level": 20,
+      "name": { "fr": "Les Portes d'Halani", "en": "The Halani Gates" },
+      "steps": [
+        { "id": "summon-asala", "text": { "fr": "Invoquer Asala et la protéger pendant qu'elle ouvre les portes.", "en": "Summon Asala and protect her while she opens the gates." } },
+        { "id": "jamanra-risen", "text": { "fr": "Affronter Jamanra, le Roi ressuscité, jusqu'à ce qu'il s'enfuie dans la tempête de sable.", "en": "Fight Jamanra, the Risen King, until he flees into the sandstorm." } }
+      ]
+    },
+    {
+      "id": "caravan-desert", "zones": ["G2_town"], "town": true,
+      "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
+      "steps": [
+        { "id": "zarka-horn", "text": { "fr": "Parler à Zarka au sujet du Cor Vastiri.", "en": "Talk to Zarka about the Horn of the Vastiri." }, "reward": { "fr": "Gemme d'aptitude brute (niveau 7)", "en": "Uncut Skill Gem (level 7)" } },
+        { "id": "asala-three-quests", "text": { "fr": "Parler à Asala : 3 lieux à visiter, dans n'importe quel ordre. Garder la Vallée des Titans pour la fin.", "en": "Talk to Asala: 3 places to visit, in any order. Keep the Valley of the Titans for last." } }
+      ]
+    },
+    {
+      "id": "mastodon-badlands", "group": "desert", "zones": ["G2_5_1"], "level": 21,
+      "name": { "fr": "Terres ravagées des Mastodontes", "en": "Mastodon Badlands" },
+      "steps": [
+        { "id": "bone-altar", "optional": true, "text": { "fr": "Fouiller l'Autel d'ossements.", "en": "Search the bone shrine." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
+        { "id": "to-bone-pits", "text": { "fr": "Trouver l'entrée des Fosses à ossements.", "en": "Find the entrance to The Bone Pits." } }
+      ]
+    },
+    {
+      "id": "lightless-passage", "group": "desert", "zones": ["Abyss_Intro"], "level": 22, "optional": true,
+      "name": { "fr": "Le Passage sans-lumière", "en": "Lightless Passage" },
+      "steps": [
+        { "id": "to-well", "optional": true, "text": { "fr": "Traverser le passage jusqu'au Puits des Âmes (accès depuis les Terres ravagées).", "en": "Cross the passage to The Well of Souls (entrance in the Badlands)." } }
+      ]
+    },
+    {
+      "id": "well-of-souls", "group": "desert", "zones": ["Abyss_Hub"], "level": 22, "optional": true,
+      "name": { "fr": "Le Puits des Âmes", "en": "The Well of Souls" },
+      "steps": [
+        { "id": "lurking-creature", "optional": true, "confirm": true, "text": { "fr": "Tuer la créature qui rôde près du Puits.", "en": "Kill the creature lurking near the Well." }, "reward": { "fr": "Artisanat du Puits des Âmes débloqué", "en": "Well of Souls crafting unlocked" } }
+      ]
+    },
+    {
+      "id": "bone-pits", "group": "desert", "zones": ["G2_5_2"], "level": 22,
+      "name": { "fr": "Les Fosses à ossements", "en": "The Bone Pits" },
+      "steps": [
+        { "id": "sun-relic", "permanent": true, "text": { "fr": "Tuer des monstres jusqu'à obtenir la Relique du clan du Soleil. Elle sert dans la Vallée des Titans.", "en": "Kill monsters until the Sun Clan Relic drops. It is used in the Valley of the Titans." } },
+        { "id": "iktab-ekbab", "text": { "fr": "Tuer Iktab et sa monture Ekbab, puis prendre les défenses du Mastodonte.", "en": "Kill Iktab and his steed Ekbab, then take the Mastodon Tusks." } },
+        { "id": "tusks-zarka", "text": { "fr": "À la caravane, apporter les défenses à Zarka.", "en": "At the caravan, bring the tusks to Zarka." }, "reward": { "fr": "Gemme de soutien brute et or", "en": "Uncut Support Gem and gold" } }
+      ]
+    },
+    {
+      "id": "keth", "group": "desert", "zones": ["G2_4_1"], "level": 21,
+      "name": { "fr": "Keth", "en": "Keth" },
+      "steps": [
+        { "id": "kabala", "permanent": true, "text": { "fr": "Tuer Kabala, Reine de la constriction, et utiliser le Livre de Spécialisation.", "en": "Kill Kabala, Constrictor Queen, and use the Book of Specialisation." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "kabala-relic", "permanent": true, "text": { "fr": "Tuer des monstres, ici ou dans les 2 zones suivantes, pour obtenir la Relique du clan Kabala.", "en": "Kill monsters, here or in the next 2 areas, until the Kabala Clan Relic drops." } },
+        { "id": "to-lost-city", "text": { "fr": "Trouver l'entrée de la Cité perdue.", "en": "Find the entrance to The Lost City." } }
+      ]
+    },
+    {
+      "id": "lost-city", "group": "desert", "zones": ["G2_4_2"], "level": 22,
+      "name": { "fr": "La Cité perdue", "en": "The Lost City" },
+      "steps": [
+        { "id": "golden-tomb", "optional": true, "text": { "fr": "Ouvrir le Tombeau doré.", "en": "Open the Golden Tomb." }, "reward": { "fr": "Gemme d'esprit brute", "en": "Uncut Spirit Gem" } },
+        { "id": "to-shrines", "text": { "fr": "Trouver l'entrée des Sanctuaires enfouis.", "en": "Find the entrance to the Buried Shrines." } }
+      ]
+    },
+    {
+      "id": "buried-shrines", "group": "desert", "zones": ["G2_4_3"], "level": 23,
+      "name": { "fr": "Sanctuaires enfouis", "en": "Buried Shrines" },
+      "steps": [
+        { "id": "elemental-offering", "optional": true, "text": { "fr": "Choisir un anneau à l'Offrande élémentaire. Le rubis aide contre le boss de la zone.", "en": "Pick a ring at the Elemental Offering. The ruby one helps against the area's boss." }, "reward": { "fr": "Un anneau au choix : rubis, saphir ou topaze", "en": "A ring of your choice: ruby, sapphire or topaz" } },
+        { "id": "azarian", "text": { "fr": "Tuer Azarian, le Fils abandonné, puis prendre l'Essence de l'eau.", "en": "Kill Azarian, the Forsaken Son, then take the Essence of Water." } },
+        { "id": "water-zarka", "text": { "fr": "À la caravane, apporter l'Essence de l'eau à Zarka.", "en": "At the caravan, bring the Essence of Water to Zarka." }, "reward": { "fr": "Gemme de soutien brute et or", "en": "Uncut Support Gem and gold" } }
+      ]
+    },
+    {
+      "id": "valley-titans", "group": "desert", "zones": ["G2_6"], "level": 21,
+      "name": { "fr": "Vallée des Titans", "en": "Valley of the Titans" },
+      "steps": [
+        { "id": "relic-altar", "permanent": true, "text": { "fr": "Placer les 2 reliques de clan sur l'autel près du point de passage, puis choisir un bonus.", "en": "Place both clan relics on the altar near the waypoint, then choose a bonus." }, "reward": { "fr": "+1 emplacement de charme, et au choix : 30 % de charges de charme ou 30 % de durée de charme en plus", "en": "+1 Charm Slot, and a choice: 30% increased Charm Charges gained or 30% increased Charm Effect Duration" } },
+        { "id": "ancient-seals", "text": { "fr": "Activer les 3 sceaux antiques pour ouvrir la Grotte des Titans.", "en": "Activate the 3 Ancient Seals to open The Titan Grotto." } }
+      ]
+    },
+    {
+      "id": "titan-grotto", "group": "desert", "zones": ["G2_7"], "level": 22,
+      "name": { "fr": "La Grotte des Titans", "en": "The Titan Grotto" },
+      "steps": [
+        { "id": "zalmarath", "text": { "fr": "Tuer Zalmarath, le Colosse, et prendre le Rubis de flamme.", "en": "Kill Zalmarath, the Colossus, and take the Flame Ruby." } }
+      ]
+    },
+    {
+      "id": "caravan-horn", "zones": ["G2_town"], "town": true,
+      "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
+      "steps": [
+        { "id": "ruby-zarka", "text": { "fr": "Apporter le Rubis de flamme à Zarka. Avec les 3 objets, elle refait le Cor Vastiri.", "en": "Bring the Flame Ruby to Zarka. With all 3 items, she remakes the Horn of the Vastiri." }, "reward": { "fr": "Gemme de soutien brute et or", "en": "Uncut Support Gem and gold" } },
+        { "id": "sound-horn", "text": { "fr": "Aux Portes d'Halani, sonner le Cor depuis le toit de la caravane pour chasser la tempête.", "en": "At The Halani Gates, sound the Horn from the caravan's roof to clear the sandstorm." } },
+        { "id": "to-deshar", "text": { "fr": "Voyager jusqu'à Deshar.", "en": "Travel to Deshar." } }
+      ]
+    },
+    {
+      "id": "deshar", "zones": ["G2_8"], "level": 28,
+      "name": { "fr": "Deshar", "en": "Deshar" },
+      "steps": [
+        { "id": "final-letter", "permanent": true, "text": { "fr": "Prendre la Lettre d'adieu sur un cadavre. À rendre à Shambrin au prochain passage à la caravane.", "en": "Take the Final Letter from a corpse. Give it to Shambrin on your next caravan visit." } },
+        { "id": "to-mourning", "text": { "fr": "Trouver l'entrée du Sentier du deuil.", "en": "Find the entrance to the Path of Mourning." } }
+      ]
+    },
+    {
+      "id": "path-mourning", "zones": ["G2_9_1"], "level": 29,
+      "name": { "fr": "Le Sentier du deuil", "en": "Path of Mourning" },
+      "steps": [
+        { "id": "unstable-urns", "optional": true, "text": { "fr": "Fouiller les Vases instables.", "en": "Search the urns." }, "reward": { "fr": "Gemme de soutien brute", "en": "Uncut Support Gem" } },
+        { "id": "to-spires", "text": { "fr": "Trouver l'entrée des Cimes de Deshar.", "en": "Find the entrance to The Spires of Deshar." } }
+      ]
+    },
+    {
+      "id": "spires-deshar", "zones": ["G2_9_2"], "level": 30,
+      "name": { "fr": "Les Cimes de Deshar", "en": "The Spires of Deshar" },
+      "steps": [
+        { "id": "garukhan-shrine", "permanent": true, "text": { "fr": "Prier au sanctuaire des Sœurs de Garukhan. Attention : les statues croisées s'animent ensuite.", "en": "Pray at the Sisters of Garukhan shrine. Beware: the statues you passed then come alive." }, "reward": { "fr": "+10 % à la Résistance à la foudre", "en": "+10% to Lightning Resistance" } },
+        { "id": "tor-gul", "text": { "fr": "Tuer Tor Gul, le Profanateur.", "en": "Kill Tor Gul, the Defiler." } }
+      ]
+    },
+    {
+      "id": "caravan-letter", "zones": ["G2_town"], "town": true,
+      "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
+      "steps": [
+        { "id": "letter-shambrin", "permanent": true, "text": { "fr": "Rendre la Lettre d'adieu à Shambrin et utiliser le Livre de Spécialisation.", "en": "Give the Final Letter to Shambrin and use the Book of Specialisation." }, "reward": { "fr": "2 Points de Talent d'Ensemble d'armes", "en": "2 Weapon Set Passive Skill Points" } },
+        { "id": "asala-dreadnought", "confirm": true, "text": { "fr": "Parler à Asala, puis partir vers le Cuirassé.", "en": "Talk to Asala, then set off for the Dreadnought." } }
+      ]
+    },
+    {
+      "id": "dreadnought", "zones": ["G2_12"], "level": 31,
+      "name": { "fr": "Cuirassé", "en": "Dreadnought" },
+      "steps": [
+        { "id": "jamanra-abomination", "text": { "fr": "Vaincre Jamanra, l'Abomination. Pendant la grande tempête, rester derrière le bouclier d'Asala.", "en": "Defeat Jamanra, the Abomination. During the big storm, stay behind Asala's shield." } }
+      ]
+    },
+    {
+      "id": "caravan-end", "zones": ["G2_town"], "town": true,
+      "name": { "fr": "La Caravane des Arduras", "en": "The Ardura Caravan" },
+      "steps": [
+        { "id": "caravan-leftovers", "optional": true, "text": { "fr": "Parler à tout le monde pour ne laisser aucune récompense.", "en": "Talk to everyone so no reward is left behind." } },
+        { "id": "to-act-3", "text": { "fr": "Parler à l'Encapuchonné et à Asala, puis voyager jusqu'au Marécage ensablé (acte 3).", "en": "Talk to The Hooded One and Asala, then travel to the Sandswept Marsh (Act 3)." } }
+      ]
+    }
+  ]
+}
