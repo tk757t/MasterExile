@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { newState, restore, go, toggle, enterZone, permanentProgress } from '../ui/guide.js';
+import {
+  newState, restore, go, toggle, enterZone, permanentProgress, isRequired, nextRequired, tickNext, blockedBy,
+} from '../ui/guide.js';
 import { strings } from '../ui/i18n.js';
 
 const { stages } = JSON.parse(readFileSync(new URL('../ui/data/act1.json', import.meta.url)));
@@ -84,4 +86,130 @@ test('un état abîmé est réparé', () => {
   assert.deepEqual(restore(null, stages), newState());
   assert.deepEqual(restore({ stage: 999, done: { 'x/y': true, 'riverbank/miller': true } }, stages),
     { stage: stages.length - 1, done: { 'riverbank/miller': true } });
+});
+
+// Appuie sur « cocher » autant de fois que l'étape affichée a d'objectifs obligatoires restants.
+const pressAll = (state, zone) => {
+  let s = state;
+  while (s.stage === state.stage && nextRequired(s, stages)) s = tickNext(s, stages, zone);
+  return s;
+};
+
+test('nextRequired : premier obligatoire non coché, sans facultatif ni permanent', () => {
+  let s = go(newState(), stages, at('clearfell'));
+  assert.equal(nextRequired(s, stages).id, 'to-grelwood');
+  s = tickNext(s, stages, null);
+  assert.equal(nextRequired(s, stages), null);
+  s = tickNext(go(s, stages, at('grelwood')), stages, null);
+  assert.equal(nextRequired(s, stages).id, 'tangle-waypoint');
+});
+
+test('tout l’acte 1 avec enterZone et tickNext seulement', () => {
+  let s = newState();
+  let zone = 'G1_1';
+  const play = (nextZone, expected) => {
+    s = enterZone(pressAll(s, zone), stages, nextZone);
+    zone = nextZone;
+    assert.equal(idAt(s), expected);
+  };
+  play('G1_town', 'town-arrival');
+  play('G1_2', 'clearfell');
+  play('G1_4', 'grelwood');
+  play('G1_5', 'red-vale');
+
+  // Le joueur a oublié de cocher : il est déjà revenu à Grelbois.
+  s = enterZone(enterZone(s, stages, 'G1_town'), stages, 'G1_4');
+  zone = 'G1_4';
+  assert.equal(idAt(s), 'red-vale');
+  const reached = [];
+  for (let i = 0; i < 3; i++) {
+    s = tickNext(s, stages, zone);
+    reached.push(idAt(s));
+  }
+  assert.deepEqual(reached, ['red-vale', 'town-spikes', 'grelwood-return']);
+
+  play('G1_6', 'grim-tangle');
+  play('G1_7', 'cemetery');
+  play('G1_9', 'crypts');
+  play('G1_7', 'cemetery-return');
+  play('G1_11', 'hunting-grounds');
+  play('G1_13_1', 'farmlands');
+  play('G1_13_2', 'village');
+  play('G1_town', 'town-village');
+  play('G1_14', 'ramparts');
+  play('G1_15', 'manor');
+  play('G1_town', 'town-end');
+  s = pressAll(s, zone);
+  assert.equal(idAt(s), 'town-end');
+  for (const stage of stages) {
+    for (const step of stage.steps) {
+      assert.equal(Boolean(s.done[`${stage.id}/${step.id}`]), isRequired(step), `${stage.id}/${step.id}`);
+    }
+  }
+});
+
+test('tickNext : avance par la zone même s’il reste des objectifs non obligatoires', () => {
+  const s = go(newState(), stages, at('village'));
+  const one = tickNext(s, stages, 'G1_town');
+  assert.equal(idAt(one), 'village');
+  assert.equal(idAt(tickNext(one, stages, 'G1_town')), 'town-village');
+  assert.equal(idAt(tickNext(one, stages, 'G1_13_2')), 'village');
+});
+
+test('tickNext : tout coché, la zone prime sur l’étape facultative qui suit', () => {
+  let s = go(newState(), stages, at('clearfell'));
+  for (const id of ['beira', 'campsite']) s = toggle(s, stages, at('clearfell'), id);
+  assert.equal(idAt(tickNext(s, stages, 'G1_4')), 'grelwood');
+  assert.equal(idAt(tickNext(s, stages, null)), 'mud-burrow');
+});
+
+test('tickNext : zone null, coche sans avancer puis renvoie le même état', () => {
+  const s = tickNext(go(newState(), stages, at('clearfell')), stages, null);
+  assert.equal(idAt(s), 'clearfell');
+  assert.ok(s.done['clearfell/to-grelwood']);
+  assert.equal(tickNext(s, stages, null), s);
+  assert.equal(idAt(tickNext(s, stages, 'G1_4')), 'grelwood');
+});
+
+test('étapes facultatives : rien à cocher, on avance seulement par la zone', () => {
+  for (const [id, own, zone, next] of [
+    ['mud-burrow', 'G1_3', 'G1_4', 'grelwood'], ['freythorn', 'G1_12', 'G1_13_1', 'farmlands'],
+  ]) {
+    const s = go(newState(), stages, at(id));
+    assert.equal(nextRequired(s, stages), null);
+    assert.equal(tickNext(s, stages, null), s);
+    assert.equal(tickNext(s, stages, own), s);
+    assert.equal(blockedBy(s, stages, zone), null);
+    assert.equal(idAt(tickNext(s, stages, zone)), next);
+  }
+});
+
+test('dernière étape : aucun débordement', () => {
+  let s = go(newState(), stages, stages.length - 1);
+  assert.equal(blockedBy(s, stages, 'G1_town'), null);
+  s = toggle(s, stages, s.stage, 'leftovers');
+  s = tickNext(s, stages, 'G1_town');
+  assert.equal(idAt(s), 'town-end');
+  assert.equal(nextRequired(s, stages), null);
+  assert.equal(tickNext(s, stages, 'G1_town'), s);
+});
+
+test('blockedBy : signale l’étape suivante tant qu’il reste des obligatoires', () => {
+  let s = go(newState(), stages, at('village'));
+  const next = stages[at('town-village')];
+  assert.deepEqual(blockedBy(s, stages, 'G1_town'), { next, remaining: 2 });
+  assert.equal(blockedBy(s, stages, null), null);
+  assert.equal(blockedBy(s, stages, 'G1_13_2'), null);
+  assert.equal(blockedBy(s, stages, 'G1_14'), null);
+  s = tickNext(s, stages, null);
+  assert.deepEqual(blockedBy(s, stages, 'G1_town'), { next, remaining: 1 });
+  s = tickNext(s, stages, null);
+  assert.equal(idAt(s), 'village');
+  assert.equal(blockedBy(s, stages, 'G1_town'), null);
+});
+
+test('blockedBy : ignore une zone commune à l’étape affichée et à la suivante', () => {
+  const step = { id: 'x' };
+  const shared = [{ id: 'a', zones: ['Z'], steps: [step] }, { id: 'b', zones: ['Z'], steps: [step] }];
+  assert.equal(blockedBy(newState(), shared, 'Z'), null);
 });

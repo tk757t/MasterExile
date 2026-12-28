@@ -6,7 +6,13 @@ export const key = (stage, step) => `${stage.id}/${step.id}`;
 export const isRequired = (step) => !step.optional && !step.permanent;
 
 const isDone = (stage, state) => (step) => Boolean(state.done[key(stage, step)]);
-const requiredDone = (stage, state) => stage.steps.filter(isRequired).every(isDone(stage, state));
+const requiredLeft = (stage, state) => stage.steps.filter((x) => isRequired(x) && !isDone(stage, state)(x));
+
+/** Index de la prochaine étape non facultative si `zone` lui appartient, sinon -1. */
+function nextIndexFor(state, stages, zone) {
+  const next = stages.findIndex((s, i) => i > state.stage && !s.optional);
+  return next !== -1 && stages[next].zones.includes(zone) ? next : -1;
+}
 
 /** Rend utilisable un état relu du disque, même abîmé ou d'une autre version. */
 export function restore(raw, stages) {
@@ -43,11 +49,35 @@ export function toggle(state, stages, stageIndex, stepId) {
 export function enterZone(state, stages, zoneId) {
   const first = stages.findIndex((s) => s.zones.includes(zoneId));
   if (first > state.stage) return go(state, stages, first);
-  const next = stages.findIndex((s, i) => i > state.stage && !s.optional);
-  if (next !== -1 && stages[next].zones.includes(zoneId) && requiredDone(stages[state.stage], state)) {
-    return go(state, stages, next);
-  }
-  return state;
+  const next = nextIndexFor(state, stages, zoneId);
+  return next !== -1 && !nextRequired(state, stages) ? go(state, stages, next) : state;
+}
+
+/** Premier objectif obligatoire non coché de l'étape affichée, ou null. */
+export function nextRequired(state, stages) {
+  return requiredLeft(stages[state.stage], state)[0] ?? null;
+}
+
+/**
+ * Coche l'objectif suivant, puis avance si l'obligatoire est fini et que le joueur est déjà
+ * dans la zone suivante. Une seule étape au plus par appel ; rien à faire : même état.
+ */
+export function tickNext(state, stages, zone) {
+  const step = nextRequired(state, stages);
+  const ticked = step ? toggle(state, stages, state.stage, step.id) : state;
+  // On part de l'étape d'origine : toggle a pu déjà avancer.
+  const next = nextIndexFor(state, stages, zone);
+  const finished = requiredLeft(stages[state.stage], ticked).length === 0;
+  return next !== -1 && finished ? go(ticked, stages, next) : ticked;
+}
+
+/** Le joueur est déjà dans la zone suivante, mais des objectifs obligatoires retiennent le guide. */
+export function blockedBy(state, stages, zone) {
+  const stage = stages[state.stage];
+  const next = nextIndexFor(state, stages, zone);
+  const remaining = requiredLeft(stage, state).length;
+  if (next === -1 || remaining === 0 || stage.zones.includes(zone)) return null;
+  return { next: stages[next], remaining };
 }
 
 /** Récompenses permanentes : obtenues / total. */
