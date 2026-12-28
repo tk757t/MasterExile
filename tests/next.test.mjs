@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { strings } from '../ui/i18n.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { nextStep, ACTIONS, REASONS, RISKS } from '../ui/item/next.js';
@@ -217,4 +218,10 @@ test('currencies.json : liste, textes et sources', () => {
     if ('confirm' in c) assert.equal(c.confirm, true);
   }
   assert.deepEqual(data.currencies.filter((c) => c.confirm).map((c) => c.id).sort(), ['alchemy', 'artificer', 'scrap', 'whetstone']);
+});
+
+test('chaque code a son texte dans l’interface', () => {
+  for (const [prefix, codes] of [['do', ACTIONS], ['reason', REASONS], ['risk', RISKS]]) {
+    for (const code of codes) assert.ok(strings.fr[`${prefix}_${code}`], `${prefix}_${code}`);
+  }
 });

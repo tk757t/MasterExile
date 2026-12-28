@@ -148,6 +148,9 @@ function stripSuffixes(norm) {
   return { text, kind, tagged };
 }
 
+// En-têtes de la copie détaillée qui annoncent un vrai modificateur ; français non vérifié en jeu.
+const AFFIX = /^\{ ?(?:[^"«—(]*\b)?(?:prefix|suffix|prefixe|suffixe)\b/;
+
 /** Origine donnée par un en-tête de copie détaillée, sans tenir compte du nom de l'effet. */
 function headerKind(norm) {
   const title = norm.split(/["«—(]/)[0];
@@ -183,7 +186,11 @@ function readSection(item, rows, lang, inProperties) {
   for (let i = 0; i < rows.length; i += 1) {
     const row = rows[i];
     const { raw, norm, pair, field } = row;
-    if (norm.startsWith('{') && norm.endsWith('}')) { kind = headerKind(norm); continue; }
+    if (norm.startsWith('{') && norm.endsWith('}')) {
+      kind = headerKind(norm);
+      if (AFFIX.test(norm)) item.modifiers = (item.modifiers ?? 0) + 1;
+      continue;
+    }
     const state = STATES.get(norm);
     if (state === 'corrupted') { item.corrupted = true; continue; }
     if (state === 'unidentified') { item.identified = false; continue; }
@@ -252,7 +259,7 @@ export function parseItem(text) {
   const item = {
     lang, rarity: null, itemClass: null, classText: '', name: null, base: null, identified: true, corrupted: false,
     quality: null, itemLevel: null, requires: { level: null, str: null, dex: null, int: null },
-    properties: [], lines: [], notes: [],
+    properties: [], lines: [], notes: [], modifiers: null,
   };
   const used = readHeader(item, sections, lang);
   if (!item.itemClass && !item.rarity) return { ok: false, reason: 'not_item' };

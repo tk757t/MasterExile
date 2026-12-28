@@ -32,3 +32,26 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 - [ ] Changer un raccourci. → Il marche tout de suite, et après un redémarrage.
 - [ ] Choisir un raccourci déjà pris par un autre logiciel. → Un message le dit.
 - [ ] Mettre le jeu en anglais (facultatif) et copier un objet. → Il est compris aussi.
+
+## Phase 2 : les besoins des joueurs
+
+### Se faire oublier (4 min)
+- [ ] En jeu, passer sur une autre fenêtre (Alt+Tab). → L'overlay disparaît en moins d'une seconde.
+- [ ] Revenir au jeu. → L'overlay réapparaît et **le jeu garde le clavier** : le personnage répond tout de suite.
+- [ ] Masquer avec Ctrl+Maj+G, quitter le jeu, y revenir. → L'overlay reste masqué.
+- [ ] En jeu, verrouiller et déverrouiller avec Ctrl+Maj+L. → Le jeu garde le clavier à chaque fois.
+- [ ] Avec deux écrans : déplacer l'overlay, redémarrer MasterExile. → Il revient au même endroit. Réglages → « Écran » le déplace.
+- [ ] Débrancher l'écran où il se trouve, puis Ctrl+Maj+G deux fois. → Il est sur l'écran principal.
+
+### Résistances (3 min)
+- [ ] « Perso » → « Faire le bilan des résistances », recopier les quatre valeurs. → La plus basse est annoncée en premier, avec où chercher.
+- [ ] **Noter ses résistances juste avant et juste après le passage à l'acte 2.** → Feu, froid et foudre baissent de 10, pas le chaos. Dites-nous si c'est autre chose.
+
+### Bonus et mort (2 min)
+- [ ] Avancer dans le guide en laissant un bonus permanent non coché. → Un rappel, une seule fois, avec la zone.
+- [ ] À la prochaine mort, suivre « Fiches » → « Comprendre sa mort ». → L'icône est bien à côté des boutons de résurrection. **Noter son nom en français.**
+
+### Gemmes et prochaine étape (5 min)
+- [ ] Copier une gemme de soutien (Ctrl+C), puis Ctrl+Maj+D. → Ses inconvénients sont en haut. Enregistrer l'exemple : le format des gemmes n'a jamais été vérifié.
+- [ ] Copier un objet normal, un magique et un rare. → « À faire » propose une seule chose, avec la raison et le risque.
+- [ ] Copier un orbe. → Son effet correspond au texte du jeu, et son nom français est le bon.

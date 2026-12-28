@@ -65,16 +65,19 @@ function discard(item, result) {
 /** Objet au moins équivalent, ou déjà porté. Une ligne n'est pas toujours un effet : un effet hybride en fait deux. */
 function build(item, result) {
   const effects = item.lines.filter((l) => l.kind === 'explicit');
+  // La copie détaillée du jeu annonce chaque modificateur : le compte est alors exact.
+  const exact = Number.isInteger(item.modifiers) && item.modifiers > 0;
+  const count = exact ? item.modifiers : effects.length;
   if ((item.rarity === 'normal') !== (effects.length === 0)) return keep('unclear_item');
   if (item.rarity === 'normal') return improve('transmutation', 'normal_to_magic');
   if (item.rarity === 'magic') {
-    if (effects.length === 1) return improve('augmentation', 'magic_has_room');
+    if (count === 1) return improve('augmentation', 'magic_has_room');
     // Un orbe d'augmentation ne s'applique pas à un objet plein : l'essayer ne perd rien.
-    if (effects.length === 2 && !effects.some(standsAlone)) return improve('augmentation', 'magic_maybe_room', 'maybe_full');
+    if (!exact && count === 2 && !effects.some(standsAlone)) return improve('augmentation', 'magic_maybe_room', 'maybe_full');
     return improve('regal', 'magic_to_rare');
   }
   if (result.already !== true) return result.verdict === 'better' ? keep('better_wear_it', 'keep_old_item') : keep('equal_no_rush');
-  return effects.length < MAX_RARE_EFFECTS ? improve('exalted', 'worn_rare_has_room', 'costly_random') : keep('worn_rare_full');
+  return count < MAX_RARE_EFFECTS ? improve('exalted', 'worn_rare_has_room', 'costly_random') : keep('worn_rare_full');
 }
 
 /** Étape conseillée, au format de docs/CONTRAT-PHASE-2.md, ou null si l'objet ne s'équipe pas. Ne lève jamais d'exception. */

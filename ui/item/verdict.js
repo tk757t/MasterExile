@@ -267,7 +267,9 @@ export function judge(input) {
   if (item.itemClass !== 'ring') {
     // Arme à une main : la main principale, sauf si seule la main secondaire porte le même type.
     const slot = slots.find((s) => own(gear, s)?.itemClass === item.itemClass) ?? slots[0];
-    return { ...judgeSlot(slot, context).judged, others: [] };
+    // Deux armes portées : l'autre main est jugée aussi, si elle est du même type.
+    const others = slots.filter((s) => s !== slot && own(gear, s)?.itemClass === item.itemClass).map((s) => judgeSlot(s, context).judged);
+    return { ...judgeSlot(slot, context).judged, others };
   }
   // Anneaux : d'abord un verdict connu, puis un emplacement enregistré, puis le plus grand gain.
   const known = (r) => Number(r.judged.verdict !== 'unknown');

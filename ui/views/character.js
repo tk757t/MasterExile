@@ -46,12 +46,9 @@ function numbers(app) {
       },
     }));
   const own = (name) => field(name, player[name], name === 'level' ? 1 : 0, name === 'level' ? 100 : 9999, (x) => ({ ...store.player, [name]: x }));
-  const resistance = (name) => field(name, player.resistances[name], -200, 300,
-    (x) => ({ ...store.player, resistances: { ...store.player.resistances, [name]: x } }));
   return el('div', { class: 'group' }, el('strong', {}, t('myCharacter')), el('p', {}, t('characterHint')),
     el('div', { class: 'fields' }, ['level', 'str', 'dex', 'int'].map(own)),
-    el('p', {}, t('resistancesHint')),
-    el('div', { class: 'fields' }, ['fire', 'cold', 'lightning', 'chaos'].map(resistance)));
+    button('open-resistances', t('reviewResistances'), () => app.show('resistances'), { class: 'plain-button' }));
 }
 
 function worn(app) {

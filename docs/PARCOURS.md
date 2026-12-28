@@ -1,5 +1,23 @@
 # Journal de parcours
 
+## Phase 2 en cours
+
+```
+coordinateur ── contrats ──┬─ E résistances ──┐
+                           ├─ F bonus, mort ──┤
+                           ├─ G gemmes ───────┼── réunion dans dev ── écrans ── relecture
+                           ├─ H prochaine étape┤
+                           └─ Rust (coord.) ──┘
+```
+
+| Heure (UTC) | Agent | Lot | Fait | Fichiers | Tests | Résultat | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 02:43 | E | 6. Résistances | Bilan, malus par acte, poids des valeurs négatives | `ui/resistances.js`, `verdict.js` | 111/111 | fini | `8f672dc` |
+| 02:43 | F | 7 et 11 | Rappel et récapitulatif des bonus, 4 fiches dont la mort | `ui/bonuses.js`, `cards.json` | 113/113 | fini | `633db99` |
+| 02:45 | G | 9. Gemmes | Repérage des inconvénients, 11 fiches de gemmes | `ui/item/gem.js`, `gems.json` | 149/149 | fini | `9557465` |
+| 02:44 | H | 10. Prochaine étape | Un conseil, sa raison, son risque ; 13 monnaies | `ui/item/next.js`, `currencies.json` | 113/113 | fini | `9854cd0` |
+| 03:10 | Coordinateur | 8 et écrans | Masquage hors du jeu, position par écran, écrans | `native.rs`, `autohide.rs`, `position.rs`, `ui/views/` | 199/199 et 13/13 | fini | `git log` |
+
 ## Phase 1, terminée
 
 ```

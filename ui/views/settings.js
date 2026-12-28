@@ -1,6 +1,6 @@
 import { newState } from '../guide.js';
 import { el, button } from '../dom.js';
-import { store, t, shortcut } from '../store.js';
+import { store, invoke, t, shortcut } from '../store.js';
 import { fromEvent } from '../keys.js';
 
 const ACTIONS = ['item', 'check', 'toggle', 'lock', 'previous', 'next'];
@@ -77,10 +77,19 @@ export function settingsView(app) {
     el('label', { class: 'check' },
       el('input', { id: 'set-optional', type: 'checkbox', checked: settings.showOptional, onchange: (e) => app.set('showOptional', e.target.checked) }),
       t('showOptional')),
+    el('div', { class: 'group' },
+      el('label', { class: 'check' },
+        el('input', { id: 'set-autohide', type: 'checkbox', checked: settings.autoHide, onchange: (e) => app.setAutoHide(e.target.checked) }),
+        t('autoHide')),
+      el('p', {}, t('autoHideInfo')),
+      store.screens.length > 1 && el('label', { class: 'row' }, t('screen'),
+        el('select', { id: 'set-screen', onchange: (e) => { if (e.target.value) invoke('move_to_screen', { name: e.target.value }).catch(() => {}); } },
+          el('option', { value: '' }, t('chooseScreen')),
+          store.screens.map((s, i) => el('option', { value: s.name }, `${t(s.primary ? 'mainScreen' : 'otherScreen', { n: i + 1 })} (${s.width}×${s.height})`))))),
     el('div', { class: 'group' }, trackingFields(app)),
     el('div', { class: 'group' }, el('strong', {}, t('shortcuts')), el('p', {}, t('shortcutsHint')), shortcutList(app)),
     button('reset', t('reset'), (e) => {
-      if (e.target.dataset.sure) { store.view = 'guide'; app.setProgress(newState()); app.render(); return; }
+      if (e.target.dataset.sure) { store.missed = []; app.update('seen', []); store.view = 'guide'; app.setProgress(newState()); app.render(); return; }
       e.target.dataset.sure = '1';
       e.target.textContent = t('resetConfirm');
     }, { class: 'plain-button' }),

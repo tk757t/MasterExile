@@ -10,7 +10,7 @@ export const invoke = (cmd, args) => (tauri ? tauri.core.invoke(cmd, args) : Pro
 
 const DEFAULTS = {
   lang: navigator.language.startsWith('fr') ? 'fr' : 'en',
-  theme: 'slate', opacity: 88, size: 14, showOptional: true, tracking: false, logPath: '', welcomed: false,
+  theme: 'slate', opacity: 88, size: 14, showOptional: true, tracking: false, logPath: '', welcomed: false, autoHide: true,
 };
 
 const read = (name) => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
@@ -31,13 +31,16 @@ function loadSettings() {
 
 export const store = {
   settings: loadSettings(),
-  data: { stages: [], stats: [], explain: {}, profiles: [] },
+  data: { stages: [], stats: [], explain: {}, profiles: [], cards: [], resistances: {}, gems: {}, currencies: [] },
   progress: newState(),
   gear: {}, profiles: { current: '', custom: [] }, player: restorePlayer(null),
-  view: 'guide', locked: false, trackingError: '', keyErrors: {},
+  view: 'guide', locked: false, trackingError: '', keyErrors: {}, screens: [],
   zone: null, blocked: null,   // dernière zone vue, et étape suivante qui attend des coches
   item: null,                  // { text, item } affiché, ou { error }
   itemTab: null, notice: null,
+  seen: [],                    // rappels déjà montrés, une seule fois chacun
+  missed: [],                  // bonus oubliés à rappeler sur l'étape affichée
+  card: null,                  // fiche ouverte
 };
 
 export const t = (id, vars) => translator(store.settings.lang)(id, vars);
@@ -62,12 +65,22 @@ export function amount(id, x, signed = false) {
   return `${sign}${number(Math.abs(x))}${unit && (store.settings.lang === 'fr' ? `\u00a0${unit}` : unit)}`;
 }
 
+/** Actes terminés et vérifiés, dans l'ordre. Un acte incomplet n'est pas affiché. */
+export const ACTS = [1];
+
 export async function loadData() {
   const get = async (name) => (await fetch(`data/${name}.json`)).json();
-  const [act, stats, explain, profiles] = await Promise.all(['act1', 'stats', 'explain', 'profiles'].map(get));
-  store.data = { stages: act.stages, stats: stats.stats, explain: explain.stats, profiles: profiles.profiles };
+  const acts = await Promise.all(ACTS.map((n) => get(`act${n}`)));
+  const [stats, explain, profiles, cards, resistances, gems, currencies] = await Promise.all(
+    ['stats', 'explain', 'profiles', 'cards', 'resistances', 'gems', 'currencies'].map(get));
+  store.data = {
+    stages: acts.flatMap((a) => a.stages.map((s) => ({ ...s, act: a.act }))),
+    stats: stats.stats, explain: explain.stats, profiles: profiles.profiles, cards: cards.cards, resistances, gems, currencies: currencies.currencies,
+  };
   store.progress = restore(read('progress'), store.data.stages);
   store.gear = restoreGear(read('gear'));
   store.profiles = restoreProfiles(read('profiles'), store.data.profiles, weightIds());
   store.player = restorePlayer(read('player'));
+  const seen = read('seen');
+  store.seen = Array.isArray(seen) ? seen.filter((x) => typeof x === 'string').slice(0, 500) : [];
 }

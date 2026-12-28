@@ -32,6 +32,7 @@ Fonction pure, sans exception quel que soit le texte. L'objet :
       stats: [ { id: 'res_fire', value: 25 } ] },
     { raw: 'Texte jamais vu', kind: 'explicit', known: false, local: false, stats: [] },
   ],
+  modifiers: 2,                 // nombre de préfixes et suffixes, seulement dans la copie détaillée ; sinon null
   notes: [ 'Texte d’ambiance ou mode d’emploi' ],
 }
 ```
@@ -89,7 +90,8 @@ judge({ item, gear, profile, player })
 - `already: true` : l'objet est celui déjà enregistré à `slot`. `ignored` : `[{ id, delta }]`, écarts que les priorités ne comptent pas.
 - `warnings` : `[{ code: 'level' | 'str' | 'dex' | 'int', need, have }]`, seulement si le joueur a donné la valeur.
 - `details` : `[{ id, before, after, delta, weight, impact }]`, toutes les statistiques des deux objets, et `ward` (affiché, jamais compté). `capped: true` si une partie du gain dépasse 75 %. `idle: true` : `max_res` ne compte pas tant que les trois résistances élémentaires du joueur ne sont pas connues et à 75 %.
-- `others` : pour un anneau, le résultat de l'autre emplacement, sans son propre `others`.
+- Chaque point d'une résistance connue sous 0 compte double (choix du projet).
+- `others` : pour un anneau, ou une arme portée en double, le résultat de l'autre emplacement, sans son propre `others`.
 - Aux statistiques s'ajoutent `dps_phys` et `dps_elemental` (dégâts par seconde de l'arme, calculés depuis ses propriétés). Les lignes `local` ne sont jamais comptées une deuxième fois. `res_all` est réparti sur `res_fire`, `res_cold`, `res_lightning` ; `all_attributes` sur `str`, `dex`, `int`.
 - `resistances` est ce que montre la fiche de personnage, objet actuel porté. Une résistance qui dépasse 75 % ne vaut rien de plus. Les dégâts de chaos d'une arme comptent comme `add_chaos`.
 

@@ -1,6 +1,7 @@
 import { go, toggle, key, permanentProgress } from '../guide.js';
 import { el, button } from '../dom.js';
-import { store, t, tr, shortcut } from '../store.js';
+import { store, save, t, tr, shortcut } from '../store.js';
+import { bonusRecap } from '../bonuses.js';
 
 /** Comment déverrouiller : par l'icône si le raccourci n'a pas pu être activé. */
 export const lockHint = () => t(store.keyErrors.lock ? 'lockedHintTray' : 'lockedHint', { check: shortcut('check'), lock: shortcut('lock') });
@@ -12,6 +13,30 @@ function keyTrouble(app) {
     button('fix-keys', t('settings'), () => app.show('settings'), { class: 'plain-button' }));
 }
 
+const MISSED_SHOWN = 2;
+
+function missedHint(app) {
+  const { missed } = store;
+  if (!missed.length) return null;
+  return el('div', { class: 'hint', role: 'status' }, el('p', {}, el('strong', {}, t('missedTitle'))),
+    missed.slice(0, MISSED_SHOWN).map((x) => el('p', {}, `${tr(x.step.reward)}${t('colon')}${tr(x.stage.name)}`)),
+    missed.length > MISSED_SHOWN && el('p', {}, t('missedMore', { n: missed.length - MISSED_SHOWN })),
+    !store.locked && el('p', { class: 'choices' }, button('missed-list', t('seeBonuses'), () => app.show('route')),
+      button('missed-ok', t('dismiss'), () => { store.missed = []; app.render(); })));
+}
+
+/** Dernière étape d'un acte : proposer, une fois, de noter ses résistances. */
+function actEndHint(app) {
+  const { progress, seen, data: { stages } } = store;
+  const { act } = stages[progress.stage];
+  const id = `resistances/${act}`;
+  if (stages[progress.stage + 1]?.act === act || seen.includes(id)) return null;
+  return el('div', { class: 'hint' }, el('p', {}, t('actEnd', { n: act })),
+    !store.locked && el('p', { class: 'choices' },
+      button('act-end-review', t('reviewResistances'), () => { app.markSeen(id); app.show('resistances'); }),
+      button('act-end-ignore', t('ignore'), () => app.markSeen(id))));
+}
+
 export function guideView(app) {
   const { progress, settings, locked, blocked, data: { stages } } = store;
   const stage = stages[progress.stage];
@@ -20,8 +45,10 @@ export function guideView(app) {
   return [
     el('div', { class: 'head' },
       el('h1', {}, tr(stage.name)),
-      el('p', { class: 'sub' }, `${t('act')} · ${info}${stage.optional ? ` · ${t('optional')}` : ''}`)),
+      el('p', { class: 'sub' }, `${t('act', { n: stage.act })} · ${info}${stage.optional ? ` · ${t('optional')}` : ''}`)),
     keyTrouble(app),
+    missedHint(app),
+    actEndHint(app),
     blocked && el('p', { class: 'hint', role: 'status' },
       t(blocked.remaining > 1 ? 'blockedMany' : 'blockedOne', { n: blocked.remaining, zone: tr(blocked.next.name), keys: shortcut('check') })),
     el('ul', { class: 'steps' }, steps.map((s) => {
@@ -46,9 +73,17 @@ export function guideView(app) {
 export function routeView(app) {
   const { progress, data: { stages } } = store;
   const p = permanentProgress(progress, stages);
+  const recap = bonusRecap(progress, stages);
   return [
-    el('div', { class: 'head' }, el('p', { class: 'sub' }, t('rewards', { a: p.done, b: p.total }))),
-    el('div', { class: 'scroll' }, el('ol', { class: 'route' }, stages.map((s, i) => {
+    el('div', { class: 'scroll' },
+      el('details', { id: 'bonuses', class: 'recap' }, el('summary', {}, t('rewards', { a: p.done, b: p.total })),
+        recap.map((group) => [
+          el('h2', {}, `${t('act', { n: group.act })}${t('colon')}${group.done}/${group.total}`),
+          el('ul', { class: 'plain' }, group.list.map((x) => el('li', { class: x.done ? 'got' : 'missing' },
+            el('span', { 'aria-hidden': 'true' }, x.done ? '✓ ' : '○ '), `${tr(x.step.reward)} · ${tr(x.stage.name)}`,
+            el('span', { class: 'hidden' }, ` (${t(x.done ? 'bonusGot' : 'bonusMissing')})`)))),
+        ])),
+      el('ol', { class: 'route' }, stages.map((s, i) => {
       const done = s.steps.filter((x) => progress.done[key(s, x)]).length;
       return el('li', {}, button(`stage-${s.id}`, el('span', {}, tr(s.name)), () => {
         store.view = 'guide';

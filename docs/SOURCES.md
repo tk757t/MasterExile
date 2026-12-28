@@ -21,12 +21,27 @@ Consultées le 28 décembre 2026. Aucun texte n'est repris : les exemples de tes
 | [poe-item-parser](https://www.npmjs.com/package/poe-item-parser) | Exemple d'objet unique corrompu de PoE 2. Aucun code repris |
 | PoE2DB en français : [raretés](https://poe2db.tw/fr/Rarity), [rareté des objets](https://poe2db.tw/fr/Item_Rarity), [modificateurs](https://poe2db.tw/fr/Modifiers), [Greed's Embrace](https://poe2db.tw/fr/Greeds_Embrace), [classes](https://poe2db.tw/fr/Items) | Formulations françaises des effets, des propriétés et des classes |
 
+## Résistances, bonus, gemmes, orbes et mort
+
+Chaque fichier de `ui/data/` porte ses propres sources, la version du jeu et la date de vérification : `resistances.json`, `cards.json`, `gems.json`, `currencies.json`.
+
+| Sujet | Ce que disent les sources |
+| --- | --- |
+| Malus de résistance | -10 par acte, -60 après la campagne : [Guides Factory](https://guides-factory.com/guides/poe2-beginner-mistakes) (vérifié en 1.0.1), [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/poe-2-gearing-guide/), [MetaRoad](https://metaroad.gg/poe2/walkthroughs/poe2-defences-explained), [Mobalytics](https://mobalytics.gg/poe-2/profile/misoxshiru/guides/poe-2-beginner-s-guide-everything-you-need-for-your-first-hour). MetaRoad ajoute que GGG ne publie pas les paliers et que le malus suit le niveau de zone |
+| Objectif pendant la campagne | Désaccord : jamais négatif (Mobalytics), plus de 30 à 40 % (ConquestCapped), au plus près de 75 % (Guides Factory). Choix de MasterExile : jamais négatif, viser 30 %, puis 75 % avant la fin |
+| Résumé de mort | [GameRiv](https://gameriv.com/path-of-exile-2-death-recap-guide/), [Mobalytics](https://mobalytics.gg/poe-2/guides/death-summary), [GamerGuru](https://gamerguru.net/pc-games/path-of-exile-2-death-recap) |
+| Orbes | Noms et effets : [PoE2DB](https://poe2db.tw/fr/Stackable_Currency), copie du 25 octobre 2026, avant la 1.0 ; recoupés avec [ConquestCapped](https://conquestcapped.com/guides/fr/path-of-exile-2/crafting/) (1.0) |
+| Gemmes | [PoE2DB](https://poe2db.tw/fr/Support_Gems), [OutputLag](https://outputlag.com/guides/path-of-exile-2-1-0-support-gems/), [Guides Factory](https://guides-factory.com/guides/poe2-skill-gems-guide) |
+
 Les explications des statistiques ont leurs propres sources : [sources/explications.md](sources/explications.md).
 
 ## À confirmer en jeu
 
-- **Le texte exact d'un objet copié avec le jeu en français.** Aucun exemple public trouvé. Les formulations non vérifiées sont signalées dans `ui/item/patterns.js`.
+- **Le texte exact d'un objet copié avec le jeu en français.** Aucun exemple public trouvé, ni pour les objets ni pour les gemmes. Les formulations non vérifiées sont signalées dans `ui/item/patterns.js`.
 
+- Le moment exact où tombe le malus de résistance, et le nom français de l'icône du résumé de mort.
+- « Elemental Confluence » (PoE2DB) ou « Elemental Conflux » (Guides Factory).
+- Les noms français de l'orbe d'artificier, de la pierre à aiguiser et de la ferraille : ils varient selon les sources.
 - Ervig est donné comme facultatif par PoE2DB, mais obligatoire par le guide 1.0. MasterExile suit le guide 1.0.
 - Les deux sources décrivent un peu différemment la fin de « Sombres secrets » (passage ou non au campement). MasterExile suit la version 1.0.
 - Le format de la ligne du journal qui annonce une zone vient d'outils de la communauté, pas de GGG.

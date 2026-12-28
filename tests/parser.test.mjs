@@ -34,7 +34,7 @@ const unknown = (raw, more = {}) => ({ raw, kind: 'explicit', known: false, loca
 const NO_REQ = { level: null, str: null, dex: null, int: null };
 const item = (more) => ({
   lang: 'en', rarity: 'rare', itemClass: null, classText: '', name: null, base: null, identified: true, corrupted: false,
-  quality: null, itemLevel: null, requires: NO_REQ, properties: [], lines: [], notes: [], ...more,
+  quality: null, itemLevel: null, requires: NO_REQ, properties: [], lines: [], notes: [], modifiers: null, ...more,
 });
 
 // ---- Textes de test, résultat complet ----
@@ -94,7 +94,7 @@ test("objet unique : ligne inconnue gardée, texte d'ambiance en note", () => {
 
 test('copie détaillée', () => {
   assert.deepEqual(parse(en.detailed), item({
-    itemClass: 'boots', classText: 'Boots', name: 'Dusk Trail', base: 'Charmed Shoes', quality: 20, itemLevel: 71,
+    itemClass: 'boots', classText: 'Boots', name: 'Dusk Trail', base: 'Charmed Shoes', quality: 20, itemLevel: 71, modifiers: 2,
     requires: { level: 70, str: null, dex: 51, int: 51 },
     properties: [
       { id: 'evasion', values: [245], raw: 'Evasion Rating: 245 (augmented)' },

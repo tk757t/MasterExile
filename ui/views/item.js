@@ -1,5 +1,7 @@
 import { slotsFor, wear } from '../item/gear.js';
 import { judge } from '../item/verdict.js';
+import { nextStep } from '../item/next.js';
+import { explainGem } from '../item/gem.js';
 import { el, button } from '../dom.js';
 import { store, invoke, t, tr, shortcut, profile, profileName, statInfo, amount, number } from '../store.js';
 
@@ -45,6 +47,19 @@ function verdictBlock(result) {
     unknownResistance(result) && el('p', { class: 'sub' }, t('unknownResistances')),
     unknown.length > 0 && el('ul', { class: 'doubts' }, doubts(unknown)),
     warnings.map((w) => el('p', { class: 'warning' }, t(`need_${w.code}`, w))));
+}
+
+const currency = (id) => store.data.currencies.find((c) => c.id === id);
+
+/** Une seule prochaine étape. Les doutes déjà listés sous le verdict ne sont pas répétés. */
+function nextBlock(item, result) {
+  const step = nextStep({ item, result, level: store.player.level });
+  if (!step || (result.unknown.length && step.reason.startsWith('doubt_'))) return null;
+  const orb = step.currency && currency(step.currency);
+  return el('section', { class: 'next' },
+    el('p', {}, el('strong', {}, t(`do_${step.action}`)), orb && `${t('colon')}${tr(orb.names)}`),
+    el('p', {}, t(`reason_${step.reason}`)),
+    step.risk !== 'none' && el('p', { class: 'sub' }, t(`risk_${step.risk}`)));
 }
 
 const explanation = (id) => {
@@ -112,9 +127,37 @@ function emptyView(app) {
   ];
 }
 
+const isGem = (item) => item.rarity === 'gem' || ['skill_gem', 'support_gem', 'spirit_gem'].includes(item.itemClass);
+
+/** Fiche d'une gemme : les inconvénients d'abord. Rien n'est inventé pour une gemme inconnue. */
+function gemView(app, item) {
+  const { data } = store;
+  const gem = explainGem(item, data.gems);
+  const section = (title, rows, cls = 'fact') => rows.length > 0 && el('div', { class: cls }, el('h2', {}, title), rows);
+  const text = (raw) => el('p', {}, raw);
+  return [
+    header(item),
+    el('div', { class: 'scroll facts' },
+      section(t('gemDrawbacks'), [
+        gem.known && el('p', {}, el('strong', {}, tr(gem.known.drawback))),
+        ...gem.drawbacks.map((d) => [text(d.raw), el('p', { class: 'who' }, t(`drawback_${d.code}`))]).flat(),
+      ].filter(Boolean), 'fact unknown'),
+      !gem.known && !gem.drawbacks.length && el('p', { class: 'sub' }, t('gemNoDrawback')),
+      section(t('gemWhat'), [gem.known && el('p', {}, tr(gem.known.what)), ...gem.effects.map(text)].filter(Boolean)),
+      section(t('commonMistake'), [gem.known && el('p', {}, tr(gem.known.mistake)), ...gem.pitfalls.map((code) => el('p', {}, tr(data.gems.rules[code])))].filter(Boolean)),
+      section(t('otherText'), gem.rest.map(text)),
+      !gem.known && el('p', { class: 'sub' }, t('gemUnknown'))),
+    store.locked ? itemLockedNote() : footer(app),
+  ];
+}
+
+const itemLockedNote = () => el('p', { class: 'note' }, t('itemLockedHint', { item: shortcut('item'), lock: shortcut('lock') }));
+
 export function itemView(app) {
   const item = store.item?.item;
-  if (!item) return emptyView(app).flat();
+  if (!item) return emptyView(app);
+  if (isGem(item)) return gemView(app, item);
+  const known = store.data.currencies.find((c) => [c.names.fr, c.names.en].includes(itemTitle(item)));
   const slots = slotsFor(item);
   const result = judge({ item, gear: store.gear, profile: profile(), player: store.player });
   const comparable = slots.length > 0 || result.unknown[0].code === 'unknown_class';
@@ -127,7 +170,9 @@ export function itemView(app) {
   };
   return [
     header(item),
+    known && el('section', { class: 'next' }, el('p', {}, tr(known.does)), known.confirm && el('p', { class: 'sub' }, t('toConfirm'))),
     comparable && verdictBlock(result),
+    comparable && nextBlock(item, result),
     // Verrouillé : le verdict suffit s'il est connu ; sinon la fiche aide à décider.
     (!store.locked || tab === 'sheet') && [
       tabs.length > 1 && el('div', { class: 'tabs' }, tabs.map((x) => button(`item-${x}`, t(`tab_${x}`),
@@ -135,8 +180,8 @@ export function itemView(app) {
       el('div', { class: 'scroll facts' }, body),
     ],
     store.locked
-      ? el('p', { class: 'note' }, t('itemLockedHint', { item: shortcut('item'), lock: shortcut('lock') }))
+      ? itemLockedNote()
       : footer(app, slots.map((slot) => button(`wear-${slot}`,
         slots.length > 1 ? t('wearIn', { slot: t(`slot_${slot}`) }) : t('wear'), () => wearIn(slot), { class: 'primary' }))),
-  ].flat(2);
+  ];
 }

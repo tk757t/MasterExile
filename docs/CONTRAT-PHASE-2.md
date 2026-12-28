@@ -16,6 +16,8 @@ reviewResistances({ data, player, gear, act })
 // slots : emplacements où chercher, les plus faciles d'abord ; ceux dont l'objet enregistré porte déjà cette résistance sont exclus
 ```
 
+Acte inconnu : `act: null`, malus 0. `known` : au moins une valeur connue. Utiliser `first` pour savoir laquelle corriger, pas le début de `list`.
+
 Le chaos ne subit pas de malus et passe après les trois élémentaires, sauf s'il est négatif et que les autres sont `ok` ou `capped`.
 Dans `judge`, une résistance connue et négative compte davantage, une résistance au plafond ne compte pas.
 
@@ -27,7 +29,7 @@ missedBonuses(progress, stages, seen)  // bonus permanents non cochés des étap
 bonusRecap(progress, stages)           // -> [ { act, done, total, list: [ { key, stage, step, done } ] } ]
 ```
 
-Un objectif permanent sans récompense (préparation) n'est pas un bonus : il n'est ni rappelé ni compté, comme dans `permanentProgress`.
+Un acte sans bonus n'apparaît pas dans le récapitulatif. Un objectif permanent sans récompense (préparation) n'est pas un bonus : il n'est ni rappelé ni compté, comme dans `permanentProgress`.
 
 ## Fiches : `ui/data/cards.json`
 
@@ -50,7 +52,7 @@ explainGem(item, data)
 // pitfalls : règles générales utiles ici, parmi les clés de data.rules
 ```
 
-`gems.json` : `{ gameVersion, checked, sources, rules: { code: { fr, en, source } }, gems: [ { id, names: { fr, en }, what, drawback, mistake, source } ] }`. Une gemme absente n'a jamais d'effet inventé : seul son propre texte est montré.
+`gems.json` : `{ gameVersion, checked, sources, rules: { code: { fr, en, source } }, gems: [ { id, names: { fr, en }, what, drawback, mistake, source } ] }`. `properties` d'une gemme va aussi dans `drawbacks` ou `rest`. Une gemme absente n'a jamais d'effet inventé : seul son propre texte est montré.
 
 ## Prochaine étape : `ui/item/next.js`, `ui/data/currencies.json`
 
@@ -60,4 +62,4 @@ nextStep({ item, result, level })   // result : sortie de judge ; level : niveau
 // action : 'identify' | 'keep' | 'improve' | 'salvage' | 'sell' | 'leave'
 ```
 
-`currencies.json` : `{ gameVersion, checked, sources, currencies: [ { id, names: { fr, en }, does: { fr, en }, source } ] }`.
+`currencies.json` : `{ gameVersion, checked, sources, currencies: [ { id, names: { fr, en }, does: { fr, en }, source, confirm? } ] }`. `currency` est la monnaie à dépenser, jamais celle récupérée.

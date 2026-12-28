@@ -5,12 +5,15 @@ import { el, button, icon, ICONS } from './dom.js';
 import { guideView, routeView } from './views/guide.js';
 import { itemView } from './views/item.js';
 import { characterView } from './views/character.js';
+import { resistancesView } from './views/resistances.js';
+import { cardsView } from './views/cards.js';
+import { missedBonuses } from './bonuses.js';
 import { settingsView, stopCapture } from './views/settings.js';
 import { welcomeView } from './views/welcome.js';
 
 const panel = document.getElementById('panel');
-const VIEWS = { guide: guideView, route: routeView, item: itemView, character: characterView, settings: settingsView, welcome: welcomeView };
-const TABS = ['guide', 'item', 'character', 'settings'];
+const VIEWS = { guide: guideView, route: routeView, item: itemView, character: characterView, resistances: resistancesView, cards: cardsView, settings: settingsView, welcome: welcomeView };
+const TABS = ['guide', 'item', 'character', 'cards', 'settings'];
 
 /** Ce que les écrans peuvent demander. */
 const app = {
@@ -24,14 +27,19 @@ const app = {
   },
   setProgress(next) {
     if (next === store.progress) return;
+    const before = store.progress.stage;
     store.progress = next;
+    if (next.stage !== before) remindBonuses(next.stage > before);
     updateBlocked();
     save('progress');
     render();
   },
   update(name, value) { store[name] = value; save(name); render(); },
   set(name, value) { store.settings[name] = value; save('settings'); applyLook(); },
-  setTracking, applyKeys,
+  /** Un rappel montré ou écarté ne revient pas. */
+  markSeen(...ids) { store.seen = [...new Set([...store.seen, ...ids])]; save('seen'); render(); },
+  openCard(id) { store.card = id; app.show('cards'); },
+  setTracking, applyKeys, setAutoHide,
 };
 
 function applyLook() {
@@ -41,6 +49,12 @@ function applyLook() {
   root.dataset.theme = theme;
   root.style.setProperty('--alpha', opacity / 100);
   root.style.setProperty('--size', `${size}px`);
+}
+
+/** Bonus permanents laissés derrière : un seul rappel chacun, au moment d'avancer. */
+function remindBonuses(forward) {
+  store.missed = forward ? missedBonuses(store.progress, store.data.stages, store.seen) : [];
+  if (store.missed.length) app.markSeen(...store.missed.map((x) => x.key));
 }
 
 /** Le rappel reste affiché tant que le joueur n'a pas coché ou n'est pas revenu dans la zone de l'étape. */
@@ -148,6 +162,11 @@ async function setTracking(on) {
   render();
 }
 
+function setAutoHide(on) {
+  app.set('autoHide', on);
+  invoke('set_auto_hide', { on }).catch(() => {});
+}
+
 /** Active les raccourcis choisis. Sans argument : ceux des réglages. */
 async function applyKeys(keys = store.settings.keys) {
   const failed = Object.fromEntries(Object.keys(keys).map((k) => [k, 'failed']));
@@ -179,6 +198,8 @@ async function start() {
   await listen('item', (e) => onItem(e.payload));
   await listen('locked', (e) => { store.locked = e.payload; render(); });
   await applyKeys();
+  setAutoHide(store.settings.autoHide);
+  store.screens = (await invoke('list_screens').catch(() => null)) ?? [];
   if (store.settings.tracking) setTracking(true);
 }
 
