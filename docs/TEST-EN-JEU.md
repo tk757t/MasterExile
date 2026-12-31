@@ -9,7 +9,7 @@ Préparation : Windows 10 ou 11, Path of Exile 2 en mode fenêtré ou fenêtré 
 ## Phase 1 : la base
 
 ### Installer (3 min)
-- [ ] Télécharger `installateur-de-test` depuis la page de l'intégration continue, puis l'extraire. → L'installateur `.exe`, la version portable `.zip` et `SHA256SUMS.txt`.
+- [ ] Télécharger les trois fichiers de la [dernière version](https://github.com/tk757t/MasterExile/releases/latest). → L'installateur `.exe`, la version portable `.zip` et `SHA256SUMS.txt`.
 - [ ] Dans PowerShell : `Get-FileHash .\MasterExile_*.exe`. → La même suite de caractères que dans `SHA256SUMS.txt` (majuscules et minuscules sont équivalentes).
 - [ ] Lancer l'installateur. → Windows peut afficher « Windows a protégé votre ordinateur », car l'installateur n'est **pas signé**. Si la somme est la bonne : « Informations complémentaires », puis « Exécuter quand même ». Sinon, arrêtez-vous.
 - [ ] Ouvrir MasterExile. → Un écran de bienvenue en trois étapes, qu'on peut passer.

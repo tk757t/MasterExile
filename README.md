@@ -6,7 +6,7 @@
 
 Vous débutez dans Path of Exile 2 et vous quittez sans cesse le jeu pour comprendre ? MasterExile affiche l'explication par-dessus le jeu, en mots simples et avec la raison de chaque conseil. Il est gratuit, et tout son code est public.
 
-> **Version de développement, pas encore essayée en jeu.** Il n'y a pas de version publiée. Le texte exact d'un objet copié avec le jeu en français reste à vérifier. [Aider à tester](#installation)
+> **Première version, pas encore essayée en jeu.** Le texte exact d'un objet copié avec le jeu en français reste à vérifier. [Aider à tester](#installation)
 
 ## Ce qu'il fait
 
@@ -36,9 +36,7 @@ Vous choisissez la langue (français ou anglais), le thème, la taille, l'opacit
 
 Il faut Windows 10 ou 11, et le jeu en mode fenêtré ou fenêtré sans bordure.
 
-La première version paraîtra sur la [page des versions](https://github.com/tk757t/MasterExile/releases). En attendant, vous pouvez essayer la version de test, avec un compte GitHub :
-
-1. Ouvrez la dernière exécution réussie des [vérifications](https://github.com/tk757t/MasterExile/actions/workflows/ci.yml?query=branch%3Adev) et téléchargez « installateur-de-test ».
+1. Sur la [page de la dernière version](https://github.com/tk757t/MasterExile/releases/latest), téléchargez l'installateur (`-setup.exe`) ou la version portable (`_portable.zip`), et `SHA256SUMS.txt`.
 2. Dans PowerShell, tapez `Get-FileHash` suivi du nom du fichier, puis comparez le résultat avec `SHA256SUMS.txt`. S'ils diffèrent, n'ouvrez pas le fichier.
 3. Lancez l'installateur, ou la [version portable](docs/PORTABLE.md). Aucun droit d'administrateur n'est demandé.
 
@@ -92,7 +90,7 @@ npm test
 npx tauri build
 ```
 
-Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ».
+Le code est sous licence [MIT](LICENSE) : réutilisez-le partout en conservant le crédit « MasterExile ». Les licences des bibliothèques incluses sont dans `LICENCES-BIBLIOTHEQUES.txt` et `LICENCES-RUST.html`, à côté du programme.
 
 MasterExile n'est ni affilié à Grinding Gear Games, ni approuvé par eux.
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

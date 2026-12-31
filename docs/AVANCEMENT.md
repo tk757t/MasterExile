@@ -40,6 +40,12 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 | 4 | 17. Encyclopédie | fini, 39 fiches écrites et 83 tirées des autres données |
 | 4 | 18. Accueil de la veille | fini |
 
+## Première version, 31 décembre 2026
+
+- La `v0.1.0`, non signée, est prête à publier. Notes : [versions/v0.1.0.md](versions/v0.1.0.md). Elle paraît seulement avec l'accord du responsable.
+- Ordre : fusionner `dev` dans `main`, poser l'étiquette `v0.1.0` sur `main`, attendre le brouillon préparé par l'intégration continue, le relire, le publier.
+- `outils/licences.mjs` prépare les notices des bibliothèques. Il échoue si l'une d'elles n'a pas de texte de licence : l'ajouter dans `licences/`.
+
 ## Prochaine action
 
 1. Essais en jeu par le responsable, avec `docs/TEST-EN-JEU.md`.
@@ -48,8 +54,7 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 
 ## Bloqué
 
-- **Vérifier l'installateur lui-même** : le téléchargement des fichiers construits n'est pas accessible depuis l'environnement des agents. Seule la réussite de la construction est connue.
-- **Licences des bibliothèques** : leurs notices ne sont pas encore jointes à l'installateur. À faire avant la première version publiée.
+- **Vérifier l'installateur lui-même** : le téléchargement des fichiers construits n'est pas accessible depuis l'environnement des agents. L'intégration continue l'installe, ouvre le programme et le désinstalle à chaque construction ; personne ne l'a essayé à la main.
 
 ## Contrôle de sécurité, 28 décembre 2026
 
@@ -63,7 +68,7 @@ Un agent qui n'a pas écrit le code l'a relu et a tenté des entrées piégées.
 | Un fichier `.tmp` voisin pouvait être écrasé à l'enregistrement | corrigé |
 | Politique de contenu de la page incomplète | complétée |
 | Outils de construction non figés | figés par identifiant et `package-lock.json` |
-| Notices des bibliothèques absentes | à faire, voir « Bloqué » |
+| Notices des bibliothèques absentes | jointes à l'installateur et à la version portable, contrôlées à chaque construction |
 
 ## Décisions prises
 

@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "resources": {
+      "gen/licences/LICENCE.txt": "LICENCE.txt",
+      "gen/licences/LICENCES-BIBLIOTHEQUES.txt": "LICENCES-BIBLIOTHEQUES.txt",
+      "gen/licences/LICENCES-RUST.html": "LICENCES-RUST.html"
+    }
+  }
+}

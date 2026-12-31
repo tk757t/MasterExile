@@ -9,7 +9,7 @@ La piste retenue est [SignPath Foundation](https://signpath.org), qui signe grat
 | Condition | État | Ce qui manque |
 | --- | --- | --- |
 | Licence approuvée par l'OSI, sans double licence commerciale | Oui, MIT | |
-| Aucun code propriétaire, sauf bibliothèques système | Pas de module fermé connu dans le dépôt | Vérifier les licences des dépendances, dont le chargeur WebView2 de Microsoft |
+| Aucun code propriétaire, sauf bibliothèques système | Pas de module fermé dans le dépôt. Le programme inclut le chargeur WebView2 de Microsoft : licence BSD-3-Clause, mais code source non publié | Demander à SignPath s'il compte comme bibliothèque système |
 | Projet maintenu | Dépôt créé le 28 décembre 2026 | De la durée |
 | **Déjà publié sous la forme à signer** | **Non**, aucune version ni étiquette | Publier d'abord une version non signée, en le disant |
 | Réputation vérifiable, sans seuil publié | **Nulle** : aucune étoile, aucun utilisateur connu | Des utilisateurs, des avis, des versions suivies |
