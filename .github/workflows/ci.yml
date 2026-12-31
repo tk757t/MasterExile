@@ -16,7 +16,9 @@ jobs:
       - run: cargo test --locked
         working-directory: src-tauri
       - run: npm ci --ignore-scripts
-      - run: npx --no-install tauri build -- --locked
+      - name: Préparer les licences des bibliothèques
+        run: node outils/licences.mjs
+      - run: npx --no-install tauri build --config src-tauri/tauri.licences.json -- --locked
       - name: Rassembler l'installateur et la version portable
         shell: pwsh
         run: |
@@ -24,7 +26,7 @@ jobs:
           New-Item -ItemType Directory dist, portable/MasterExile | Out-Null
           Copy-Item src-tauri/target/release/bundle/nsis/*.exe dist/
           Copy-Item src-tauri/target/release/masterexile.exe portable/MasterExile/MasterExile.exe
-          Copy-Item LICENSE portable/MasterExile/LICENCE.txt
+          Copy-Item src-tauri/gen/licences/* portable/MasterExile/
           Copy-Item docs/PORTABLE.md portable/MasterExile/LISEZ-MOI.txt
           Copy-Item docs/en/PORTABLE.md portable/MasterExile/README.txt
           Compress-Archive portable/MasterExile "dist/MasterExile_${version}_portable.zip"
@@ -33,6 +35,29 @@ jobs:
         run: |
           cd dist
           Get-ChildItem *.exe, *.zip | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object SHA256SUMS.txt
+      - name: Installer, ouvrir, désinstaller
+        shell: pwsh
+        run: |
+          $licences = 'LICENCE.txt', 'LICENCES-BIBLIOTHEQUES.txt', 'LICENCES-RUST.html'
+          $dossier = "$env:LOCALAPPDATA\MasterExile"
+          Start-Process (Get-Item dist/*-setup.exe) -ArgumentList '/S' -Wait
+          foreach ($nom in @('masterexile.exe', 'uninstall.exe') + $licences) {
+            if (-not (Test-Path "$dossier\$nom")) { throw "Absent après l'installation : $nom" }
+          }
+          $programme = Start-Process "$dossier\masterexile.exe" -PassThru
+          Start-Sleep 10
+          if ($programme.HasExited) { throw "Le programme s'est fermé tout seul, code $($programme.ExitCode)" }
+          Stop-Process $programme
+          $programme.WaitForExit()
+          Start-Process "$dossier\uninstall.exe" -ArgumentList '/S' -Wait
+          # Le désinstallateur continue dans une copie de lui-même : lui laisser une minute.
+          for ($i = 0; $i -lt 60 -and (Test-Path $dossier); $i++) { Start-Sleep 1 }
+          if (Test-Path $dossier) { throw "Reste après la désinstallation : $(Get-ChildItem $dossier -Name)" }
+          Expand-Archive dist/*_portable.zip verif-portable
+          foreach ($nom in @('MasterExile.exe', 'LISEZ-MOI.txt', 'README.txt') + $licences) {
+            if (-not (Test-Path "verif-portable/MasterExile/$nom")) { throw "Absent de la version portable : $nom" }
+          }
+          Write-Output "Installation, ouverture, désinstallation et licences : corrects."
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         id: envoi
         with:
@@ -73,3 +98,31 @@ jobs:
           name: installateur-signe
           path: signe/
           if-no-files-found: error
+
+  # Une étiquette « v… », posée par le responsable, prépare un brouillon de version.
+  # Rien n'est public tant que le brouillon n'est pas publié à la main.
+  brouillon:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ETIQUETTE: ${{ github.ref_name }}
+      ARTEFACT: ${{ vars.SIGNPATH_ACTIF == 'oui' && 'installateur-signe' || 'installateur-de-test' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Vérifier l'étiquette et les notes de version
+        run: |
+          grep -qx "version = \"${ETIQUETTE#v}\"" src-tauri/Cargo.toml
+          test -s "docs/versions/$ETIQUETTE.md"
+      - name: Vérifier les fichiers et préparer le brouillon
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name "$ARTEFACT" --dir fichiers
+          (cd fichiers && tr -d '\r' < SHA256SUMS.txt | sha256sum --check --strict)
+          gh release create "$ETIQUETTE" fichiers/* --draft --verify-tag --title "MasterExile $ETIQUETTE" --notes-file "docs/versions/$ETIQUETTE.md"

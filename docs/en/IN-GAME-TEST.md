@@ -9,7 +9,7 @@ What you need: Windows 10 or 11, and Path of Exile 2 in windowed or borderless w
 ## Phase 1: the basics
 
 ### Install (3 min)
-- [ ] Download `installateur-de-test` from the checks page, then extract it. → The `.exe` installer, the portable `.zip` and `SHA256SUMS.txt`.
+- [ ] Download the three files of the [latest release](https://github.com/tk757t/MasterExile/releases/latest). → The `.exe` installer, the portable `.zip` and `SHA256SUMS.txt`.
 - [ ] In PowerShell: `Get-FileHash .\MasterExile_*.exe`. → The same string as in `SHA256SUMS.txt` (upper and lower case are equivalent).
 - [ ] Run the installer. → Windows may show "Windows protected your PC", because the installer is **not signed**. If the checksum is right: "More info", then "Run anyway". Otherwise, stop there.
 - [ ] Open MasterExile. → A three-step welcome screen that you can skip.

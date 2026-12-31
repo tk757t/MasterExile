@@ -6,7 +6,7 @@
 
 New to Path of Exile 2 and always leaving the game to look things up? MasterExile puts the explanation on top of the game, in plain words, with the reason behind every tip. It is free, and all its code is public.
 
-> **Development version, not yet tried in the game.** There is no published release. The exact text of an item copied from the French client still has to be checked. [Help us test](#installation)
+> **First release, not yet tried in the game.** The exact text of an item copied from the French client still has to be checked. [Help us test](#installation)
 
 ## What it does
 
@@ -36,9 +36,7 @@ You choose the language (French or English), theme, text size, opacity, position
 
 You need Windows 10 or 11, and the game in windowed or borderless windowed mode.
 
-The first release will appear on the [releases page](https://github.com/tk757t/MasterExile/releases). Until then, you can try the test version with a GitHub account:
-
-1. Open the latest successful run of the [checks](https://github.com/tk757t/MasterExile/actions/workflows/ci.yml?query=branch%3Adev) and download "installateur-de-test".
+1. On the [latest release page](https://github.com/tk757t/MasterExile/releases/latest), download the installer (`-setup.exe`) or the portable version (`_portable.zip`), and `SHA256SUMS.txt`.
 2. In PowerShell, type `Get-FileHash` followed by the file name, then compare the result with `SHA256SUMS.txt`. If they differ, do not open the file.
 3. Run the installer, or the [portable version](docs/en/PORTABLE.md). No administrator rights are requested.
 
@@ -92,6 +90,6 @@ npm test
 npx tauri build
 ```
 
-The code is under the [MIT](LICENSE) licence: reuse it anywhere, keeping the "MasterExile" credit.
+The code is under the [MIT](LICENSE) licence: reuse it anywhere, keeping the "MasterExile" credit. The licences of the included libraries are in `LICENCES-BIBLIOTHEQUES.txt` and `LICENCES-RUST.html`, next to the program.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
