@@ -7,7 +7,7 @@ import { HELP, UNUSABLE, normalize } from './patterns.js';
 const TYPES = new Map([['skill_gem', 'skill'], ['support_gem', 'support'], ['spirit_gem', 'spirit']]);
 const MAX_LINE = 1000; // aucune ligne utile n'est plus longue ; au-delà, elle est gardée sans être analysée
 
-const ABOUT = /^(?:this is a support gem|ceci est une gemme de soutien|cette gemme est une gemme de soutien|skills can be managed|note:)/;
+const ABOUT = /^(?:this is a support gem|ceci est une gemme de soutien|cette gemme est une gemme de soutien|skills can be managed|note:|commentaire:)/;
 const MULTIPLIER = /^(?:.*\bcost\b.*\bmultiplier|multiplicateur de cout.*): ?(\d{1,9}(?:\.\d{1,4})?) ?%/;
 const RESERVATION = /\badditional (?:spirit )?reservation\b|\breserves? .*\badditional\b|\breservation supplementaire\b|\breservent? .*\bsupplementaire/;
 

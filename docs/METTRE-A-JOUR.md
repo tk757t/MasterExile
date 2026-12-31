@@ -31,7 +31,7 @@ Puis toujours `npm test` en entier.
 2. **Relire l'exemple avant de le partager.** Il ne doit contenir que le texte de l'objet.
 3. Ajouter d'abord la ligne dans `tests/parser.test.mjs`, en français et en anglais, et voir le test échouer.
 4. Ajouter le motif dans `ui/item/patterns.js`. Il doit correspondre à la ligne entière : mieux vaut « non comprise » qu'une mauvaise lecture.
-5. Si l'exemple vient du jeu, retirer le commentaire « formulation non vérifiée » de ce motif et le noter dans `docs/SOURCES.md`.
+5. Si l'exemple vient du jeu, retirer le commentaire « supposition » de ce motif s'il y en a un, et le noter dans `docs/SOURCES.md`.
 
 ## Après une mise à jour du jeu
 

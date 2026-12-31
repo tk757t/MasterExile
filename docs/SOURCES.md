@@ -16,7 +16,7 @@ Fiches : [sources/fiches.md](sources/fiches.md).
 
 ## Texte d'un objet copié
 
-Consultées le 28 décembre 2026. Aucun texte n'est repris : les exemples de test sont fabriqués.
+Consultées le 28 décembre 2026, sauf mention contraire. Aucun texte n'est repris : les exemples de test sont fabriqués.
 
 | Source | Ce qu'elle appuie |
 | --- | --- |
@@ -24,6 +24,16 @@ Consultées le 28 décembre 2026. Aucun texte n'est repris : les exemples de tes
 | [Forum officiel, exemples de Ctrl+C](https://pathofexile.com/forum/view-thread/3361443) | Même famille de format dans Path of Exile 1 : `(implicit)`, `(augmented)`, `(unmet)` |
 | [poe-item-parser](https://www.npmjs.com/package/poe-item-parser) | Exemple d'objet unique corrompu de PoE 2. Aucun code repris |
 | PoE2DB en français : [raretés](https://poe2db.tw/fr/Rarity), [rareté des objets](https://poe2db.tw/fr/Item_Rarity), [modificateurs](https://poe2db.tw/fr/Modifiers), [Greed's Embrace](https://poe2db.tw/fr/Greeds_Embrace), [classes](https://poe2db.tw/fr/Items) | Formulations françaises des effets, des propriétés et des classes |
+| [Sidekick, `data/poe2/fr`](https://github.com/Sidekick-Poe/sidekick/tree/43687217a31059adf127b0364c849af61951a457/data/poe2/fr) (MIT), version du 30 décembre 2026 | Textes français du jeu et du site d'échange officiel : libellés, classes, états, en-têtes détaillés, effets. Comparés un par un le 31 décembre 2026 |
+| [Exiled Exchange 2, `renderer/public/data/fr`](https://github.com/Kvan7/Exiled-Exchange-2/tree/7c24537776533fa5a3af2afd9916cdb060f73c00/renderer/public/data/fr) (MIT), version du 29 décembre 2026 | Deuxième extraction des fichiers du jeu, faite séparément : elle confirme la première, et donne « Taille de l'ensemble », « Commentaire » et « Non modifiable » |
+
+Sur 145 formes françaises d'effets acceptées, 123 sont dans les deux extractions et 2 dans Sidekick seulement. Les 20 autres sont des variantes tolérées (« de » ou « du », « l'Évasion » ou « Score d'Évasion ») d'une forme attestée.
+
+Restent des suppositions, faute d'objet copié en jeu :
+
+- l'ordre des lignes et les séparateurs, repris de l'anglais ;
+- les suffixes `(implicit)`, `(rune)`, `(augmented)`… en anglais dans le jeu en français. C'est le cas en coréen, d'après des objets de Path of Exile 1 dans les tests de Sidekick ;
+- la classe « Gemmes d'Esprit » et les modes d'emploi autres que « Effectuez un clic droit… ».
 
 ## Résistances, bonus, gemmes, orbes et mort
 
@@ -51,7 +61,7 @@ Les explications des statistiques ont leurs propres sources : [sources/explicati
 
 ## À confirmer en jeu
 
-- **Le texte exact d'un objet copié avec le jeu en français.** Aucun exemple public trouvé, ni pour les objets ni pour les gemmes. Les formulations non vérifiées sont signalées dans `ui/item/patterns.js`.
+- **Un objet entier copié avec le jeu en français.** Les mots viennent des fichiers du jeu, mais aucun exemple complet n'a été trouvé, ni pour les objets ni pour les gemmes. Les suppositions restantes sont signalées dans `ui/item/patterns.js`.
 
 - Le moment exact où tombe le malus de résistance, et le nom français de l'icône du résumé de mort.
 - « Elemental Confluence » (PoE2DB) ou « Elemental Conflux » (Guides Factory).

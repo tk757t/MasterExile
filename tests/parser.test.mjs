@@ -150,34 +150,34 @@ const TABLE = [
   ['life_inc', 8, '8% increased maximum Life', "8% d'Augmentation de la Vie maximale"],
   ['life_regen', 2.4, '2.4 Life Regeneration per second', '2,4 de Vie Régénérée par seconde'],
   ['life_on_kill', 7, 'Gain 7 Life per enemy killed', 'Vous gagnez 7 de Vie par Ennemi Tué'],
-  ['life_leech', 5, 'Leech 5% of Physical Attack Damage as Life', "Drain de 5% des Dégâts Physiques d'Attaque en Vie"],
+  ['life_leech', 5, 'Leech 5% of Physical Attack Damage as Life', "Draine 5% des Dégâts Physiques d'Attaque sous forme de Vie"],
   ['mana', 60, '+60 to maximum Mana', '+60 de Mana maximal'],
   ['mana_inc', 6, '6% increased maximum Mana', "6% d'Augmentation du Mana maximal"],
   ['mana_regen_inc', 50, '50% increased Mana Regeneration Rate', "50% d'Augmentation de Taux de Régénération de Mana"],
   ['mana_on_kill', 4, 'Gain 4 Mana per enemy killed', 'Vous gagnez 4 de Mana par Ennemi Tué'],
-  ['mana_leech', 4, 'Leeches 4% of Physical Damage as Mana', 'Drain de 4% des Dégâts Physiques en Mana'],
+  ['mana_leech', 4, 'Leeches 4% of Physical Damage as Mana', '4% des Dégâts Physiques Drainent du Mana'],
   ['spirit', 30, '+30 to Spirit', "+30 d'Esprit"],
   ['res_fire', 20, '+20% to Fire Resistance', '+20% à la Résistance au feu'],
   ['res_cold', 20, '+20% to Cold Resistance', '+20% à la Résistance au froid'],
   ['res_lightning', -20, '-20% to Lightning Resistance', '-20% à la Résistance à la foudre'],
   ['res_chaos', 20, '+20% to Chaos Resistance', '+20% à la Résistance au chaos'],
   ['res_all', 10, '+10% to all Elemental Resistances', '+10% à toutes les Résistances Élémentaires'],
-  ['max_res', 2, '+2% to Maximum Fire Resistance', '+2% à la Résistance maximale au feu'],
+  ['max_res', 2, '+2% to Maximum Fire Resistance', '+2% à la Résistance au feu maximale'],
   ['armour', 20, '+20 to Armour', "+20 à l'Armure"],
   ['armour_inc', 60, '60% increased Armour', "60% d'Augmentation de l'Armure"],
   ['evasion', 30, '+30 to Evasion Rating', "+30 au Score d'Évasion"],
   ['evasion_inc', 80, '80% increased Evasion Rating', "80% d'Augmentation du Score d'Évasion"],
   ['energy_shield', 20, '+20 to maximum Energy Shield', "+20 de Bouclier d'énergie maximal"],
   ['energy_shield_inc', 30, '30% increased Energy Shield', "30% d'Augmentation du Bouclier d'énergie"],
-  ['energy_shield_recharge', 15, '15% faster start of Energy Shield Recharge', "15% de Démarrage plus rapide de la Recharge du Bouclier d'énergie"],
-  ['block', 5, '+5% to Block chance', '+5% aux Chances de Blocage'],
-  ['stun_threshold', 40, '+40 to Stun Threshold', "+40 au Seuil d'Étourdissement"],
+  ['energy_shield_recharge', 15, '15% faster start of Energy Shield Recharge', "Le Démarrage de la Recharge du Bouclier d'énergie est 15% plus rapide"],
+  ['block', 5, '+5% to Block chance', '+5% aux chances de Bloquer'],
+  ['stun_threshold', 40, '+40 to Stun Threshold', "+40 de Seuil d'Étourdissement"],
   ['thorns', 30, '25 to 35 Cold Thorns damage', 'Les Épines ont 25 à 35 Dégâts de Froid', R(25, 35)],
   ['str', 10, '+10 to Strength', '+10 de Force'],
   ['dex', 10, '+10 to Dexterity', '+10 de Dextérité'],
   ['int', 10, '+10 to Intelligence', "+10 d'Intelligence"],
   ['all_attributes', 10, '+10 to all Attributes', '+10 à tous les Attributs'],
-  ['less_requirements', 35, '35% reduced Attribute Requirements', "35% de Réduction des Prérequis d'Attributs"],
+  ['less_requirements', 35, '35% reduced Attribute Requirements', "35% de Réduction du prérequis d'Attributs"],
   ['move_speed', 20, '20% increased Movement Speed', "20% d'Augmentation de la Vitesse de déplacement"],
   ['move_speed', -5, '5% reduced Movement Speed', '5% de Réduction de la Vitesse de déplacement'],
   ['attack_speed', 7, '7% increased Attack Speed', "7% d'Augmentation de la Vitesse d'Attaque"],
@@ -192,7 +192,7 @@ const TABLE = [
   ['cold_inc', 25, '25% increased Cold Damage', "25% d'Augmentation des Dégâts de Froid"],
   ['lightning_inc', 25, '25% increased Lightning Damage', "25% d'Augmentation des Dégâts de Foudre"],
   ['chaos_inc', 25, '25% increased Chaos Damage', "25% d'Augmentation des Dégâts de Chaos"],
-  ['elemental_attack_inc', 18, '18% increased Elemental Damage with Attacks', "18% d'Augmentation des Dégâts Élémentaires des Attaques"],
+  ['elemental_attack_inc', 18, '18% increased Elemental Damage with Attacks', "18% d'Augmentation des Dégâts Élémentaires avec les Attaques"],
   ['spell_inc', 22, '22% increased Spell Damage', "22% d'Augmentation des Dégâts des Sorts"],
   ['crit_chance_inc', 30, '30% increased Critical Hit Chance', "30% d'Augmentation des Chances de Touche critique"],
   ['crit_chance_add', 1.5, '+1.5% to Critical Hit Chance', '+1,5% aux Chances de Touche critique'],
@@ -200,10 +200,10 @@ const TABLE = [
   ['accuracy', 200, '+200 to Accuracy Rating', '+200 au Score de Précision'],
   ['level_spell', 1, '+1 to Level of all Spell Skills', '+1 au Niveau de toutes les Aptitudes de Sort'],
   ['level_melee', 2, '+2 to Level of all Melee Skills', '+2 au Niveau de toutes les Aptitudes de Mêlée'],
-  ['level_projectile', 1, '+1 to Level of all Projectile Skills', '+1 au Niveau de toutes les Aptitudes de Projectile'],
-  ['level_minion', 3, '+3 to Level of all Minion Skills', '+3 au Niveau de toutes les Aptitudes de Créature'],
-  ['minion_damage', 12, 'Minions deal 12% increased Damage', "Les Créatures infligent 12% d'Augmentation des Dégâts"],
-  ['minion_life', 14, 'Minions have 14% increased maximum Life', "Les Créatures ont 14% d'Augmentation de la Vie maximale"],
+  ['level_projectile', 1, '+1 to Level of all Projectile Skills', '+1 au Niveau de toutes les Aptitudes à Projectiles'],
+  ['level_minion', 3, '+3 to Level of all Minion Skills', '+3 au Niveau de toutes les Aptitudes de Créatures'],
+  ['minion_damage', 12, 'Minions deal 12% increased Damage', "Les Créatures ont 12% d'Augmentation de Dégâts"],
+  ['minion_life', 14, 'Minions have 14% increased maximum Life', "Les Créatures ont 14% d'Augmentation de Vie maximale"],
   ['rarity', 10, '10% increased Rarity of Items found', "10% d'Augmentation de la Rareté des Objets trouvés"],
   ['light_radius', 15, '15% increased Light Radius', "15% d'Augmentation du Rayonnement lumineux"],
 ];
@@ -238,6 +238,40 @@ test('formulations voisines laissées non comprises', () => {
     ['en', '10% increased Damage'], ['en', '+1% to all Maximum Elemental Resistances'],
     ['en', '20% increased Block chance'],
   ]) assert.deepEqual(line(lang, raw), unknown(raw));
+});
+
+test('autres formulations françaises des fichiers du jeu', () => {
+  for (const [raw, value, ...ids] of [
+    ['3% des Dégâts Physiques Drainent de la Vie', 3, 'life_leech'],
+    ["Draine 3% des Dégâts Physiques d'Attaque sous forme de Mana", 3, 'mana_leech'],
+    ["8% d'Augmentation de la Rareté des Objets cédés", 8, 'rarity'],
+    ["10% d'Augmentation de Vitesse de déplacement", 10, 'move_speed'],
+    ['+12% aux Résistances au feu et à la foudre', 12, 'res_fire', 'res_lightning'],
+    ['+9 de Force et de Dextérité', 9, 'str', 'dex'],
+    ["9% d'Augmentation de l'Armure, de l'Évasion et du Bouclier d'énergie globaux", 9, 'armour_inc', 'evasion_inc', 'energy_shield_inc'],
+    ["20% d'Augmentation du prérequis d'Attributs", -20, 'less_requirements'],
+    ['+25% au Bonus de Dégâts Critiques', 25, 'crit_damage'],
+  ]) assert.deepEqual(line('fr', raw).stats, ids.map((id) => ({ id, value })), raw);
+  assert.equal(line('fr', "25% d'Augmentation des chances de Bloquer", 'Boucliers').local, true);
+});
+
+test('états, notes et en-têtes détaillés en français', () => {
+  const state = (...rows) => itemWith('fr', 'Bagues', ...rows);
+  assert.equal(state('Non identifié (Palier 3)').identified, false);
+  assert.equal(itemWith('en', 'Rings', 'Unidentified (Tier 3)').identified, false);
+  assert.equal(state('Double Corruption').corrupted, true);
+  assert.equal(itemWith('en', 'Rings', 'Twice Corrupted').corrupted, true);
+  for (const raw of ['Reflété', 'Sanctifié', 'Non modifiable']) assert.deepEqual([state(raw).locked, state(raw).lines], [true, []], raw);
+  for (const raw of ['Scindé', 'Objet fissuré', 'Commentaire: ~price 1 exalted']) assert.deepEqual([state(raw).notes, state(raw).lines], [[raw], []], raw);
+
+  const found = state('{ Modificateur Implicite — Vie }', '+10(8-12) de Vie maximale',
+    '{ Préfixe : « Amélioration » (Palier : 4) — Mana }', '+77(65-79) de Mana maximal',
+    '{ Artisanat Préfixe : « Runique » }', '+5 de Force', '{ Profané Suffixe : « implicite » (Palier : 1) }', '+1,5(1-2)% aux Chances de Touche critique',
+    '{ Amélioration de Corruption — Mana }', "+6 d'Esprit — Valeur fixe");
+  assert.deepEqual(found.lines.map((l) => [l.kind, l.stats[0].id, l.stats[0].value]), [
+    ['implicit', 'life', 10], ['explicit', 'mana', 77], ['explicit', 'str', 5], ['explicit', 'crit_chance_add', 1.5], ['enchant', 'spirit', 6]]);
+  assert.equal(found.modifiers, 3);
+  assert.equal(itemWith('en', 'Rings', '{ Corruption Enhancement — Mana }', '+6 to Spirit').lines[0].kind, 'enchant');
 });
 
 test('une ligne peut donner plusieurs statistiques', () => {
@@ -278,7 +312,7 @@ test('effets locaux selon la classe', () => {
 const CLASSES = {
   ring: ['Rings', 'Bagues'], amulet: ['Amulets', 'Amulettes'], belt: ['Belts', 'Ceintures'], gloves: ['Gloves', 'Gants'],
   boots: ['Boots', 'Bottes'], body: ['Body Armours', 'Armures'], helmet: ['Helmets', 'Casques'],
-  shield: ['Shields', 'Boucliers', 'Pavois', 'Targes', 'Écus'], buckler: ['Bucklers', 'Bocles'], focus: ['Foci', 'Focus'],
+  shield: ['Shields', 'Boucliers', 'Pavois', 'Targes', 'Écus'], buckler: ['Bucklers', 'Bocles'], focus: ['Foci', 'Foci', 'Focus'],
   quiver: ['Quivers', 'Carquois'], mace1: ['One Hand Maces', 'Masses à une main'], mace2: ['Two Hand Maces', 'Masses à deux mains'],
   sword1: ['One Hand Swords', 'Épées à une main'], sword2: ['Two Hand Swords', 'Épées à deux mains'],
   axe1: ['One Hand Axes', 'Haches à une main'], axe2: ['Two Hand Axes', 'Haches à deux mains'],
@@ -288,7 +322,7 @@ const CLASSES = {
   flail: ['Flails', "Fléaux d'armes"], charm: ['Charms', 'Charmes'], life_flask: ['Life Flasks', 'Flacons de Vie'],
   mana_flask: ['Mana Flasks', 'Flacons de Mana'], jewel: ['Jewels', 'Joyaux'], skill_gem: ['Skill Gems', "Gemmes d'aptitude"],
   support_gem: ['Support Gems', 'Gemmes de soutien'], spirit_gem: ['Spirit Gems', "Gemmes d'Esprit"],
-  currency: ['Stackable Currency', 'Objets monétaires empilables', 'Objets monétaires'], waystone: ['Waystones', 'Pierres de passage'],
+  currency: ['Stackable Currency', 'Objets monétaires empilables', 'Objets monétaires'], waystone: ['Waystones', 'Pierres de téléportation'],
 };
 
 test('toutes les classes du contrat, dans les deux langues', () => {
@@ -318,7 +352,7 @@ const PROPERTIES = [
   ['attacks_per_second', [1.15], 'Attacks per Second: 1.15', 'Attaques par seconde: 1,15'],
   ['reload_time', [0.8], 'Reload Time: 0.80', 'Temps de Rechargement: 0,80'],
   ['sockets', [3], 'Sockets: S S S', 'Châsses: S S S'],
-  ['stack', [3, 20], 'Stack Size: 3/20', 'Taille de la pile: 3/20'],
+  ['stack', [3, 20], 'Stack Size: 3/20', "Taille de l'ensemble: 3/20"],
   ['gem_level', [12], 'Level: 12 (Max)', 'Niveau: 12 (Max)'],
   ['other', [2], 'Charm Slots: 2', 'Emplacements de charme: 2'],
 ];
@@ -366,7 +400,7 @@ test("mode d'emploi, rappels entre parenthèses et textes non équipables en not
   assert.deepEqual([gem.rarity, gem.base, gem.name, gem.lines.length], ['gem', 'Fireball', null, 0]);
   assert.deepEqual(gem.properties.map((p) => p.id), ['gem_level', 'other']);
   assert.deepEqual(gem.notes, ['Spell, Fire', 'Launches a ball of fire.']);
-  const orb = parse(text("Classe d'objet: Objets monétaires empilables", 'Rareté: Objet monétaire', 'Orbe', SEP, 'Taille de la pile: 1/10', SEP, 'Améliore un objet'));
+  const orb = parse(text("Classe d'objet: Objets monétaires empilables", 'Rareté: Objet monétaire', 'Orbe', SEP, "Taille de l'ensemble: 1/10", SEP, 'Améliore un objet'));
   assert.deepEqual([orb.rarity, orb.itemClass, orb.notes], ['currency', 'currency', ['Améliore un objet']]);
 });
 
@@ -374,6 +408,9 @@ test("objet inutilisable par le personnage : l'avertissement ne devient pas le n
   const found = parse(text('Item Class: Rings', 'Rarity: Rare', 'You cannot use this item. Its stats will be ignored', SEP,
     'Grim Loop', 'Ruby Ring', SEP, 'Item Level: 14', SEP, 'Odd effect'));
   assert.deepEqual([found.name, found.base, found.notes.length, found.lines.length], ['Grim Loop', 'Ruby Ring', 1, 1]);
+  const french = parse(text("Classe d'objet: Bagues", 'Rareté: Rare', 'Vous ne pouvez pas utiliser cet objet ; ses stats sont ignorées.', SEP,
+    'Boucle sinistre', 'Bague en rubis', SEP, "Niveau de l'objet: 14"));
+  assert.deepEqual([french.name, french.base, french.notes.length], ['Boucle sinistre', 'Bague en rubis', 1]);
 });
 
 // ---- Rien ne disparaît ----

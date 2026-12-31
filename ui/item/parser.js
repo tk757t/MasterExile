@@ -134,7 +134,7 @@ function readField(item, row) {
 
 /** Retire les suffixes connus de la fin de ligne ; `kind` est l'origine qu'ils donnent. */
 function stripSuffixes(norm) {
-  let text = norm.replace(/ — unscalable value$/, '');
+  let text = norm.replace(/ — (?:unscalable value|valeur fixe)$/, '');
   let kind = null;
   let tagged = false;
   while (text.endsWith(')')) {
@@ -148,7 +148,10 @@ function stripSuffixes(norm) {
   return { text, kind, tagged };
 }
 
-// En-têtes de la copie détaillée qui annoncent un vrai modificateur ; français non vérifié en jeu.
+// Palier d'un objet non identifié : « Unidentified (Tier 3) », « Non identifié (Palier 3) ».
+const TIER = /(?<=^(?:unidentified|non identifie)) ?\((?:tier|palier) \d{1,3}\)$/;
+
+// En-têtes de la copie détaillée qui annoncent un vrai modificateur : « { Prefix Modifier "…" } », « { Préfixe : « … » } ».
 const AFFIX = /^\{ ?(?:[^"«—(]*\b)?(?:prefix|suffix|prefixe|suffixe)\b/;
 
 /** Origine donnée par un en-tête de copie détaillée, sans tenir compte du nom de l'effet. */
@@ -156,7 +159,7 @@ function headerKind(norm) {
   const title = norm.split(/["«—(]/)[0];
   if (/\bimplicite?\b/.test(title)) return 'implicit';
   if (/\brun(?:e|ique)\b/.test(title)) return 'rune';
-  return /\benchant/.test(title) ? 'enchant' : 'explicit';
+  return /\benchant|\benhancement\b|\bamelioration\b/.test(title) ? 'enchant' : 'explicit';
 }
 
 function isLocal(item, stats, option) {
@@ -191,7 +194,7 @@ function readSection(item, rows, lang, inProperties) {
       if (AFFIX.test(norm)) item.modifiers = (item.modifiers ?? 0) + 1;
       continue;
     }
-    const state = STATES.get(norm);
+    const state = STATES.get(norm.replace(TIER, ''));
     if (state === 'corrupted') { item.corrupted = true; continue; }
     if (state === 'locked') item.locked = true;
     if (state === 'unidentified') { item.identified = false; continue; }
