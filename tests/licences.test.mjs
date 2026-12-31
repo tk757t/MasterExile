@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { notices, shipped } from '../outils/licences.mjs';
+import { acceptee, notices, shipped } from '../outils/licences.mjs';
 
 const lib = (name, texts, version = '1.0.0') => ({ name, version, license: 'MIT', source: `https://exemple/${name}`, texts });
 
@@ -32,4 +32,10 @@ test('licences : ni le projet, ni les outils de construction ou de test', () => 
     },
   };
   assert.deepEqual(shipped(metadata).map((p) => p.id), ['incluse', 'indirecte']);
+});
+
+test('licences : une licence non acceptée arrête la construction', () => {
+  assert.throws(() => notices([{ ...lib('c', ['GPL']), license: 'GPL-3.0-only' }]), /Licence à examiner : c 1\.0\.0/);
+  for (const oui of ['MIT OR GPL-3.0-only', 'MIT/Apache-2.0', '(MIT OR Apache-2.0) AND Unicode-3.0']) assert.ok(acceptee(oui), oui);
+  for (const non of ['MIT AND GPL-3.0-only', 'Apache-2.0 WITH LLVM-exception', '', undefined]) assert.ok(!acceptee(non), String(non));
 });
