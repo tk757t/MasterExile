@@ -1,5 +1,5 @@
 // Textes FABRIQUÉS pour les tests : aucun ne vient d'une vraie copie faite en jeu.
-// Structure anglaise : exemples publiés (voir docs/SOURCES.md). Structure française : non vérifiée en jeu.
+// Structure anglaise : exemples publiés (voir docs/SOURCES.md). Structure française : libellés des fichiers du jeu, ordre et suffixes non vérifiés en jeu.
 const lines = (...parts) => parts.join('\r\n');
 const SEP = '--------';
 
@@ -34,6 +34,12 @@ export const fr = {
   unique: lines("Classe d'objet: Casques", 'Rareté: Unique', 'Couronne de test', 'Grand heaume rouillé', SEP,
     'Qualité: +17% (augmented)', 'Armure: 34 (augmented)', SEP, "Niveau de l'objet: 65", SEP, '+21 de Dextérité',
     'Vos pas se souviennent de chaque pierre', SEP, "Une phrase d'ambiance inventée.", SEP, 'Corrompu'),
+  detailed: lines("Classe d'objet: Bottes", 'Rareté: Rare', 'Piste du crépuscule', 'Souliers charmés', SEP, 'Qualité: +20% (augmented)',
+    "Score d'Évasion: 245 (augmented)", "Bouclier d'énergie: 76 (augmented)", SEP, 'Prérequis : Niveau 70, 51 Dex, 51 Int', SEP,
+    'Châsses: S ', SEP, "Niveau de l'objet: 71", SEP, '+18% à la Résistance au feu (rune)', SEP,
+    '{ Préfixe : « Aqua » (Palier : 4) — Mana }', '+77(65-79) de Mana maximal',
+    "{ Suffixe : « de l'exil » (Palier : 2) — Chaos, Résistance }", '+20(20-23)% à la Résistance au chaos'),
+  unidentified: lines("Classe d'objet: Ceintures", 'Rareté: Rare', 'Ceinture en cuir brut', SEP, "Niveau de l'objet: 9", SEP, 'Non identifié'),
 };
 
 export const others = {

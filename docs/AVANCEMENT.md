@@ -11,7 +11,7 @@ Mis à jour après chaque lot. Pour reprendre : lire ce fichier, puis continuer 
 3. **Testé automatiquement :** logique du guide sur les 117 étapes, analyse d'objets fabriqués, verdicts, filtre, sauvegardes, fichiers abîmés, presse-papiers de Windows, construction de l'installateur. Les écrans ont été vus dans un navigateur, avec un faux système. **Pas testé :** le jeu, les raccourcis en partie, la prise de clavier, plusieurs écrans, le filtre dans le jeu, l'installation.
 4. **Décisions prises :** voir plus bas.
 5. **À vérifier en premier :**
-   - copier un objet avec le jeu **en français** et comparer la fiche ligne par ligne : ce format n'a pas pu être vérifié, et tout le reste en dépend ;
+   - copier un objet avec le jeu **en français** et comparer la fiche ligne par ligne : les mots ont été comparés aux fichiers du jeu le 31 décembre 2026, mais pas à une vraie copie, et tout le reste en dépend ;
    - en jeu, verrouiller, masquer, faire Alt+Tab : le jeu doit garder le clavier ;
    - suivre le guide sur un changement d'acte, et aux Portes d'Halani fermées de l'acte 2.
 
@@ -43,7 +43,7 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 ## Prochaine action
 
 1. Essais en jeu par le responsable, avec `docs/TEST-EN-JEU.md`.
-2. Corriger d'abord les formulations françaises dans `ui/item/patterns.js`, à partir de vrais exemples (`docs/METTRE-A-JOUR.md`).
+2. Ajouter aux tests de vrais objets copiés en français, et corriger `ui/item/patterns.js` si une ligne n'est pas comprise (`docs/METTRE-A-JOUR.md`).
 3. Ajuster les unités et les seuils du verdict.
 
 ## Bloqué
@@ -88,5 +88,5 @@ Un agent qui n'a pas écrit le code l'a relu et a tenté des entrées piégées.
 ## Pas vérifié
 
 - Rien n'a été essayé en jeu.
-- Le texte exact d'un objet ou d'une gemme copiés avec le jeu en français : aucun exemple public trouvé.
+- Un objet ou une gemme entiers copiés avec le jeu en français : aucun exemple public trouvé. Le vocabulaire, lui, vient des fichiers du jeu ([SOURCES.md](SOURCES.md)).
 - L'affichage sans prise de clavier et le masquage hors du jeu : compilés et testés en partie par l'intégration continue, jamais essayés à la main sous Windows.

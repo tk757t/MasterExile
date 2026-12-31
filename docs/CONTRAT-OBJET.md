@@ -99,4 +99,4 @@ judge({ item, gear, profile, player })
 
 ## Exemples
 
-`tests/fixtures/items.mjs` contient les textes de test. Ils sont **fabriqués** : la structure anglaise suit des copies publiées, la structure française n'a pas encore été vérifiée contre le jeu.
+`tests/fixtures/items.mjs` contient les textes de test. Ils sont **fabriqués** : la structure anglaise suit des copies publiées, la structure française reprend les libellés des fichiers du jeu, sans vraie copie pour la confirmer.

@@ -5,7 +5,9 @@
 //   [a|b]    l'un ou l'autre             [a|] facultatif
 // Les modèles sont développés au chargement dans une table : reconnaître une ligne est une simple recherche,
 // sans expression régulière qui pourrait s'emballer, et une condition en plus (« si… ») empêche toute reconnaissance.
-// « formulation non vérifiée » : phrase plausible, jamais comparée au texte du jeu.
+// Le français vient des fichiers du jeu, relus dans deux extractions publiques (docs/SOURCES.md), pas encore d'objets
+// copiés en jeu. Les variantes entre crochets tolèrent « de » ou « du », sans être toutes attestées.
+// « supposition » : phrase plausible, trouvée dans aucune source.
 
 /** Forme commune : sans accents, majuscules, espaces spéciaux ni apostrophes courbes ; point décimal. */
 export function normalize(text, lang) {
@@ -27,7 +29,7 @@ export const RARITIES = {
   en: table({ normal: ['Normal'], magic: ['Magic'], rare: ['Rare'], unique: ['Unique'], gem: ['Gem'], currency: ['Currency'] }),
   fr: table({
     normal: ['Normal', 'Normale'], magic: ['Magique'], rare: ['Rare'], unique: ['Unique'],
-    gem: ['Gemme'], currency: ['Objet monétaire', 'Monnaie'], // formulation non vérifiée
+    gem: ['Gemme'], currency: ['Objet monétaire'],
   }),
 };
 
@@ -44,7 +46,7 @@ export const CLASSES = {
   }),
   fr: table({
     ring: ['Bagues'], amulet: ['Amulettes'], belt: ['Ceintures'], gloves: ['Gants'], boots: ['Bottes'], body: ['Armures'],
-    helmet: ['Casques'], shield: ['Boucliers', 'Pavois', 'Targes', 'Écus'], buckler: ['Bocles'], focus: ['Focus'],
+    helmet: ['Casques'], shield: ['Boucliers', 'Pavois', 'Targes', 'Écus'], buckler: ['Bocles'], focus: ['Foci', 'Focus'],
     quiver: ['Carquois'], mace1: ['Masses à une main'], mace2: ['Masses à deux mains'], sword1: ['Épées à une main'],
     sword2: ['Épées à deux mains'], axe1: ['Haches à une main'], axe2: ['Haches à deux mains'],
     quarterstaff: ['Bâtons de combat'], spear: ['Lances'], bow: ['Arcs'], crossbow: ['Arbalètes'], wand: ['Baguettes'],
@@ -52,7 +54,8 @@ export const CLASSES = {
     flail: ["Fléaux d'armes"], charm: ['Charmes'], life_flask: ['Flacons de Vie'], mana_flask: ['Flacons de Mana'],
     jewel: ['Joyaux'], skill_gem: ["Gemmes d'aptitude"], support_gem: ['Gemmes de soutien'],
     currency: ['Objets monétaires', 'Objets monétaires empilables'],
-    spirit_gem: ["Gemmes d'Esprit"], waystone: ['Pierres de passage'], // formulation non vérifiée
+    waystone: ['Pierres de téléportation'],
+    spirit_gem: ["Gemmes d'Esprit"], // supposition
   }),
 };
 
@@ -72,12 +75,11 @@ export const LABELS = {
     REQUIRES: ['Prérequis'],
     armour: ['Armure'], evasion: ["Score d'Évasion", 'Évasion'], energy_shield: ["Bouclier d'énergie"], ward: ['Sauvegarde runique'],
     phys_damage: ['Dégâts Physiques'], crit_chance: ['Chances de Touche critique'], attacks_per_second: ['Attaques par seconde'],
-    // Suite : formulation non vérifiée
-    NOTE: ['Note', 'Remarque'], block: ['Chances de Blocage', 'Chances de bloquer'], spirit: ['Esprit'],
+    NOTE: ['Commentaire', 'Note'], block: ['Chances de Blocage'], spirit: ['Esprit'],
     fire_damage: ['Dégâts de Feu'], cold_damage: ['Dégâts de Froid'], lightning_damage: ['Dégâts de Foudre'],
     chaos_damage: ['Dégâts de Chaos'], elemental_damage: ['Dégâts Élémentaires'],
-    reload_time: ['Temps de Rechargement', 'Durée de Rechargement'], sockets: ['Châsses'],
-    stack: ['Taille de la pile', 'Taille de pile'], gem_level: ['Niveau'],
+    reload_time: ['Temps de Rechargement'], sockets: ['Châsses'],
+    stack: ["Taille de l'ensemble"], gem_level: ['Niveau'],
   }),
 };
 
@@ -88,21 +90,24 @@ export const REQUIREMENTS = table({
 
 /** Lignes seules sur l'état de l'objet. `note` : gardée telle quelle dans les notes. */
 export const STATES = table({
-  corrupted: ['Corrupted', 'Corrompu', 'Corrompue'],
-  unidentified: ['Unidentified', 'Non identifié', 'Non identifiée'],
-  locked: ['Mirrored', 'Sanctified', 'Reflété', 'Sanctifié'], // ne se modifie plus
-  note: ['Split', 'Divisé'], // français : formulation non vérifiée
+  corrupted: ['Corrupted', 'Twice Corrupted', 'Corrompu', 'Double Corruption'],
+  unidentified: ['Unidentified', 'Non identifié'], // parfois suivi de « (Tier 3) » ou « (Palier 3) »
+  locked: ['Mirrored', 'Sanctified', 'Unmodifiable', 'Reflété', 'Sanctifié', 'Non modifiable'], // ne se modifie plus
+  note: ['Split', 'Fractured Item', 'Scindé', 'Objet fissuré'],
 });
 
-/** Suffixes entre parenthèses à la fin d'une ligne d'effet ; ceux qui donnent l'origine de la ligne ont un `kind`. */
+/**
+ * Suffixes entre parenthèses à la fin d'une ligne d'effet ; ceux qui donnent l'origine de la ligne ont un `kind`.
+ * Le jeu en coréen les garde en anglais, le français sans doute aussi : les mots français sont des suppositions.
+ */
 export const SUFFIXES = table({
   implicit: ['implicit', 'implicite'], rune: ['rune', 'runique'], enchant: ['enchant', 'enchantement'],
-  other: ['crafted', 'desecrated', 'fractured', 'augmented', 'unmet',
-    'fabriqué', 'profané', 'fracturé', 'augmenté'], // français : formulation non vérifiée
+  other: ['crafted', 'desecrated', 'fractured', 'augmented', 'unmet', 'mutated',
+    'fabriqué', 'profané', 'fissuré', 'augmenté'],
 });
 
-/** Début d'un mode d'emploi. Français : formulation non vérifiée. */
-export const HELP = /^(?:right click|shift click|place into|can only be equipped|clic droit|faites un clic|placez|ne peut etre equipe)/;
+/** Début d'un mode d'emploi. Français : « effectuez un clic » vient du jeu, le reste est une supposition. */
+export const HELP = /^(?:right click|shift click|place into|can only be equipped|effectuez un clic|clic droit|placez|ne peut etre equipe)/;
 export const UNUSABLE = /^(?:you cannot use this item|vous ne pouvez pas utiliser cet objet)/;
 
 // ---- Effets ----
@@ -182,47 +187,44 @@ const EFFECTS = {
   ],
   fr: [
     ['life', '+# de Vie maximale'],
-    ['life_inc', "#% d'Augmentation de [la|] Vie maximale"], // formulation non vérifiée
+    ['life_inc', "#% d'Augmentation de [la |]Vie maximale"],
     ['life_regen', '# de Vie Régénérée par seconde'],
     ['life_on_kill', 'Vous gagnez # de Vie par Ennemi Tué'],
-    // formulation non vérifiée
-    ['life_leech', "[Drain de|Draine|Vous drainez] #% des Dégâts [Physiques|Physiques d'Attaque|d'Attaque Physiques|des Attaques Physiques] en Vie"],
+    ['life_leech', "Draine #% des Dégâts Physiques d'Attaque sous forme de Vie"],
+    ['life_leech', '#% des Dégâts Physiques Drainent de la Vie'],
     ['mana', '+# de Mana maximal'],
-    ['mana_inc', "#% d'Augmentation [de|du] Mana maximal"], // formulation non vérifiée
+    ['mana_inc', "#% d'Augmentation [de|du] Mana maximal"],
     ['mana_regen_inc', "#% d'Augmentation [de|du] Taux de Régénération de Mana"],
     ['mana_on_kill', 'Vous gagnez # de Mana par Ennemi Tué'],
-    // formulation non vérifiée
-    ['mana_leech', "[Drain de|Draine|Vous drainez] #% des Dégâts [Physiques|Physiques d'Attaque|d'Attaque Physiques|des Attaques Physiques] en Mana"],
+    ['mana_leech', "Draine #% des Dégâts Physiques d'Attaque sous forme de Mana"],
+    ['mana_leech', '#% des Dégâts Physiques Drainent du Mana'],
     ['spirit', "+# d'Esprit"],
     ...RES.map(([id, , name]) => [`res_${id}`, `+#% à la Résistance ${name}`]),
-    // formulation non vérifiée
-    ...pairs(RES).map(([a, b]) => [`res_${a[0]} res_${b[0]}`, `+#% [aux Résistances|à la Résistance] ${a[2]} et ${b[2]}`]),
+    ...pairs(RES).map(([a, b]) => [`res_${a[0]} res_${b[0]}`, `+#% aux Résistances ${a[2]} et ${b[2]}`]),
     ['res_all', '+#% à toutes les Résistances Élémentaires'],
-    ...RES.map(([, , name]) => ['max_res', `+#% à la Résistance maximale ${name}`]), // formulation non vérifiée
+    ...RES.map(([, , name]) => ['max_res', `+#% à la Résistance ${name} maximale`]),
     ['armour', "+# à l'Armure"],
     ['evasion', "+# au Score d'Évasion"],
     ['energy_shield', "+# de Bouclier d'énergie [maximal|]"],
     ['armour_inc', "#% d'Augmentation de l'Armure"],
     ['evasion_inc', "#% d'Augmentation [du Score d'|de l']Évasion"],
     ['energy_shield_inc', "#% d'Augmentation [de|du] Bouclier d'énergie"],
-    ['energy_shield_inc', "#% d'Augmentation [de|du] Bouclier d'énergie maximal", 'global'], // formulation non vérifiée
+    ['energy_shield_inc', "#% d'Augmentation [de|du] Bouclier d'énergie maximal", 'global'],
     ['armour_inc evasion_inc', "#% d'Augmentation de l'Armure et [du Score d'|de l']Évasion"],
     ['armour_inc energy_shield_inc', "#% d'Augmentation de l'Armure et du Bouclier d'énergie"],
     ['evasion_inc energy_shield_inc', "#% d'Augmentation [du Score d'|de l']Évasion et du Bouclier d'énergie"],
     ['armour_inc evasion_inc energy_shield_inc', "#% d'Augmentation de l'Armure, [du Score d'|de l']Évasion et du Bouclier d'énergie"],
-    // formulation non vérifiée
-    ['energy_shield_recharge', "[#% de Démarrage plus rapide|Démarrage #% plus rapide] de la Recharge [de|du] Bouclier d'énergie"],
-    ['energy_shield_recharge', "La Recharge [de|du] Bouclier d'énergie [commence|démarre] #% plus [rapidement|vite]"],
-    ['block', '+#% [aux|de] Chances de [Blocage|bloquer]'],
-    ['block', "#% d'Augmentation des Chances de [Blocage|bloquer]", 'local'],
-    ['stun_threshold', "+# au Seuil d'Étourdissement"],
+    ['armour_inc evasion_inc energy_shield_inc', "#% d'Augmentation de l'Armure, de l'Évasion et du Bouclier d'énergie globaux", 'global'],
+    ['energy_shield_recharge', "Le Démarrage de la Recharge du Bouclier d'énergie est #% plus rapide"],
+    ['block', '+#% aux chances de Bloquer'],
+    ['block', "#% d'Augmentation des chances de Bloquer", 'local'],
+    ['stun_threshold', "+# de Seuil d'Étourdissement"],
     ...DAMAGE.map(([, , name]) => ['thorns', `Les Épines ont # à # Dégâts ${name}`]),
     ...ATTRIBUTES.map(([id, , name]) => [id, `+# ${name}`]),
-    ...pairs(ATTRIBUTES).map(([a, b]) => [`${a[0]} ${b[0]}`, `+# ${a[2]} et ${b[2]}`]), // formulation non vérifiée
+    ...pairs(ATTRIBUTES).map(([a, b]) => [`${a[0]} ${b[0]}`, `+# ${a[2]} et ${b[2]}`]),
     ['all_attributes', '+# à tous les Attributs'],
-    // formulation non vérifiée
-    ['less_requirements', "#% d'Augmentation des Prérequis [d'Attributs|d'Attribut|en Attributs]", 'opposite'],
-    ['move_speed', "#% d'Augmentation de la Vitesse de déplacement"],
+    ['less_requirements', "#% d'Augmentation du prérequis d'Attributs", 'opposite'],
+    ['move_speed', "#% d'Augmentation de [la |]Vitesse de déplacement"],
     ['attack_speed', "#% d'Augmentation de la Vitesse d'Attaque"],
     ['cast_speed', "#% d'Augmentation de la Vitesse d'incantation"],
     ...DAMAGE.flatMap(([id, , name]) => [
@@ -230,23 +232,22 @@ const EFFECTS = {
       [`add_${id}`, `Ajoute # à # Dégâts ${name} aux Attaques`, 'global'],
       [`${id}_inc`, `#% d'Augmentation des Dégâts ${name}`],
     ]),
-    // Suite : formulation non vérifiée, sauf mention contraire
     ['phys_inc', "#% d'Augmentation des Dégâts Physiques globaux", 'global'],
-    ['elemental_attack_inc', "#% d'Augmentation des Dégâts Élémentaires [des Attaques|d'Attaque|avec les Attaques]"],
-    ['spell_inc', "#% d'Augmentation des Dégâts [des Sorts|de Sort|de Sorts]"],
-    ['crit_chance_inc', "#% d'Augmentation des Chances de Touche critique"], // vérifiée
-    ['crit_chance_add', '+#% [aux|de] Chances de Touche critique'],
-    ['crit_damage', "#% d'Augmentation [du|de] Bonus [de|aux] Dégâts critiques"],
-    ['crit_damage', '+#% [au|de] Bonus [de|aux] Dégâts critiques'],
-    ['accuracy', '+# au Score de Précision'], // vérifiée
-    ['level_spell', '+# au Niveau de toutes les Aptitudes de [Sort|Sorts]'],
+    ['elemental_attack_inc', "#% d'Augmentation des Dégâts Élémentaires avec les Attaques"],
+    ['spell_inc', "#% d'Augmentation des Dégâts des Sorts"],
+    ['crit_chance_inc', "#% d'Augmentation des Chances de Touche critique"],
+    ['crit_chance_add', '+#% aux Chances de Touche critique'],
+    ['crit_damage', "#% d'Augmentation du Bonus de Dégâts critiques"],
+    ['crit_damage', '+#% au Bonus de Dégâts critiques'],
+    ['accuracy', '+# au Score de Précision'],
+    ['level_spell', '+# au Niveau de toutes les Aptitudes de Sort'],
     ['level_melee', '+# au Niveau de toutes les Aptitudes de Mêlée'],
-    ['level_projectile', '+# au Niveau de toutes les Aptitudes de [Projectile|Projectiles]'],
-    ['level_minion', '+# au Niveau de toutes les Aptitudes de [Créature|Créatures|Sbire|Sbires]'],
-    ['minion_damage', "[Les|Vos] [Créatures|Sbires] infligent #% d'Augmentation des Dégâts"],
-    ['minion_life', "[Les|Vos] [Créatures|Sbires] ont #% d'Augmentation de [la|] Vie maximale"],
-    ['rarity', "#% d'Augmentation de la Rareté des Objets trouvés"], // vérifiée
-    ['light_radius', "#% d'Augmentation [du Rayonnement lumineux|du Rayon lumineux|de la Portée lumineuse]"],
+    ['level_projectile', '+# au Niveau de toutes les Aptitudes à Projectiles'],
+    ['level_minion', '+# au Niveau de toutes les Aptitudes de Créatures'],
+    ['minion_damage', "Les Créatures ont #% d'Augmentation de Dégâts"],
+    ['minion_life', "Les Créatures ont #% d'Augmentation de Vie maximale"],
+    ['rarity', "#% d'Augmentation de la Rareté des Objets [trouvés|cédés]"],
+    ['light_radius', "#% d'Augmentation du Rayonnement lumineux"],
   ],
 };
 
