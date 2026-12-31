@@ -49,7 +49,7 @@ La liste complète est dans [TEST-EN-JEU.md](TEST-EN-JEU.md).
 ## Bloqué
 
 - **Vérifier l'installateur lui-même** : le téléchargement des fichiers construits n'est pas accessible depuis l'environnement des agents. Seule la réussite de la construction est connue.
-- **Licences des bibliothèques** : leurs notices ne sont pas encore jointes à l'installateur. À faire avant la première version publiée.
+- **Chargeur WebView2 de Microsoft** : il est lié au programme et sa licence (BSD à trois clauses) permet de le distribuer, mais Microsoft n'en publie pas le code. Demander à SignPath s'il compte comme bibliothèque système ([SIGNATURE.md](SIGNATURE.md)). Le paquet d'origine n'a pas pu être ouvert : vérifier s'il contient aussi un fichier `NOTICE`.
 
 ## Contrôle de sécurité, 28 décembre 2026
 
@@ -63,7 +63,7 @@ Un agent qui n'a pas écrit le code l'a relu et a tenté des entrées piégées.
 | Un fichier `.tmp` voisin pouvait être écrasé à l'enregistrement | corrigé |
 | Politique de contenu de la page incomplète | complétée |
 | Outils de construction non figés | figés par identifiant et `package-lock.json` |
-| Notices des bibliothèques absentes | à faire, voir « Bloqué » |
+| Notices des bibliothèques absentes | jointes à l'installateur et à la version portable (`LICENCES-TIERCES.txt`), contrôlé à chaque construction |
 
 ## Décisions prises
 

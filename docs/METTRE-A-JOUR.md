@@ -50,3 +50,9 @@ Puis toujours `npm test` en entier.
 - [ ] Les deux langues disent la même chose.
 - [ ] Un seul sujet par commit, sur une branche partie de `dev`.
 - [ ] Aucun chemin personnel, nom ou texte privé.
+
+## Changer une dépendance
+
+Lancer `node scripts/licences.mjs`, puis relire et enregistrer `LICENCES-TIERCES.txt` dans le même changement. L'intégration continue échoue s'il n'est plus à jour.
+
+Le script s'arrête si une licence n'est pas dans sa liste, ou si un paquet ne contient pas son texte. Dans ce cas, prendre le texte dans le dépôt d'origine, à la version exacte, et l'ajouter dans `licences/` avec son origine dans `complements.json`. NSIS, WebView2 et la bibliothèque standard de Rust y sont aussi : la version de Rust n'étant pas figée, relire `licences/rust-std.txt` de temps en temps.

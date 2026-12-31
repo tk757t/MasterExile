@@ -92,6 +92,6 @@ npm test
 npx tauri build
 ```
 
-The code is under the [MIT](LICENSE) licence: reuse it anywhere, keeping the "MasterExile" credit.
+The code is under the [MIT](LICENSE) licence: reuse it anywhere, keeping the "MasterExile" credit. The licences of the libraries it uses are in [LICENCES-TIERCES.txt](LICENCES-TIERCES.txt), also shipped with the installer and the portable version.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

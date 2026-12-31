@@ -1,0 +1,14 @@
+{
+  "bibliotheques": {
+    "alloc-stdlib@0.3.0": { "fichier": "alloc-stdlib.txt", "origine": "https://github.com/dropbox/rust-alloc-no-stdlib/blob/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE" },
+    "clipboard-win@5.5.1": { "fichier": "clipboard-win.txt", "origine": "https://github.com/DoumanAsh/clipboard-win/blob/f5c82a7986ab40b61fc11969cdc10a243e73c175/LICENSE" },
+    "webview2-com@0.39.1": { "fichier": "webview2-com.txt", "origine": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE" },
+    "webview2-com-sys@0.39.1": { "fichier": "webview2-com.txt", "origine": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE" }
+  },
+  "autres": [
+    { "nom": "Rust standard library", "licence": "MIT OR Apache-2.0", "fichier": "rust-std.txt", "origine": "https://www.rust-lang.org" },
+    { "nom": "Microsoft WebView2 SDK 1.0.3800.47 (WebView2Loader)", "licence": "BSD-3-Clause", "fichier": "webview2-sdk.txt", "origine": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47/License", "depend": "webview2-com-sys@0.39.1" },
+    { "nom": "NSIS 3.11 (installer)", "licence": "Zlib AND bzip2-1.0.6 AND CPL-1.0", "fichier": "nsis.txt", "origine": "https://nsis.sourceforge.io", "depend": "@tauri-apps/cli@2.13.1" },
+    { "nom": "nsis_tauri_utils 0.6.1 (installer)", "licence": "MIT OR Apache-2.0", "fichier": "nsis-tauri-utils.txt", "origine": "https://github.com/tauri-apps/nsis-tauri-utils/tree/nsis_tauri_utils-v0.6.1", "depend": "@tauri-apps/cli@2.13.1" }
+  ]
+}

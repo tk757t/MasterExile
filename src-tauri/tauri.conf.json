@@ -31,6 +31,7 @@
     "active": true,
     "targets": ["nsis"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "resources": { "../LICENSE": "LICENCE.txt", "../LICENCES-TIERCES.txt": "LICENCES-TIERCES.txt" },
     "publisher": "MasterExile",
     "copyright": "Copyright (c) 2026 MasterExile",
     "windows": { "nsis": { "installMode": "currentUser", "languages": ["French", "English"] } }

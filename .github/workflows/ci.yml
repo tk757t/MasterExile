@@ -15,8 +15,23 @@ jobs:
       - run: npm test
       - run: cargo test --locked
         working-directory: src-tauri
+      - name: Vérifier que les licences des bibliothèques sont à jour
+        run: node scripts/licences.mjs --verifier
       - run: npm ci --ignore-scripts
       - run: npx --no-install tauri build -- --locked
+      - name: Vérifier que l'installateur contient les licences
+        shell: pwsh
+        run: |
+          $installateur = @(Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe)
+          if ($installateur.Count -ne 1) { throw "Il faut un installateur, trouvés : $($installateur.Count)" }
+          7z x $installateur[0].FullName "-o$env:RUNNER_TEMP/installateur" -y
+          if ($LASTEXITCODE -ne 0) { throw "Installateur illisible" }
+          foreach ($paire in @(@('LICENSE', 'LICENCE.txt'), @('LICENCES-TIERCES.txt', 'LICENCES-TIERCES.txt'))) {
+            $attendu = (Get-FileHash $paire[0]).Hash
+            $trouve = (Get-FileHash "$env:RUNNER_TEMP/installateur/$($paire[1])" -ErrorAction Stop).Hash
+            if ($trouve -ne $attendu) { throw "$($paire[1]) diffère de $($paire[0])" }
+            Write-Output "$($paire[1]) : présent et identique"
+          }
       - name: Rassembler l'installateur et la version portable
         shell: pwsh
         run: |
@@ -25,6 +40,7 @@ jobs:
           Copy-Item src-tauri/target/release/bundle/nsis/*.exe dist/
           Copy-Item src-tauri/target/release/masterexile.exe portable/MasterExile/MasterExile.exe
           Copy-Item LICENSE portable/MasterExile/LICENCE.txt
+          Copy-Item LICENCES-TIERCES.txt portable/MasterExile/
           Copy-Item docs/PORTABLE.md portable/MasterExile/LISEZ-MOI.txt
           Copy-Item docs/en/PORTABLE.md portable/MasterExile/README.txt
           Compress-Archive portable/MasterExile "dist/MasterExile_${version}_portable.zip"
